@@ -1,77 +1,65 @@
-baseURL: "https://zoo3323.github.io/blog/"
+baseURL: "https://zoo3323.github.io/"
 locale: ko-KR
 defaultContentLanguage: ko
 hasCJKLanguage: true          # 한글 글자 수로 읽는 시간·요약 길이를 센다
-title: NamJuKim 블로그
-theme: PaperMod
-enableRobotsTXT: true
-enableEmoji: true
+title: "Joo's study"
+enableRobotsTXT: true         # layouts/robots.txt (포트폴리오 sitemap 도 알린다)
+enableEmoji: false
+capitalizeListTitles: false  # 태그 이름을 적은 그대로(softmax → Softmax 로 바꾸지 않음)
+summaryLength: 60
 
 pagination:
-  pagerSize: 10
+  pagerSize: 12
 
 outputs:
   home: [HTML, RSS, JSON]     # JSON 은 검색 색인(index.json)
 
+# 글을 묶는 세 가지. 글 머리말에 topics / series / tags 로 적는다.
 taxonomies:
-  tag: tags
+  topic: topics               # 주제: 큰 갈래. 글마다 하나(많아야 둘)
+  series: series              # 연재: 순서가 있는 글 묶음
+  tag: tags                   # 태그: 자잘한 낱말
+
+permalinks:
+  page:
+    posts: /posts/:contentbasename/
 
 params:
-  env: production
-  assets:
-    favicon: favicon.svg
-    favicon16x16: favicon.svg
-    favicon32x32: favicon.svg
-    apple_touch_icon: favicon.svg
-    safari_pinned_tab: favicon.svg
+  description: "공부한 것을 차곡차곡 쌓아 두는 기록장"
   author: NamJuKim
-  description: "NamJuKim 의 개인 블로그"
-  defaultTheme: auto          # 시스템 설정을 따라 밝은/어두운 테마
-  disableThemeToggle: false
-  ShowReadingTime: true
-  ShowShareButtons: false
-  ShowPostNavLinks: true
-  ShowBreadCrumbs: true
-  ShowCodeCopyButtons: true
-  ShowWordCount: false
-  ShowRssButtonInSectionTermList: true
-  ShowToc: true
-  TocOpen: false
-  ShowAllPagesInArchive: true
-  DateFormat: "2006-01-02"
+  # 첫 화면 맨 위의 소개 두 줄(임시 문구, 사용자가 바꾼다)
+  intro:
+    - "AI 개발을 공부하며 정리한 것을 쌓아 두는 곳입니다."
+    - "개념은 정의와 수식으로, 구현은 코드로 남깁니다."
+  portfolio: "https://zoo3323.github.io/portfolio/"
+  github: "https://github.com/zoo3323"
   mainSections: [posts]
-  homeInfoParams:
-    Title: "NamJuKim 블로그"
-    Content: "공부하고 만든 것을 적어 둡니다."
-  socialIcons:
-    - name: github
-      url: "https://github.com/zoo3323"
-    - name: rss
-      url: "https://zoo3323.github.io/blog/index.xml"
-  fuseOpts:
-    keys: [title, permalink, summary, content]
+  # KaTeX CSS 버전. Hugo 에 든 KaTeX 와 맞춰야 한다(Hugo 0.172.3 → 0.18.4). Hugo 를 올리면 함께 바꾼다.
+  katex:
+    version: "0.18.4"
+    integrity: "sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ"
 
-menu:
+menus:
   main:
     - identifier: posts
       name: 글
-      url: posts/
+      pageRef: /posts
       weight: 10
-    - identifier: archives
-      name: 보관함
-      url: archives/
+    - identifier: topics
+      name: 주제
+      pageRef: /topics
       weight: 20
+    - identifier: series
+      name: 연재
+      pageRef: /series
+      weight: 30
     - identifier: tags
       name: 태그
-      url: tags/
-      weight: 30
-    - identifier: search
-      name: 검색
-      url: search/
+      pageRef: /tags
       weight: 40
-    - identifier: portfolio
-      name: 포트폴리오
-      url: "https://zoo3323.github.io/"
+    - identifier: archives
+      name: 보관함
+      pageRef: /archives
       weight: 50
 
 markup:
@@ -79,7 +67,7 @@ markup:
     renderer:
       unsafe: false
     extensions:
-      passthrough:             # $...$, $$...$$ 를 그대로 넘겨 KaTeX 로 렌더링
+      passthrough:             # $...$, $$...$$ 를 그대로 넘겨 빌드할 때 KaTeX HTML 로 바꾼다
         enable: true
         delimiters:
           inline:
@@ -89,5 +77,8 @@ markup:
             - ['\[', '\]']
             - ['$$', '$$']
   highlight:
-    noClasses: false
+    noClasses: false           # 색은 assets/css/main.css 의 .chroma 가 정한다(밝은/어두운)
     lineNos: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3

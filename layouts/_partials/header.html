@@ -1,0 +1,23 @@
+<header class="sign">
+  {{- if .IsHome }}
+  <h1 class="sign__name">{{ site.Title }}</h1>
+  {{- else }}
+  <p class="sign__name"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
+  {{- end }}
+  <div class="sign__tools">
+    <a class="btn btn--icon" href="{{ "search/" | relURL }}" aria-label="검색" title="검색">{{ partial "icon.html" "search" }}</a>
+    <button class="btn btn--icon" type="button" data-theme-toggle aria-label="밝은/어두운 화면 바꾸기" title="밝은/어두운 화면 바꾸기">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+    <a class="btn btn--out" href="{{ site.Params.portfolio }}">포트폴리오 {{ partial "icon.html" "out" }}</a>
+  </div>
+  <p class="sign__line">{{ site.Params.description }}</p>
+</header>
+<nav class="strip" aria-label="메뉴">
+  <ul>
+  {{- $page := . }}
+  {{- range site.Menus.main }}
+    {{- $on := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}
+    {{- with .Page }}{{ if and (not $on) (eq $page.Section .Section) (ne .Section "") }}{{ $on = true }}{{ end }}{{ end }}
+    <li><a href="{{ .URL }}"{{ if $on }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+  {{- end }}
+  </ul>
+</nav>

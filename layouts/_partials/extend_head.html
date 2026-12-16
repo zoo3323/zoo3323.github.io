@@ -1,5 +1,0 @@
-{{- /* 머리말에 math: true 인 글에만 KaTeX 스타일을 불러온다(수식 HTML 은 빌드할 때 만들어진다).
-       CSS 버전은 Hugo 0.172.3 에 든 KaTeX(0.18.4)와 맞춘다. Hugo 를 올리면 함께 맞춘다. */ -}}
-{{- if and .IsPage (.Param "math") }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" integrity="sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ" crossorigin="anonymous">
-{{- end }}

@@ -1,0 +1,14 @@
+{{- /* 글 속 그림: 그림 아래 설명은 ![대체 글](그림.png "설명") 의 "설명". 같은 폴더 그림이면 크기를 적어 자리가 흔들리지 않게 한다. */ -}}
+{{- $src := .Destination }}{{ $w := 0 }}{{ $h := 0 -}}
+{{- with .PageInner.Resources.Get .Destination }}
+  {{- $src = .RelPermalink }}
+  {{- if ne .MediaType.SubType "svg" }}{{ $w = .Width }}{{ $h = .Height }}{{ end }}
+{{- end -}}
+{{- if .IsBlock -}}
+<figure>
+  <img src="{{ $src }}" alt="{{ .PlainText }}"{{ with $w }} width="{{ . }}" height="{{ $h }}"{{ end }} loading="lazy" decoding="async">
+  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $w }} width="{{ . }}" height="{{ $h }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

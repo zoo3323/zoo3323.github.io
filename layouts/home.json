@@ -1,0 +1,16 @@
+{{- /* 검색 색인(index.json). assets/js/search.js 가 읽는다. */ -}}
+{{- $list := slice -}}
+{{- range where site.RegularPages "Section" "in" site.Params.mainSections -}}
+  {{- $topics := slice }}{{ range .GetTerms "topics" }}{{ $topics = $topics | append .LinkTitle }}{{ end -}}
+  {{- $tags := slice }}{{ range .GetTerms "tags" }}{{ $tags = $tags | append .LinkTitle }}{{ end -}}
+  {{- $series := slice }}{{ range .GetTerms "series" }}{{ $series = $series | append .LinkTitle }}{{ end -}}
+  {{- $tone := partial "tone.html" . -}}
+  {{- $list = $list | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "date" (.Date.Format "2006. 1. 2.")
+      "summary" (.Summary | plainify | htmlUnescape)
+      "content" (partial "search-text.html" .)
+      "topics" $topics "tone" $tone "tags" $tags "series" $series) -}}
+{{- end -}}
+{{- $list | jsonify -}}

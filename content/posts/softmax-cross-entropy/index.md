@@ -2,10 +2,12 @@
 title: "서식 예시: softmax 와 cross entropy"
 date: 2026-12-16T12:00:00+09:00
 draft: false
-tags: ["예시", "머신러닝", "수식"]
+topics: ["머신러닝"]
+series: ["블로그 서식 예시"]
+tags: ["예시", "수식", "softmax"]
 summary: "이 블로그에서 쓸 수 있는 서식(소제목, 수식, 코드, 표, 그림, 각주)을 softmax 와 cross entropy 정의로 보여 주는 예시 글."
 math: true
-ShowToc: true
+toc: true
 ---
 
 이 글은 블로그 서식을 확인하려고 둔 예시 글이다. 내용은 분류 모델에서 흔히 쓰는 softmax 와 cross entropy 의 표준 정의다.
@@ -20,7 +22,7 @@ $$
 
 모든 로짓에 같은 상수 $c$ 를 더해도 결과가 같다. 그래서 구현할 때는 $c = -\max_j z_j$ 를 더해 지수가 너무 커지지 않게 한다[^stable].
 
-![로짓 (2.0, 1.0, −1.0) 이 softmax 를 거쳐 확률 (0.705, 0.259, 0.035) 이 되는 막대그래프](softmax.svg)
+![로짓 (2.0, 1.0, −1.0) 이 softmax 를 거쳐 확률 (0.705, 0.259, 0.035) 이 되는 막대그래프](softmax.svg "로짓 (2.0, 1.0, −1.0) 에 softmax 를 적용한 결과")
 
 ## cross entropy
 

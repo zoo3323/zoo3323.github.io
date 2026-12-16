@@ -1,0 +1,14 @@
+{{- /* 종이 목록의 한 줄: 날짜, 제목과 요약, 주제 딱지 */ -}}
+{{- $t := partial "topic.html" . }}
+<li class="row">
+  <time class="row__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+  <div class="row__body">
+    <a class="row__title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <p class="row__sum">{{ .Summary | plainify | htmlUnescape | truncate 120 }}</p>
+    <p class="row__meta">
+      {{- with $t }}<a class="sticker" href="{{ .RelPermalink }}" style="--tone:{{ .Params.tone | default "#f5f4ef" }}">{{ .LinkTitle }}</a>{{ end }}
+      {{- with .GetTerms "series" }}{{ range first 1 . }}<a class="row__series" href="{{ .RelPermalink }}">연재 · {{ .LinkTitle }}</a>{{ end }}{{ end }}
+      <span>{{ .ReadingTime }}분</span>
+    </p>
+  </div>
+</li>

@@ -1,0 +1,85 @@
+{{- define "main" }}
+{{- $t := partial "topic.html" . }}
+{{- $series := .GetTerms "series" }}
+{{- $hasToc := and (.Param "toc") (gt (len (findRE `<li>` .TableOfContents)) 1) }}
+<div class="read{{ if $hasToc }} read--toc{{ end }}">
+<div class="read__main">
+<article class="hung hung--post" style="--tone:{{ partial "tone.html" . }}">
+  {{ partial "hook.html" -7 }}{{ partial "hook.html" 7 }}
+  <div class="paper">
+    <div class="paper__in">
+      <header class="post-head">
+        <p class="post-head__kicker">
+          {{- with $t }}<a class="sticker" href="{{ .RelPermalink }}" style="--tone:{{ .Params.tone | default "#f5f4ef" }}">{{ .LinkTitle }}</a>{{ end }}
+          {{- range $series }}<a class="post-head__series" href="{{ .RelPermalink }}">연재 · {{ .LinkTitle }}</a>{{ end }}
+        </p>
+        <h1 class="post-head__title">{{ .Title }}</h1>
+        {{- with .RawSummary }}<p class="post-head__sum">{{ . }}</p>{{ end }}
+      </header>
+      <ul class="facts" aria-label="글 정보">
+        <li><span class="facts__k">쓴 날</span><span class="facts__v">{{ partial "date.html" .Date }}</span></li>
+        {{- if gt (.Lastmod.Sub .Date).Hours 24 }}
+        <li><span class="facts__k">고친 날</span><span class="facts__v">{{ partial "date.html" .Lastmod }}</span></li>
+        {{- end }}
+        <li><span class="facts__k">읽는 시간</span><span class="facts__v">{{ .ReadingTime }}분</span></li>
+        {{- with $series }}{{ $s := index . 0 }}{{ $all := $s.Pages.ByDate }}
+        {{- range $i, $p := $all }}{{ if eq $p $ }}<li><span class="facts__k">연재</span><span class="facts__v">{{ add $i 1 }} / {{ len $all }}편</span></li>{{ end }}{{ end }}
+        {{- end }}
+      </ul>
+
+      {{- if $hasToc }}
+      <details class="toc toc--inline">
+        <summary>목차</summary>
+        {{ .TableOfContents }}
+      </details>
+      {{- end }}
+
+      <div class="prose">
+{{ .Content }}
+      </div>
+
+      {{- with .GetTerms "tags" }}
+      <ul class="chips post-tags" aria-label="태그">
+        {{- range . }}<li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>{{ end }}
+      </ul>
+      {{- end }}
+
+      {{- range first 1 $series }}
+      {{- $all := .Pages.ByDate }}
+      <nav class="series-box" aria-label="연재 {{ .LinkTitle }}">
+        <p class="series-box__name"><span>연재</span> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
+        <ol>
+          {{- range $all }}
+          <li>{{ if eq . $ }}<b aria-current="page">{{ .LinkTitle }}</b>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</li>
+          {{- end }}
+        </ol>
+      </nav>
+      {{- end }}
+    </div>
+  </div>
+</article>
+
+{{- /* 이전 글(더 오래된 글)·다음 글(더 새 글) */}}
+{{- $posts := (where site.RegularPages "Section" .Section).ByDate }}
+{{- /* Hugo 의 Pages.Next 는 정렬에서 앞쪽(ByDate 면 더 오래된 글)을 준다 */}}
+{{- $older := $posts.Next . }}{{ $newer := $posts.Prev . }}
+{{- if or $older $newer }}
+<nav class="pager-post" aria-label="이전 글과 다음 글">
+  {{- with $older }}
+  <a class="pager-post__a pager-post__a--prev" href="{{ .RelPermalink }}" style="--tone:{{ partial "tone.html" . }}"><span>{{ partial "icon.html" "back" }} 이전 글</span><b>{{ .Title }}</b></a>
+  {{- end }}
+  {{- with $newer }}
+  <a class="pager-post__a pager-post__a--next" href="{{ .RelPermalink }}" style="--tone:{{ partial "tone.html" . }}"><span>다음 글 {{ partial "icon.html" "go" }}</span><b>{{ .Title }}</b></a>
+  {{- end }}
+</nav>
+{{- end }}
+<p class="back-line"><a class="btn" href="{{ "posts/" | relURL }}">{{ partial "icon.html" "back" }} 글 목록</a></p>
+</div>
+{{- if $hasToc }}
+<aside class="toc toc--side" aria-label="목차">
+  <p class="toc__title">목차</p>
+  {{ .TableOfContents }}
+</aside>
+{{- end }}
+</div>
+{{- end }}

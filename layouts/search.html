@@ -1,0 +1,12 @@
+{{- define "main" }}
+{{ partial "page-head.html" (dict "title" .Title "desc" .Description) }}
+{{- $body := `<form class="find find--big" role="search" data-search>
+  <label class="vh" for="q">검색어</label>
+  <input id="q" name="q" type="search" placeholder="찾을 낱말 (띄어 쓰면 모두 든 글)" autocomplete="off" autofocus>
+  <button class="btn" type="submit">찾기</button>
+</form>
+<p class="search-note" data-search-note aria-live="polite">제목, 요약, 본문, 주제, 태그에서 찾습니다.</p>
+<ol class="rows" data-search-results></ol>
+<noscript><p class="empty-line">검색은 자바스크립트가 필요합니다. <a href="/archives/">보관함</a>에서 모든 글을 볼 수 있습니다.</p></noscript>` | safeHTML }}
+{{ partial "paper.html" (dict "body" $body "class" "hung--search") }}
+{{- end }}

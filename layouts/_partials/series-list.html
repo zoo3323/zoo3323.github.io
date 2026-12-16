@@ -1,0 +1,13 @@
+{{- /* 연재 글을 순서대로(1편부터) */ -}}
+<ol class="rows rows--series">
+  {{- range $i, $p := . }}
+  <li class="row">
+    <span class="row__no">{{ add $i 1 }}</span>
+    <div class="row__body">
+      <a class="row__title" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+      <p class="row__sum">{{ $p.Summary | plainify | htmlUnescape | truncate 120 }}</p>
+      <p class="row__meta">{{ partial "date.html" $p.Date }} · {{ $p.ReadingTime }}분</p>
+    </div>
+  </li>
+  {{- end }}
+</ol>

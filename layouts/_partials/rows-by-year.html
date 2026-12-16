@@ -1,0 +1,9 @@
+{{- /* 글을 해마다 묶어 종이 목록으로 */ -}}
+{{- range .GroupByDate "2006" }}
+<section class="year">
+  <h2 class="year__name">{{ .Key }}<span class="count">{{ len .Pages }}</span></h2>
+  <ol class="rows">
+    {{- range .Pages }}{{ partial "row.html" . }}{{ end }}
+  </ol>
+</section>
+{{- end }}

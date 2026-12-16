@@ -1,0 +1,5 @@
+{{- /* 벽에 나사로 박은 이름 띠. 인자: dict "name" "count" "href" "more" "id" */ -}}
+<h2 class="band"{{ with .id }} id="{{ . }}"{{ end }}>
+  <span>{{ .name }}</span>{{ with .count }}<span class="count">{{ . }}</span>{{ end }}
+  {{- with .href }}<a class="band__more" href="{{ . }}">{{ $.more | default "모두 보기" }} {{ partial "icon.html" "go" }}</a>{{ end }}
+</h2>

@@ -1,0 +1,10 @@
+{{- define "main" }}
+{{- $pages := .Pages.ByDate.Reverse }}
+{{ partial "page-head.html" (dict "title" .Title "count" (len $pages) "desc" .Description) }}
+{{ partial "topic-chips.html" . }}
+{{- $pag := .Paginate $pages }}
+{{- $body := "" }}
+{{- if $pag.Pages }}{{ $body = partial "rows-by-year.html" $pag.Pages }}{{ else }}{{ $body = `<p class="empty-line">아직 쓴 글이 없습니다.</p>` | safeHTML }}{{ end }}
+{{ partial "paper.html" (dict "body" $body) }}
+{{ partial "pager.html" . }}
+{{- end }}

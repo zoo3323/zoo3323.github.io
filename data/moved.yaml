@@ -1,0 +1,39 @@
+# 옮긴 주소. 빌드할 때 from 자리에 바로 to 로 넘기는 작은 HTML 을 만든다(layouts/_partials/moved.html).
+#   from 이 / 로 끝나면 그 폴더의 index.html, .html 로 끝나면 그 파일을 만든다.
+#   블로그 글·목록 주소(posts, topics, series, tags, archives, search, page)와 겹치면 안 된다.
+
+# 포트폴리오: 2026-12 에 zoo3323.github.io/ → zoo3323.github.io/portfolio/ 로 옮김.
+# 이력서·앱 장터·앱 안에 옛 주소가 걸려 있으므로 지우지 않는다.
+portfolio:
+  - { from: "about/", to: "/portfolio/about/" }
+  - { from: "resume/", to: "/portfolio/resume/" }
+  - { from: "pocketpet/", to: "/portfolio/pocketpet/" }
+  - { from: "pocketpet/privacy.html", to: "/portfolio/pocketpet/privacy" }
+  - { from: "mylittlecloset/", to: "/portfolio/mylittlecloset/" }
+  - { from: "mylittlecloset/privacy.html", to: "/portfolio/mylittlecloset/privacy" }
+  - { from: "moacam/", to: "/portfolio/moacam/" }
+  - { from: "moacam/privacy.html", to: "/portfolio/moacam/privacy" }
+  - { from: "scorelab/", to: "/portfolio/scorelab/" }
+  - { from: "ganadiya/", to: "/portfolio/ganadiya/" }
+  - { from: "work/parking-ai/", to: "/portfolio/work/parking-ai/" }
+  - { from: "work/labeling-tool/", to: "/portfolio/work/labeling-tool/" }
+  - { from: "work/safety-vision/", to: "/portfolio/work/safety-vision/" }
+  - { from: "work/risk-review/", to: "/portfolio/work/risk-review/" }
+  - { from: "work/senior-zone/", to: "/portfolio/work/senior-zone/" }
+
+# 블로그: 2026-12 에 zoo3323.github.io/blog/ → zoo3323.github.io/ 로 옮김.
+blog:
+  - { from: "blog/", to: "/" }
+  - { from: "blog/page/1/", to: "/" }
+  - { from: "blog/posts/", to: "/posts/" }
+  - { from: "blog/posts/page/1/", to: "/posts/" }
+  - { from: "blog/posts/softmax-cross-entropy/", to: "/posts/softmax-cross-entropy/" }
+  - { from: "blog/archives/", to: "/archives/" }
+  - { from: "blog/search/", to: "/search/" }
+  - { from: "blog/tags/", to: "/tags/" }
+  - { from: "blog/tags/예시/", to: "/tags/예시/" }
+  - { from: "blog/tags/예시/page/1/", to: "/tags/예시/" }
+  - { from: "blog/tags/수식/", to: "/tags/수식/" }
+  - { from: "blog/tags/수식/page/1/", to: "/tags/수식/" }
+  - { from: "blog/tags/머신러닝/", to: "/topics/머신러닝/" }
+  - { from: "blog/tags/머신러닝/page/1/", to: "/topics/머신러닝/" }

@@ -1,0 +1,4 @@
+{{- /* 글이나 주제 쪽의 색. 주제의 tone, 없으면 종이색 */ -}}
+{{- $tone := "" -}}
+{{- if .IsPage }}{{ with partial "topic.html" . }}{{ $tone = .Params.tone }}{{ end }}{{ else }}{{ $tone = .Params.tone }}{{ end -}}
+{{- return ($tone | default "#f5f4ef") -}}

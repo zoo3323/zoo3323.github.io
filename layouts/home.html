@@ -1,0 +1,91 @@
+{{- define "main" }}
+{{- partial "moved.html" . }}
+{{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- $topics := (site.GetPage "/topics").Pages.ByWeight }}
+{{- $series := site.Taxonomies.series }}
+{{- $tags := site.Taxonomies.tags }}
+
+{{- /* 맨 위: 벽에 붙인 소개 카드와 포스트잇 두 장 */}}
+<section class="desk" aria-label="소개">
+  <div class="card-id">
+    <span class="card-id__tape" aria-hidden="true"></span>
+    <p class="card-id__kicker">공부 기록장</p>
+    <p class="card-id__title">{{ site.Title }}</p>
+    {{- range site.Params.intro }}
+    <p class="card-id__line">{{ . }}</p>
+    {{- end }}
+    <form class="find" action="{{ "search/" | relURL }}" role="search">
+      <label class="vh" for="home-q">글 검색</label>
+      <input id="home-q" name="q" type="search" placeholder="찾을 낱말" autocomplete="off">
+      <button class="btn btn--small" type="submit">찾기</button>
+    </form>
+  </div>
+
+  <div class="sticky sticky--lemon" style="--tilt:1.2deg">
+    <p class="sticky__title">기록 현황</p>
+    <ul class="tally">
+      <li><span>글</span><b>{{ len $posts }}</b></li>
+      <li><span>주제</span><b>{{ len $topics }}</b></li>
+      <li><span>연재</span><b>{{ len $series }}</b></li>
+      <li><span>태그</span><b>{{ len $tags }}</b></li>
+    </ul>
+    {{- with index $posts 0 }}
+    <p class="sticky__foot">마지막 기록 {{ partial "date.html" .Date }}</p>
+    {{- end }}
+  </div>
+
+  <div class="sticky sticky--pink" style="--tilt:-1deg">
+    <p class="sticky__title">연재</p>
+    {{- if $series }}
+    <ul class="sticky__list">
+      {{- range first 4 $series.ByCount }}
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><small>{{ .Count }}편</small></li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <p class="sticky__empty">아직 묶은 연재가 없습니다.</p>
+    {{- end }}
+    <a class="sticky__go" href="{{ "series/" | relURL }}">연재 보기 {{ partial "icon.html" "go" }}</a>
+  </div>
+</section>
+
+{{- /* 최근 글: 맨 앞 글은 넓게, 나머지는 고리에 건 카드 */}}
+{{ partial "band.html" (dict "name" "최근 글" "count" (len $posts) "href" ("posts/" | relURL) "more" "글 모두 보기") }}
+{{- with $posts }}
+<div class="recent">
+  {{- range $i, $p := first 7 . }}
+  {{- $t := partial "topic.html" $p }}
+  <article class="hang{{ if eq $i 0 }} hang--lead{{ end }}" style="--tone:{{ partial "tone.html" $p }};--rest:{{ index (slice -0.5 0.6 -0.4 0.7 -0.6 0.4 -0.3) $i }}deg">
+    {{ partial "hook.html" }}
+    <div class="hang__head">
+      <p class="hang__kicker">{{ with $t }}{{ .LinkTitle }}{{ else }}글{{ end }}{{ with $p.GetTerms "series" }} · 연재 {{ (index . 0).LinkTitle }}{{ end }}</p>
+      <h3 class="hang__title"><a class="hang__link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    </div>
+    <div class="hang__body">
+      <p class="hang__sum">{{ $p.Summary | plainify | htmlUnescape | truncate (cond (eq $i 0) 220 110) }}</p>
+      <p class="hang__meta">{{ partial "date.html" $p.Date }} · {{ $p.ReadingTime }}분</p>
+      <span class="hang__go" aria-hidden="true">읽기 {{ partial "icon.html" "go" }}</span>
+    </div>
+  </article>
+  {{- end }}
+</div>
+{{- else }}
+<p class="empty-line">아직 쓴 글이 없습니다.</p>
+{{- end }}
+
+{{- /* 주제: 포스트잇 */}}
+{{ partial "band.html" (dict "name" "주제" "count" (len $topics) "href" ("topics/" | relURL) "more" "주제 모두 보기") }}
+<div class="notes">
+  {{- range $i, $t := $topics }}{{ partial "note.html" (dict "page" $t "i" $i) }}{{ end }}
+</div>
+
+{{- /* 태그 */}}
+{{- with $tags }}
+{{ partial "band.html" (dict "name" "태그" "count" (len .) "href" ("tags/" | relURL) "more" "태그 모두 보기") }}
+<ul class="chips chips--wall">
+  {{- range first 30 .ByCount }}
+  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<small>{{ .Count }}</small></a></li>
+  {{- end }}
+</ul>
+{{- end }}
+{{- end }}

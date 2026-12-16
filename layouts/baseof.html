@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<head>
+{{- partial "head.html" . }}
+</head>
+<body class="is-{{ .Kind }}{{ with .Layout }} is-{{ . }}{{ end }}">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="wall">
+{{- partial "header.html" . }}
+<main id="main">
+{{- block "main" . }}{{ end }}
+</main>
+{{- partial "footer.html" . }}
+</div>
+{{- partial "scripts.html" . }}
+</body>
+</html>

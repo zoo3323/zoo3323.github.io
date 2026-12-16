@@ -1,0 +1,30 @@
+{{- define "main" }}
+{{- $kind := .Data.Plural }}
+{{- if eq $kind "topics" }}
+  {{- $topics := .Pages.ByWeight }}
+  {{ partial "page-head.html" (dict "title" .Title "count" (len $topics) "desc" "글을 큰 갈래로 나눈 것") }}
+  <div class="notes notes--page">
+    {{- range $i, $t := $topics }}{{ partial "note.html" (dict "page" $t "i" $i) }}{{ end }}
+  </div>
+{{- else if eq $kind "series" }}
+  {{ partial "page-head.html" (dict "title" .Title "count" (len .Data.Terms) "desc" .Description) }}
+  {{- $body := "" }}
+  {{- if .Data.Terms }}
+    {{- $body = partial "series-index.html" .Data.Terms.ByCount }}
+  {{- else }}
+    {{- $body = `<p class="empty-line">아직 묶은 연재가 없습니다.</p>` | safeHTML }}
+  {{- end }}
+  {{ partial "paper.html" (dict "body" $body) }}
+{{- else }}
+  {{ partial "page-head.html" (dict "title" .Title "count" (len .Data.Terms) "desc" .Description) }}
+  {{- if .Data.Terms }}
+  <ul class="chips chips--wall chips--big">
+    {{- range .Data.Terms.ByCount }}
+    <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}<small>{{ .Count }}</small></a></li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="empty-line">아직 단 태그가 없습니다.</p>
+  {{- end }}
+{{- end }}
+{{- end }}

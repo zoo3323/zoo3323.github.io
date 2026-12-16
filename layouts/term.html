@@ -1,0 +1,21 @@
+{{- define "main" }}
+{{- $kind := .Data.Plural }}
+{{- $label := index (dict "topics" "주제" "series" "연재" "tags" "태그") $kind }}
+{{- $pages := .Pages.ByDate.Reverse }}
+{{- if eq $kind "series" }}{{ $pages = .Pages.ByDate }}{{ end }}
+{{- $title := cond (eq $kind "tags") (printf "#%s" .Title) .Title }}
+{{- $desc := .Description | default (printf "%s ‘%s’ 에 든 글" $label .Title) }}
+<p class="crumb"><a href="{{ .Parent.RelPermalink }}">{{ $label }}</a></p>
+{{ partial "page-head.html" (dict "title" $title "count" (len $pages) "desc" $desc "tone" .Params.tone) }}
+{{- if eq $kind "topics" }}{{ partial "topic-chips.html" . }}{{ end }}
+{{- $body := "" }}
+{{- if not $pages }}
+  {{- $body = `<p class="empty-line">아직 이 주제로 쓴 글이 없습니다.</p>` | safeHTML }}
+{{- else if eq $kind "series" }}
+  {{- $body = partial "series-list.html" $pages }}
+{{- else }}
+  {{- $body = partial "rows-by-year.html" $pages }}
+{{- end }}
+{{ partial "paper.html" (dict "body" $body) }}
+{{- with .OutputFormats.Get "rss" }}<p class="feed-line"><a href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }} 이 {{ $label }}의 새 글 RSS</a></p>{{ end }}
+{{- end }}
