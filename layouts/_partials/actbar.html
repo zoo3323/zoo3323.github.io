@@ -1,0 +1,5 @@
+{{- /* 가는 선 두 줄 사이의 동작 줄: 모든 글로, 주소 복사. 인자: page */ -}}
+<div class="actbar">
+  <a href="{{ "posts/" | relURL }}">{{ partial "icon.html" "back" }}모든 글</a>
+  <button class="actbar__btn" type="button" data-copy-url>{{ partial "icon.html" "link" }}<span>주소 복사</span></button>
+</div>

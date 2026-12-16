@@ -45,4 +45,36 @@
     });
     bar.append(b);
   }
+  // ── 글 주소 복사(동작 줄)
+  for (const b of document.querySelectorAll("[data-copy-url]")) {
+    const label = b.querySelector("span") || b;
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href.split("#")[0]);
+        label.textContent = "복사함";
+      } catch {
+        label.textContent = "못 했어요";
+      }
+      setTimeout(() => (label.textContent = "주소 복사"), 1600);
+    });
+  }
+  // ── 오른쪽 목차 단: 지금 읽는 소제목을 굵게
+  const rail = document.querySelector(".toc-rail");
+  if (rail && "IntersectionObserver" in window) {
+    const links = new Map([...rail.querySelectorAll("a[href^='#']")].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+    const io = new IntersectionObserver(
+      (es) => {
+        for (const e of es) {
+          if (!e.isIntersecting) continue;
+          for (const a of links.values()) a.classList.remove("is-on");
+          links.get(e.target.id)?.classList.add("is-on");
+        }
+      },
+      { rootMargin: "0px 0px -70% 0px" },
+    );
+    for (const id of links.keys()) {
+      const h = document.getElementById(id);
+      if (h) io.observe(h);
+    }
+  }
 })();

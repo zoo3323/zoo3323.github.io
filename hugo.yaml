@@ -13,7 +13,7 @@ frontmatter:
   lastmod: [lastmod, ":git", date]
 
 pagination:
-  pagerSize: 20
+  pagerSize: 18                # 3단 격자에 맞춰 3의 배수
 
 outputs:
   home: [HTML, RSS, JSON]     # JSON 은 검색 색인(index.json)

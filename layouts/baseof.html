@@ -6,10 +6,11 @@
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 {{- partial "header.html" . }}
-<main id="main" class="wrap">
+{{- $wide := or .IsHome (and .IsPage (eq .Layout "")) (eq .Kind "section") (eq .Kind "term") }}
+<main id="main" class="wrap{{ if $wide }} wrap--wide{{ end }}">
 {{- block "main" . }}{{ end }}
 </main>
-<div class="wrap wrap--foot">
+<div class="wrap wrap--wide wrap--foot">
 {{- partial "footer.html" . }}
 </div>
 {{- partial "scripts.html" . }}

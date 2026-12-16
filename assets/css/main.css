@@ -29,7 +29,9 @@
   --body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic",
     sans-serif;
   --mono: ui-monospace, "SFMono-Regular", "D2Coding", "JetBrains Mono", Menlo, Consolas, monospace;
-  --w: 44rem;
+  --w: 44rem; /* 좁은 쪽(태그·보관함·검색·404) */
+  --col: 42.5rem; /* 글 본문 단(680px) */
+  --wide: 74.5rem; /* 첫 화면·글 목록 격자(1192px) */
   --pad: 1.25rem;
 }
 :root[data-theme="light"] {
@@ -158,9 +160,9 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 1.5rem;
-  max-width: calc(var(--w) + 2 * var(--pad));
+  max-width: calc(var(--wide) + 2 * var(--pad));
   margin-inline: auto;
-  padding: 0.85rem var(--pad) 0.75rem;
+  padding: 0.6rem var(--pad) 0.55rem;
 }
 .brand {
   display: inline-flex;
@@ -667,9 +669,9 @@ h3 {
   border-bottom: 2px solid var(--ink);
 }
 .post__title {
-  margin: 0;
-  font: 400 clamp(2.125rem, 1.6rem + 2.2vw, 3rem) / 1.18 var(--shop);
-  letter-spacing: -0.015em;
+  margin: 1rem 0 0;
+  font: 800 clamp(1.875rem, 1.35rem + 2vw, 2.625rem) / 1.25 var(--body);
+  letter-spacing: -0.025em;
 }
 .post__lead {
   max-width: 36em;
@@ -742,9 +744,9 @@ h3 {
 
 /* 본문: 한 줄 40자 안팎, 넉넉한 행간 */
 .prose {
-  margin-top: 2.25rem;
-  font-size: 1.0625rem;
-  line-height: 1.85;
+  margin-top: 2.5rem;
+  font-size: 1.125rem;
+  line-height: 1.8;
 }
 .prose > :first-child {
   margin-top: 0;
@@ -758,21 +760,23 @@ h3 {
 .prose pre,
 .prose .katex-display,
 .prose .callout {
-  margin: 0 0 1.35em;
+  margin: 0 0 1.5em;
 }
 .prose h2,
 .prose h3,
 .prose h4 {
   scroll-margin-top: 1rem;
 }
+/* 소제목: 고딕 굵게, 위는 넓게 아래는 붙게(본문과 한 덩어리) */
 .prose h2 {
-  margin: 2.6em 0 0.7em;
-  font: 400 1.75rem / 1.3 var(--shop);
-  letter-spacing: -0.01em;
+  margin: 2.2em 0 0.45em;
+  font: 800 1.4375rem / 1.4 var(--body);
+  letter-spacing: -0.02em;
 }
 .prose h3 {
-  margin: 2em 0 0.55em;
-  font: 400 1.375rem / 1.35 var(--shop);
+  margin: 1.9em 0 0.4em;
+  font: 800 1.1875rem / 1.45 var(--body);
+  letter-spacing: -0.015em;
 }
 .prose h4 {
   margin: 1.6em 0 0.5em;
@@ -1245,4 +1249,641 @@ h3 {
 .tag,
 .item__tags a {
   word-break: break-all;
+}
+
+/* ════════════════════════════════════════════════════════════
+   4차: 발행처형 배치(발행처 꼴 기술 블로그의 구성과 배치를 참고, 색·상표는 가져오지 않음)
+   첫 화면 = 발행처 머리 → 분류 탭 → 카드 격자, 글 = 왼쪽 소개 단 · 가운데 본문 단 · 오른쪽 목차 단
+   ════════════════════════════════════════════════════════════ */
+
+.wrap--wide {
+  max-width: calc(var(--wide) + 2 * var(--pad));
+}
+.btn--sm {
+  gap: 0.35em;
+  min-height: 40px;
+  padding: 0.2em 0.9em 0.12em;
+  font-size: 1rem;
+  border-width: 1.5px;
+}
+.btn .ico {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.logo {
+  display: block;
+  flex: none;
+  border-radius: 6px;
+  outline: 1px solid var(--rule); /* 어두운 바탕에서 표지 가장자리 */
+}
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font: 400 1rem / 1 var(--shop);
+  color: var(--bg);
+  background: var(--ink);
+  border-radius: 50%;
+}
+.avatar--s {
+  width: 20px;
+  height: 20px;
+  font-size: 0.75rem;
+}
+.avatar--m {
+  width: 36px;
+  height: 36px;
+  font-size: 1.0625rem;
+}
+.avatar--l {
+  width: 48px;
+  height: 48px;
+  font-size: 1.375rem;
+}
+
+/* ── 첫 화면 머리: 정사각 표지 | 이름·소개·센 한 줄 | RSS ── */
+.pub {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0 1.5rem;
+  padding: 3.25rem 0 1.75rem;
+}
+.pub .logo {
+  width: 80px;
+  height: 80px;
+}
+.pub__name {
+  margin: 0.1rem 0 0;
+  font: 400 clamp(2rem, 1.6rem + 1.4vw, 2.5rem) / 1.1 var(--shop);
+  letter-spacing: -0.01em;
+}
+.pub__tag {
+  max-width: 40em;
+  margin: 0.55rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.pub__now {
+  max-width: 40em;
+  margin: 0.4rem 0 0;
+  color: var(--sub);
+}
+.pub__now b {
+  margin-right: 0.4em;
+  font: 400 1.0625rem / 1 var(--shop);
+  color: var(--ink);
+}
+.pub .stats {
+  margin: 0.55rem 0 0;
+}
+.pub__acts {
+  margin: 0.25rem 0 0;
+}
+
+/* ── 분류 탭 한 줄(가는 선으로 마감) ── */
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 0 1.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--rule);
+}
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  flex: none;
+  min-height: 48px;
+  font-size: 0.9375rem;
+  color: var(--sub);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+.tabs a:hover {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--line);
+}
+.tabs a[aria-current] {
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--pen);
+}
+.tabs .ico {
+  width: 0.7rem;
+  height: 0.7rem;
+  opacity: 0.7;
+}
+.tabs__sep {
+  flex: none;
+  width: 1px;
+  height: 1.1rem;
+  background: var(--line);
+}
+.tabs + .page-head {
+  padding-top: 2.5rem;
+}
+
+/* ── 단락(첫 화면의 태그별 묶음) ── */
+.shelf {
+  padding: 2.5rem 0 0;
+}
+.shelf + .shelf {
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--rule);
+}
+.shelf__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-bottom: 1.5rem;
+}
+.shelf__head h2 {
+  margin: 0;
+  font: 400 1.375rem / 1.2 var(--shop);
+  color: var(--sub);
+}
+.shelf__head a {
+  font-size: 0.9375rem;
+  color: var(--sub);
+  text-decoration: none;
+}
+.shelf__head a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.shelf .more {
+  margin-top: 2.5rem;
+}
+
+/* ── 카드 격자: 썸네일(2:1) / 굵은 제목 / 두 줄 요약 / 글쓴이·날짜·읽는 시간 ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.page-head + .cards {
+  margin-top: 2.25rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.card__media {
+  display: block;
+  text-decoration: none;
+}
+.thumb {
+  display: block;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* 도표(SVG): 자르지 않고 종이색 판 위에 통째로 */
+.thumb--fit {
+  background: #f7f6f1;
+}
+.thumb--fit img {
+  padding: 0.75rem 1rem;
+  object-fit: contain;
+}
+/* 그림 없는 글: 제목 글자로 만든 흑백 자리표시 */
+.thumb--type {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 1.15rem 0.85rem;
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+}
+.thumb__t {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  font: 400 clamp(1.125rem, 0.9rem + 0.8vw, 1.5rem) / 1.25 var(--shop);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.thumb__s {
+  font: 400 0.8125rem / 1 var(--shop);
+  color: var(--sub);
+}
+.card:hover .thumb img {
+  transform: scale(1.025);
+}
+.card:hover .thumb--type {
+  background: var(--mark);
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb img {
+    transition: none;
+  }
+}
+.card__body {
+  padding-top: 1.1rem;
+}
+.card__title {
+  margin: 0;
+  font: 800 1.25rem / 1.4 var(--body);
+  letter-spacing: -0.02em;
+}
+.card__title a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  text-decoration: none;
+}
+.card__title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+.card__sum {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0.45rem 0 0;
+  line-height: 1.55;
+  color: var(--sub);
+}
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0;
+  margin: 0.7rem 0 0;
+  font-size: 0.875rem;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.card__meta > * + *::before {
+  content: "·";
+  margin: 0 0.45em;
+  color: var(--line);
+}
+.card__by {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+}
+/* 글이 둘이면 2단 */
+.cards--n2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* 글이 하나면 넓은 카드 하나: 그림 왼쪽, 글 오른쪽 */
+.cards--n1 {
+  grid-template-columns: 1fr;
+}
+.cards--n1 .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 2.5rem;
+}
+.cards--n1 .card__body {
+  padding-top: 0;
+}
+.cards--n1 .card__title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  line-height: 1.3;
+}
+.cards--n1 .card__sum {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+}
+.cards--n1 .card__meta {
+  margin-top: 1rem;
+}
+
+/* ── 글 화면: 왼쪽 소개 단 · 가운데 본문 단(680px) · 오른쪽 목차 단 ── */
+.read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--col)) minmax(0, 1fr);
+  gap: 0 3rem;
+}
+.read > .post {
+  grid-column: 2;
+  min-width: 0;
+}
+.read__side {
+  padding-top: 3.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--sub);
+}
+.read__side--pub {
+  max-width: 10rem;
+}
+.read__side--pub p {
+  margin: 0.75rem 0 0;
+}
+.read__side--pub a {
+  color: var(--ink);
+}
+.read__side--toc {
+  padding-left: 0.5rem;
+}
+.toc-rail {
+  position: sticky;
+  top: 1.5rem;
+  max-width: 15rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  padding-left: 1rem;
+  border-left: 1px solid var(--rule);
+}
+.toc-rail__h {
+  margin: 0 0 0.5rem;
+  font: 400 1rem / 1.2 var(--shop);
+  color: var(--ink);
+}
+.toc-rail ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.toc-rail ul ul {
+  padding-left: 0.8rem;
+}
+.toc-rail li {
+  margin: 0;
+}
+.toc-rail a {
+  display: block;
+  padding: 0.2rem 0;
+  color: var(--sub);
+  text-decoration: none;
+}
+.toc-rail a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.toc-rail a.is-on {
+  color: var(--ink);
+  font-weight: 700;
+}
+.toc-rail__top {
+  margin: 0.75rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 1180px) {
+  .read {
+    grid-template-columns: minmax(0, var(--col));
+    justify-content: center;
+  }
+  .read > .post {
+    grid-column: 1;
+  }
+  .read__side {
+    display: none;
+  }
+}
+@media (min-width: 1181px) {
+  .toc--inline {
+    display: none;
+  }
+}
+
+/* 글 머리: 분류 알약 → 큰 제목 → 글쓴이 줄 */
+.post__head {
+  padding: 3.25rem 0 1.75rem;
+  border-bottom: 0;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 34px;
+  padding: 0 0.85rem;
+  font-size: 0.875rem;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  word-break: break-all;
+}
+.pill small {
+  font-size: 0.75rem;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.pill:hover {
+  border-color: var(--ink);
+  background: var(--mark);
+}
+.post__lead {
+  margin: 0.85rem 0 0;
+  font-size: 1.1875rem;
+}
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.byline__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.85rem;
+  margin: 0;
+}
+.byline__name {
+  font-weight: 700;
+}
+.byline .post__meta {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* 가는 선 두 줄 사이의 동작 줄 */
+.actbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 50px;
+  font-size: 0.9375rem;
+  border-block: 1px solid var(--rule);
+}
+.actbar a,
+.actbar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  color: var(--sub);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.actbar a:hover,
+.actbar__btn:hover {
+  color: var(--ink);
+}
+.actbar .ico {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+.toc--inline {
+  margin-top: 2rem;
+}
+
+/* 글 끝: 알약 → 동작 줄 → 글쓴이 → 실린 곳 → 연재 → 이전/다음 */
+.post__end {
+  margin-top: 3.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+.post__end > .pills {
+  margin-bottom: 1.75rem;
+}
+.about {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.75rem 0 0;
+}
+.about + .about {
+  padding-top: 1.5rem;
+}
+.about > div {
+  flex: 1;
+  min-width: 0;
+}
+.about__name {
+  margin: 0.2rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.about__name a {
+  text-decoration: none;
+}
+.about__name a:hover {
+  text-decoration: underline;
+}
+.about__meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.875rem;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.about__desc {
+  margin: 0.6rem 0 0;
+  font-size: 0.9375rem;
+}
+.about .logo {
+  width: 48px;
+  height: 48px;
+}
+.about__act {
+  flex: none;
+}
+.post__end .series {
+  margin-top: 2.5rem;
+}
+
+/* ── 좁은 화면 ── */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards--n1 .card {
+    grid-template-columns: 1fr;
+    gap: 1.1rem 0;
+  }
+}
+@media (max-width: 560px) {
+  .pub {
+    grid-template-columns: auto 1fr;
+    gap: 0 1rem;
+    padding-top: 2rem;
+  }
+  .pub .logo {
+    width: 56px;
+    height: 56px;
+  }
+  .pub__text {
+    display: contents;
+  }
+  .pub__name {
+    align-self: center;
+  }
+  .pub__tag,
+  .pub__now,
+  .pub .stats,
+  .pub__acts {
+    grid-column: 1 / -1;
+  }
+  .pub__tag {
+    margin-top: 1rem;
+  }
+  .pub__acts {
+    margin-top: 1rem;
+  }
+  .tabs {
+    gap: 0 1.25rem;
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+  }
+  .cards,
+  .cards--n2 {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+  .post__head {
+    padding-top: 2rem;
+  }
+  .about {
+    flex-wrap: wrap;
+  }
+  .about > div {
+    flex-basis: calc(100% - 48px - 1rem);
+  }
+  .about__act {
+    margin-left: calc(48px + 1rem);
+  }
+}
+
+/* 글 제목은 어디서나 고딕 굵게(카드·검색 결과·최근 글 줄이 같은 목소리). Do Hyeon 은 사이트·단락 이름과 자리표시에만 */
+.item__title {
+  font: 800 1.25rem / 1.4 var(--body);
+  letter-spacing: -0.02em;
 }

@@ -5,9 +5,7 @@
 {{- partial "page-head.html" (dict "title" .Title "desc" .Description "meta" ($meta | safeHTML)) }}
 {{- $pag := .Paginate $pages }}
 {{- with $pag.Pages }}
-<ul class="items">
-  {{- range . }}{{ partial "post-item.html" (dict "page" . "sum" true) }}{{ end }}
-</ul>
+{{- partial "cards.html" (dict "pages" . "h" "h2") }}
 {{- else }}
 <p class="empty">아직 쓴 글이 없습니다.</p>
 {{- end }}
