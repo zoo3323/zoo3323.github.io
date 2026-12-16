@@ -1,22 +1,23 @@
 {{- define "main" }}
-{{- $kind := .Data.Plural }}
-{{- if eq $kind "series" }}
-<header class="page-title">
-  <p class="page-title__kicker"><a href="{{ .Parent.RelPermalink }}">연재</a></p>
-  <h1>{{ .Title }} <small>{{ len .Pages }}</small></h1>
-  {{- with .Description }}<p class="page-title__desc">{{ . }}</p>{{ end }}
-</header>
+{{- $isSeries := eq .Data.Plural "series" }}
+{{- $pages := cond $isSeries .Pages.ByDate .Pages.ByDate.Reverse }}
+{{- $meta := "" }}
+{{- with $pages }}{{ $meta = printf "<span>글 <b>%d</b>편</span><span>마지막 글 %s</span>" (len .) (partial "date.html" (index $.Pages.ByDate.Reverse 0).Date) }}{{ end }}
+{{- partial "page-head.html" (dict
+  "title" (cond $isSeries .Title (printf "#%s" .Title))
+  "desc" (.Description | default (cond $isSeries "순서대로 읽으면 좋은 글 묶음입니다." (printf "‘%s’ 태그를 단 글입니다." .Title)))
+  "meta" ($meta | safeHTML)
+  "back" (dict "url" .Parent.RelPermalink "name" (cond $isSeries "연재 전체" "태그 전체"))) }}
+{{- if $isSeries }}
 <ol class="items items--series">
-  {{- range .Pages.ByDate }}{{ partial "post-item.html" (dict "page" . "sum" true) }}{{ end }}
+  {{- range $pages }}{{ partial "post-item.html" (dict "page" . "sum" true) }}{{ end }}
 </ol>
 {{- else }}
-<header class="page-title">
-  <p class="page-title__kicker"><a href="{{ .Parent.RelPermalink }}">태그</a></p>
-  <h1>#{{ .Title }} <small>{{ len .Pages }}</small></h1>
-</header>
 <ul class="items">
-  {{- range .Pages.ByDate.Reverse }}{{ partial "post-item.html" (dict "page" . "sum" true) }}{{ end }}
+  {{- range $pages }}{{ partial "post-item.html" (dict "page" . "sum" true) }}{{ end }}
 </ul>
 {{- end }}
-{{- with .OutputFormats.Get "rss" }}<p class="more"><a href="{{ .RelPermalink }}">이 {{ cond (eq $kind "series") "연재" "태그" }}의 RSS</a></p>{{ end }}
+{{- $links := slice (dict "url" .Parent.RelPermalink "name" (cond $isSeries "다른 연재" "다른 태그")) (dict "url" ("posts/" | relURL) "name" "모든 글") }}
+{{- with .OutputFormats.Get "rss" }}{{ $links = $links | append (dict "url" .RelPermalink "name" "이 묶음의 RSS") }}{{ end }}
+{{- partial "list-end.html" (dict "links" $links) }}
 {{- end }}

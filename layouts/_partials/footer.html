@@ -1,4 +1,30 @@
+{{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
 <footer class="foot">
-  <p>© {{ now.Year }} {{ site.Params.author }}</p>
-  <p class="foot__links"><a href="{{ site.Params.portfolio }}">포트폴리오</a><a href="{{ site.Params.github }}" rel="me">GitHub</a><a href="{{ "index.xml" | relURL }}">RSS</a></p>
+  <div class="foot__in">
+    <div class="foot__about">
+      <p class="foot__name"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
+      <p>{{ site.Params.footerNote | default site.Params.description }}</p>
+    </div>
+    <nav class="foot__cols" aria-label="바닥 메뉴">
+      <div>
+        <h2>둘러보기</h2>
+        <ul>
+          <li><a href="{{ "posts/" | relURL }}">글</a>{{ with $posts }} <small>{{ len . }}</small>{{ end }}</li>
+          <li><a href="{{ "tags/" | relURL }}">태그</a></li>
+          {{- if site.Taxonomies.series }}<li><a href="{{ "series/" | relURL }}">연재</a></li>{{ end }}
+          <li><a href="{{ "archives/" | relURL }}">보관함</a></li>
+          <li><a href="{{ "search/" | relURL }}">검색</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>바깥</h2>
+        <ul>
+          {{- with site.Params.portfolio }}<li><a href="{{ . }}">포트폴리오</a></li>{{ end }}
+          {{- with site.Params.github }}<li><a href="{{ . }}" rel="me">GitHub</a></li>{{ end }}
+          <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <p class="foot__base"><span>© {{ now.Year }} {{ site.Params.author }}</span><span>Hugo 로 만들고 GitHub Pages 에 올림</span></p>
 </footer>

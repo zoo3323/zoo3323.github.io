@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="sans-serif" font-size="14">
-  <rect width="640" height="300" fill="#ffffff"/>
+  <rect width="640" height="300" fill="none"/>
   <text x="20" y="28" font-size="16" font-weight="bold" fill="#222">로짓 z → softmax → 확률 p</text>
   <!-- logits -->
   <g transform="translate(40,60)">

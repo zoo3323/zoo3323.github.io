@@ -1,22 +1,33 @@
 {{- define "main" }}
-<header class="page-title">
-  <h1>{{ .Title }} <small>{{ len .Data.Terms }}</small></h1>
-</header>
-{{- if .Data.Terms }}
-{{- if eq .Data.Plural "series" }}
-<ul class="compact compact--terms">
-  {{- range .Data.Terms.ByCount }}
-  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><small>{{ .Count }}편</small></li>
+{{- $terms := .Data.Terms }}
+{{- $isSeries := eq .Data.Plural "series" }}
+{{- $meta := "" }}
+{{- with $terms }}{{ $top := index .ByCount 0 }}{{ $meta = printf "<span>%s <b>%d</b>개</span><span>가장 많은 것 %s%s (%d편)</span>" (cond $isSeries "연재" "태그") (len .) (cond $isSeries "" "#") ($top.Page.LinkTitle | htmlEscape) $top.Count }}{{ end }}
+{{- partial "page-head.html" (dict "title" .Title "desc" .Description "meta" ($meta | safeHTML)) }}
+{{- if $terms }}
+{{- if $isSeries }}
+<ul class="rows rows--lead">
+  {{- range $terms.ByCount }}
+  {{- $first := index .Pages.ByDate 0 }}
+  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span>{{ .Count }}편 · {{ partial "date.html" $first.Date }}부터</span></li>
   {{- end }}
 </ul>
 {{- else }}
-<ul class="tags">
-  {{- range .Data.Terms.Alphabetical }}
-  <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}<small>{{ .Count }}</small></a></li>
-  {{- end }}
-</ul>
+{{- partial "tag-cloud.html" $terms.ByCount }}
+{{- /* 태그마다 글 제목을 모아 보인다(보관함과 같은 짧은 줄) */}}
+{{- range $terms.ByCount }}
+<section class="group" id="t-{{ .Page.Title | urlize }}">
+  <h2 class="group__name"><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a> <small>{{ .Count }}</small></h2>
+  <ul class="compact">
+    {{- range .Pages.ByDate.Reverse }}
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
 {{- end }}
 {{- else }}
-<p class="empty">아직 없습니다.</p>
+<p class="empty">아직 없습니다. 글에 {{ cond $isSeries "series" "tags" }} 를 적으면 여기에 모입니다.</p>
 {{- end }}
+{{- partial "list-end.html" (dict "links" (slice (dict "url" ("posts/" | relURL) "name" "모든 글") (dict "url" ("archives/" | relURL) "name" "보관함") (dict "url" ("search/" | relURL) "name" "검색"))) }}
 {{- end }}

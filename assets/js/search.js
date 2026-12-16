@@ -7,6 +7,7 @@
   const input = form.querySelector("input");
   const note = document.querySelector("[data-search-note]");
   const out = document.querySelector("[data-search-results]");
+  const hint = document.querySelector("[data-search-hint]");
   const first = note.textContent;
   let index = null;
 
@@ -49,6 +50,7 @@
     if (!q) {
       out.innerHTML = "";
       note.textContent = first;
+      if (hint) hint.hidden = false;
       return;
     }
     const words = norm(q).split(/\s+/).filter(Boolean);
@@ -69,13 +71,15 @@
       if (ok) hits.push([score, p]);
     }
     hits.sort((a, b) => b[0] - a[0]);
+    if (hint) hint.hidden = hits.length > 0;
     note.textContent = hits.length ? `‘${q}’ 이(가) 든 글 ${hits.length}편` : `‘${q}’ 이(가) 든 글이 없습니다. 낱말을 줄이거나 바꿔 보세요.`;
     out.innerHTML = hits
       .map(([, p]) => {
         const body = p.summary && words.some((w) => norm(p.summary).includes(w)) ? p.summary : around(p.content, words[0]);
         const tags = (p.tags || []).map((t) => `<span>#${esc(t)}</span>`).join("");
-        return `<li class="item"><a class="item__title" href="${esc(p.url)}">${mark(p.title, words)}</a>
-<p class="item__sum">${mark(body, words)}</p><p class="item__meta"><span>${esc(p.date)}</span><span class="item__tags">${tags}</span></p></li>`;
+        const rt = p.minutes ? `<span>${esc(String(p.minutes))}분</span>` : "";
+        return `<li class="item"><h2 class="item__title"><a href="${esc(p.url)}">${mark(p.title, words)}</a></h2>
+<p class="item__sum">${mark(body, words)}</p><p class="item__meta"><span>${esc(p.date)}</span>${rt}<span class="item__tags">${tags}</span></p></li>`;
       })
       .join("");
   };

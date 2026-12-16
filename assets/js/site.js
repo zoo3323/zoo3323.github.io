@@ -25,11 +25,11 @@
   dark.addEventListener("change", label);
   label();
 
-  // ── 코드 블록 복사
-  for (const pre of document.querySelectorAll(".prose .highlight pre, .prose pre:not(.highlight pre)")) {
-    const box = pre.closest(".highlight") || pre;
-    if (box.querySelector(".copy")) continue;
-    const code = pre.querySelector("code") || pre;
+  // ── 코드 블록 복사: 위 띠(.code__bar)에 단추를 붙인다
+  for (const fig of document.querySelectorAll(".prose figure.code")) {
+    const bar = fig.querySelector(".code__bar");
+    const code = fig.querySelector("pre code") || fig.querySelector("pre");
+    if (!bar || !code || bar.querySelector(".copy")) continue;
     const b = document.createElement("button");
     b.type = "button";
     b.className = "copy";
@@ -43,8 +43,6 @@
       }
       setTimeout(() => (b.textContent = "복사"), 1600);
     });
-    box.classList.add("has-copy");
-    box.append(b);
+    bar.append(b);
   }
-
 })();

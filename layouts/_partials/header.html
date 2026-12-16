@@ -6,9 +6,11 @@
       {{- range site.Menus.main }}
       {{- $on := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}
       {{- with .Page }}{{ if and (not $on) (eq $page.Section .Section) (ne .Section "") }}{{ $on = true }}{{ end }}{{ end }}
-      <a href="{{ .URL }}"{{ if $on }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- /* 연재 쪽은 '태그' 메뉴 아래로 본다 */}}
+      {{- if and (eq .Identifier "tags") (eq $page.Section "series") }}{{ $on = true }}{{ end }}
+      <a href="{{ .URL }}"{{ if $on }} aria-current="page"{{ end }}><span>{{ .Name }}</span></a>
       {{- end }}
-      <a href="{{ site.Params.portfolio }}">포트폴리오</a>
+      <a class="nav__out" href="{{ site.Params.portfolio }}">포트폴리오{{ partial "icon.html" "out" }}</a>
       <a class="nav__icon nav__search" href="{{ "search/" | relURL }}" aria-label="검색" title="검색"{{ if eq .Layout "search" }} aria-current="page"{{ end }}>{{ partial "icon.html" "search" }}</a>
       <button class="nav__icon" type="button" data-theme-toggle aria-label="밝은/어두운 화면 바꾸기" title="밝은/어두운 화면 바꾸기">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
     </nav>

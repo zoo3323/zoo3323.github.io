@@ -1,9 +1,9 @@
-{{- /* 글 목록의 한 줄: 제목, 날짜, 한 줄 요약, 태그. 인자: dict "page" "sum"(요약을 보일지) */ -}}
-{{- $p := .page }}
+{{- /* 글 목록의 한 항목: 제목 / 한 줄 요약 / 날짜 · 읽는 시간 · 태그. 인자: dict "page" "sum"(요약을 보일지) "h"(제목 태그, 기본 h2) */ -}}
+{{- $p := .page }}{{ $h := .h | default "h2" }}
 <li class="item">
-  <a class="item__title" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
-  {{- if .sum }}<p class="item__sum">{{ $p.Summary | plainify | htmlUnescape | truncate 110 }}</p>{{ end }}
-  <p class="item__meta">{{ partial "date.html" $p.Date }}
+  {{ printf "<%s class=\"item__title\">" $h | safeHTML }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ printf "</%s>" $h | safeHTML }}
+  {{- if .sum }}{{ with $p.Summary | plainify | htmlUnescape }}<p class="item__sum">{{ . | truncate 140 }}</p>{{ end }}{{ end }}
+  <p class="item__meta">{{ partial "date.html" $p.Date }}<span>{{ $p.ReadingTime }}분</span>
     {{- with $p.GetTerms "tags" }}<span class="item__tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</span>{{ end }}
   </p>
 </li>

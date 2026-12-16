@@ -1,17 +1,67 @@
 {{- define "main" }}
 {{- partial "moved.html" . }}
-{{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
-<section class="intro">
-  <h1 class="vh">{{ site.Title }}</h1>
-  <p class="intro__line">{{ site.Params.intro }}</p>
+{{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
+{{- $tags := site.Taxonomies.tags }}
+{{- $series := site.Taxonomies.series }}
+<section class="intro" aria-labelledby="intro-title">
+  <h1 class="intro__title" id="intro-title">{{ site.Title }}</h1>
+  <p class="intro__lead">{{ site.Params.intro | default site.Params.description }}</p>
+  {{- with site.Params.now }}
+  <p class="intro__now"><b>요즘</b> {{ . }}</p>
+  {{- end }}
+  {{- partial "site-stats.html" (dict "posts" $posts "tags" $tags "series" $series) }}
+  <p class="intro__links">
+    {{- with site.Params.portfolio }}<a href="{{ . }}">포트폴리오</a>{{ end }}
+    {{- with site.Params.github }}<a href="{{ . }}" rel="me">GitHub</a>{{ end }}
+    <a href="{{ "index.xml" | relURL }}">RSS</a>
+  </p>
 </section>
-<h2 class="list-head">최근 글</h2>
-{{- with $posts }}
-<ul class="items">
-  {{- range first 10 . }}{{ partial "post-item.html" (dict "page" . "sum" true) }}{{ end }}
-</ul>
-{{- if gt (len .) 10 }}<p class="more"><a href="{{ "posts/" | relURL }}">글 모두 보기 ({{ len . }}) →</a></p>{{ end }}
-{{- else }}
-<p class="empty">아직 쓴 글이 없습니다.</p>
+
+<section class="block" aria-labelledby="recent">
+  <div class="block__head">
+    <h2 id="recent">최근 글</h2>
+    {{- if $posts }}<a href="{{ "archives/" | relURL }}">모두 보기 →</a>{{ end }}
+  </div>
+  {{- with $posts }}
+  {{- $recent := first 10 . }}
+  {{- $years := slice }}{{ range $recent }}{{ $years = $years | append (.Date.Format "2006") }}{{ end }}
+  {{- $multi := gt (len (uniq $years)) 1 }}
+  <ul class="items">
+    {{- $prev := "" }}
+    {{- range $recent }}
+    {{- $y := .Date.Format "2006" }}
+    {{- if and $multi (ne $y $prev) }}<li class="items__year" aria-hidden="true">{{ $y }}</li>{{ end }}
+    {{- $prev = $y }}
+    {{- partial "post-item.html" (dict "page" . "sum" true "h" "h3") }}
+    {{- end }}
+  </ul>
+  {{- if gt (len .) 10 }}<p class="more"><a href="{{ "posts/" | relURL }}">글 {{ len . }}편 모두 보기 →</a></p>{{ end }}
+  {{- else }}
+  <p class="empty">아직 쓴 글이 없습니다. 첫 글이 올라오면 여기에 보입니다.</p>
+  {{- end }}
+</section>
+
+{{- if $tags }}
+<section class="block" aria-labelledby="topics">
+  <div class="block__head">
+    <h2 id="topics">태그</h2>
+    <a href="{{ "tags/" | relURL }}">태그별로 보기 →</a>
+  </div>
+  {{- partial "tag-cloud.html" (first 24 $tags.ByCount) }}
+</section>
+{{- end }}
+
+{{- if $series }}
+<section class="block" aria-labelledby="series">
+  <div class="block__head">
+    <h2 id="series">연재</h2>
+  </div>
+  <ul class="rows">
+    {{- range $series.ByCount }}
+    {{- $first := index .Pages.ByDate 0 }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span>{{ .Count }}편 · {{ partial "date.html" $first.Date }}부터</span></li>
+    {{- end }}
+  </ul>
+</section>
 {{- end }}
 {{- end }}

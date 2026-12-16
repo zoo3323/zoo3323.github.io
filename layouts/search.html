@@ -1,13 +1,18 @@
 {{- define "main" }}
-<header class="page-title">
-  <h1>{{ .Title }}</h1>
-</header>
+{{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- partial "page-head.html" (dict "title" .Title "desc" "제목, 요약, 본문, 태그에서 찾습니다. 띄어 쓴 낱말은 모두 든 글만 보입니다." "meta" (printf "<span>글 <b>%d</b>편에서 찾음</span>" (len $posts) | safeHTML)) }}
 <form class="find" role="search" data-search>
   <label class="vh" for="q">검색어</label>
-  <input id="q" name="q" type="search" placeholder="찾을 낱말 (띄어 쓰면 모두 든 글)" autocomplete="off" autofocus>
+  <input id="q" name="q" type="search" placeholder="예: softmax 수식" autocomplete="off" enterkeyhint="search">
   <button class="btn" type="submit">찾기</button>
 </form>
-<p class="search-note" data-search-note aria-live="polite">제목, 요약, 본문, 태그에서 찾습니다.</p>
+<p class="search-note" data-search-note aria-live="polite"></p>
 <ul class="items" data-search-results></ul>
+{{- with site.Taxonomies.tags }}
+<section class="block block--quiet" data-search-hint>
+  <div class="block__head"><h2>태그로 찾기</h2></div>
+  {{- partial "tag-cloud.html" (first 24 .ByCount) }}
+</section>
+{{- end }}
 <noscript><p class="empty">검색은 자바스크립트가 필요합니다. <a href="{{ "archives/" | relURL }}">보관함</a>에서 모든 글을 볼 수 있습니다.</p></noscript>
 {{- end }}

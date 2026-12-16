@@ -1,17 +1,19 @@
 {{- define "main" }}
 {{- $series := .GetTerms "series" }}
-{{- $hasToc := and (.Param "toc") (gt (len (findRE `<li>` .TableOfContents)) 1) }}
+{{- $tags := .GetTerms "tags" }}
+{{- $hasToc := and (.Param "toc") (gt (len (findRE `<li>` .TableOfContents)) 2) }}
 <article class="post">
   <header class="post__head">
     <h1 class="post__title">{{ .Title }}</h1>
+    {{- if isset .Params "summary" }}{{ with .RawSummary }}<p class="post__lead">{{ . }}</p>{{ end }}{{ end }}
     <p class="post__meta">
-      {{ partial "date.html" .Date }}
-      {{- if gt (.Lastmod.Sub .Date).Hours 24 }} <span class="post__mod">(고침 {{ partial "date.html" .Lastmod }})</span>{{ end }}
-      <span aria-hidden="true">·</span> {{ .ReadingTime }}분
-      {{- range first 1 $series }} <span aria-hidden="true">·</span> <a href="{{ .RelPermalink }}">연재 {{ .LinkTitle }}</a>{{ end }}
+      {{- partial "date.html" .Date }}
+      {{- if gt (.Lastmod.Sub .Date).Hours 24 }}<span>고침 {{ partial "date.html" .Lastmod }}</span>{{ end }}
+      <span>{{ .ReadingTime }}분 분량</span>
+      {{- range first 1 $series }}<span><a href="{{ .RelPermalink }}">연재 「{{ .LinkTitle }}」</a></span>{{ end }}
     </p>
-    {{- with .GetTerms "tags" }}
-    <p class="post__tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</p>
+    {{- with $tags }}
+    <p class="chips">{{ range . }}<a class="chip" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</p>
     {{- end }}
   </header>
 
@@ -26,26 +28,40 @@
 {{ .Content }}
   </div>
 
-  {{- range first 1 $series }}
-  {{- $all := .Pages.ByDate }}
-  <nav class="series" aria-label="연재 {{ .LinkTitle }}">
-    <p class="series__name">연재 <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> <small>{{ len $all }}편</small></p>
-    <ol>
-      {{- range $all }}
-      <li>{{ if eq . $ }}<b aria-current="page">{{ .LinkTitle }}</b>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</li>
-      {{- end }}
-    </ol>
-  </nav>
-  {{- end }}
-</article>
+  <footer class="post__end">
+    <p class="post__stamp">
+      {{- partial "date.html" .Date }}에 씀
+      {{- if gt (.Lastmod.Sub .Date).Hours 24 }} · {{ partial "date.html" .Lastmod }}에 고침{{ end }}
+      {{- with site.Params.author }} · {{ . }}{{ end }}
+    </p>
+    {{- with $tags }}
+    <p class="chips">{{ range . }}<a class="chip" href="{{ .RelPermalink }}">#{{ .LinkTitle }}<small>{{ len .Pages }}</small></a>{{ end }}</p>
+    {{- end }}
 
-{{- /* 이전 글(더 오래된 글)·다음 글(더 새 글). Hugo 의 Pages.Next 는 정렬에서 앞쪽(ByDate 면 더 오래된 글)을 준다 */}}
-{{- $posts := (where site.RegularPages "Section" .Section).ByDate }}
-{{- $older := $posts.Next . }}{{ $newer := $posts.Prev . }}
-{{- if or $older $newer }}
-<nav class="near" aria-label="이전 글과 다음 글">
-  {{- with $older }}<a class="near__prev" href="{{ .RelPermalink }}"><span>← 이전 글</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
-  {{- with $newer }}<a class="near__next" href="{{ .RelPermalink }}"><span>다음 글 →</span>{{ .Title }}</a>{{ end }}
-</nav>
-{{- end }}
+    {{- range first 1 $series }}
+    {{- $all := .Pages.ByDate }}
+    <nav class="series" aria-label="연재 {{ .LinkTitle }}">
+      <p class="series__name"><a href="{{ .RelPermalink }}">연재 「{{ .LinkTitle }}」</a> <small>{{ len $all }}편</small></p>
+      <ol>
+        {{- range $all }}
+        <li>{{ if eq . $ }}<b aria-current="page">{{ .LinkTitle }}</b> <small>지금 글</small>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</li>
+        {{- end }}
+      </ol>
+    </nav>
+    {{- end }}
+
+    {{- /* 이전 글(더 오래된 글)·다음 글(더 새 글). Hugo 의 Pages.Next 는 정렬에서 앞쪽(ByDate 면 더 오래된 글)을 준다 */}}
+    {{- $posts := (where site.RegularPages "Section" .Section).ByDate }}
+    {{- $older := $posts.Next . }}{{ $newer := $posts.Prev . }}
+    {{- if or $older $newer }}
+    <nav class="near" aria-label="이전 글과 다음 글">
+      {{- with $older }}<a class="near__prev" href="{{ .RelPermalink }}"><span>← 이전 글</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{- with $newer }}<a class="near__next" href="{{ .RelPermalink }}"><span>다음 글 →</span>{{ .Title }}</a>{{ end }}
+    </nav>
+    {{- end }}
+    <p class="list-end__links">
+      <a href="{{ "posts/" | relURL }}">모든 글</a><a href="{{ "archives/" | relURL }}">보관함</a><a href="#main">맨 위로 ↑</a>
+    </p>
+  </footer>
+</article>
 {{- end }}

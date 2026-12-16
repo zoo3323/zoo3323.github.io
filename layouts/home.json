@@ -9,6 +9,7 @@
       "date" (.Date.Format "2006. 1. 2.")
       "summary" (.Summary | plainify | htmlUnescape)
       "content" (partial "search-text.html" .)
+      "minutes" .ReadingTime
       "tags" $tags "series" $series) -}}
 {{- end -}}
 {{- $list | jsonify -}}

@@ -1,0 +1,12 @@
+{{- /* 실제 값으로 센 한 줄: 글 수, 마지막 글 날짜, 태그·연재 수. 인자: dict posts tags series */ -}}
+{{- $n := len .posts }}
+<p class="stats">
+  {{- if $n }}
+  <span>글 <b>{{ $n }}</b>편</span>
+  <span>마지막 글 {{ partial "date.html" (index .posts 0).Date }}</span>
+  {{- with .tags }}<span>태그 <b>{{ len . }}</b>개</span>{{ end }}
+  {{- with .series }}<span>연재 <b>{{ len . }}</b>개</span>{{ end }}
+  {{- else }}
+  <span>아직 글이 없습니다</span>
+  {{- end }}
+</p>

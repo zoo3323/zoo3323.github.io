@@ -7,6 +7,10 @@ enableRobotsTXT: true         # layouts/robots.txt (포트폴리오 sitemap 도 
 enableEmoji: false
 capitalizeListTitles: false  # 태그 이름을 적은 그대로(softmax → Softmax 로 바꾸지 않음)
 summaryLength: 60
+enableGitInfo: true          # 글의 고친 날을 git 기록에서 읽는다(Actions 는 fetch-depth: 0)
+
+frontmatter:
+  lastmod: [lastmod, ":git", date]
 
 pagination:
   pagerSize: 20
@@ -26,8 +30,14 @@ permalinks:
 params:
   description: "AI 개발 공부 기록"
   author: NamJuKim
-  # 첫 화면 맨 위의 소개(임시 문구, 사용자가 바꾼다)
+  # ── 사용자가 채울 것 ──────────────────────────────
+  # 첫 화면 맨 위 소개. 두세 문장. 비워 두면 description 을 쓴다.
   intro: "AI 개발을 공부하며 정리한 것을 적어 두는 곳입니다."
+  # 요즘 공부하는 것 한두 줄. 비워 두면 첫 화면에서 이 줄을 숨긴다.
+  now: ""
+  # 바닥글의 짧은 소개. 비워 두면 description 을 쓴다.
+  footerNote: ""
+  # ──────────────────────────────────────────────
   portfolio: "https://zoo3323.github.io/portfolio/"
   github: "https://github.com/zoo3323"
   mainSections: [posts]
@@ -53,6 +63,8 @@ menus:
 
 markup:
   goldmark:
+    parser:
+      wrapStandAloneImageWithinParagraph: false   # 한 줄짜리 그림은 <figure>(설명 붙음)로
     renderer:
       unsafe: false
     extensions:
