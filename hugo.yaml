@@ -1,0 +1,93 @@
+baseURL: "https://zoo3323.github.io/blog/"
+locale: ko-KR
+defaultContentLanguage: ko
+hasCJKLanguage: true          # 한글 글자 수로 읽는 시간·요약 길이를 센다
+title: NamJuKim 블로그
+theme: PaperMod
+enableRobotsTXT: true
+enableEmoji: true
+
+pagination:
+  pagerSize: 10
+
+outputs:
+  home: [HTML, RSS, JSON]     # JSON 은 검색 색인(index.json)
+
+taxonomies:
+  tag: tags
+
+params:
+  env: production
+  assets:
+    favicon: favicon.svg
+    favicon16x16: favicon.svg
+    favicon32x32: favicon.svg
+    apple_touch_icon: favicon.svg
+    safari_pinned_tab: favicon.svg
+  author: NamJuKim
+  description: "NamJuKim 의 개인 블로그"
+  defaultTheme: auto          # 시스템 설정을 따라 밝은/어두운 테마
+  disableThemeToggle: false
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: false
+  ShowRssButtonInSectionTermList: true
+  ShowToc: true
+  TocOpen: false
+  ShowAllPagesInArchive: true
+  DateFormat: "2006-01-02"
+  mainSections: [posts]
+  homeInfoParams:
+    Title: "NamJuKim 블로그"
+    Content: "공부하고 만든 것을 적어 둡니다."
+  socialIcons:
+    - name: github
+      url: "https://github.com/zoo3323"
+    - name: rss
+      url: "https://zoo3323.github.io/blog/index.xml"
+  fuseOpts:
+    keys: [title, permalink, summary, content]
+
+menu:
+  main:
+    - identifier: posts
+      name: 글
+      url: posts/
+      weight: 10
+    - identifier: archives
+      name: 보관함
+      url: archives/
+      weight: 20
+    - identifier: tags
+      name: 태그
+      url: tags/
+      weight: 30
+    - identifier: search
+      name: 검색
+      url: search/
+      weight: 40
+    - identifier: portfolio
+      name: 포트폴리오
+      url: "https://zoo3323.github.io/"
+      weight: 50
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+    extensions:
+      passthrough:             # $...$, $$...$$ 를 그대로 넘겨 KaTeX 로 렌더링
+        enable: true
+        delimiters:
+          inline:
+            - ['\(', '\)']
+            - ['$', '$']
+          block:
+            - ['\[', '\]']
+            - ['$$', '$$']
+  highlight:
+    noClasses: false
+    lineNos: false

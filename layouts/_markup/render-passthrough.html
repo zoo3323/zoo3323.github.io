@@ -1,0 +1,15 @@
+{{- /* $...$ 와 $$...$$ 를 빌드할 때 KaTeX HTML 로 바꾼다(브라우저 JS 불필요).
+       머리말에 math: true 가 없는 글에서는 원래 글자를 그대로 둔다. */ -}}
+{{- if .Page.Param "math" }}
+  {{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") }}
+  {{- with try (transform.ToMath .Inner $opts) }}
+    {{- with .Err }}
+      {{- errorf "수식을 렌더링하지 못했습니다: %s (%s)" . $.Position }}
+    {{- else }}
+      {{- .Value }}
+    {{- end }}
+  {{- end }}
+{{- else }}
+  {{- $d := cond (eq .Type "block") "$$" "$" }}
+  {{- printf "%s%s%s" $d .Inner $d }}
+{{- end -}}
