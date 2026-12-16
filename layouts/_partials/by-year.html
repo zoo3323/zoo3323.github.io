@@ -1,0 +1,11 @@
+{{- /* 글을 해마다 묶은 짧은 목록(날짜·제목) */ -}}
+{{- range .GroupByDate "2006" }}
+<section class="year">
+  <h2 class="year__name">{{ .Key }} <small>{{ len .Pages }}</small></h2>
+  <ul class="compact">
+    {{- range .Pages }}
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

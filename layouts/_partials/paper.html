@@ -1,9 +1,0 @@
-{{- /* 두 고리에 건 흰 종이(포트폴리오의 소개·프로젝트 쪽과 같은 모양). 인자: dict "body" HTML "class" 덧붙일 class */ -}}
-<div class="hung {{ .class }}">
-  {{ partial "hook.html" -7 }}{{ partial "hook.html" 7 }}
-  <div class="paper">
-    <div class="paper__in">
-{{ .body }}
-    </div>
-  </div>
-</div>

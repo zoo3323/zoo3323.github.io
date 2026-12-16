@@ -1,4 +1,4 @@
-// 검색: index.json(제목, 요약, 본문, 주제, 태그)을 받아 브라우저에서 찾는다.
+// 검색: index.json(제목, 요약, 본문, 태그, 연재)을 받아 브라우저에서 찾는다.
 // 띄어 쓴 낱말이 모두 든 글만 보이고, 제목에 든 글을 앞에 둔다. 한글은 낱말 일부로도 찾는다(「엔트로」 → 엔트로피).
 (() => {
   const me = document.currentScript;
@@ -34,7 +34,7 @@
     index = (await res.json()).map((p) => ({
       ...p,
       _title: norm(p.title),
-      _meta: norm([...(p.topics || []), ...(p.tags || []), ...(p.series || [])].join(" ")),
+      _meta: norm([...(p.tags || []), ...(p.series || [])].join(" ")),
       _all: norm([p.title, p.summary, p.content].join(" ")),
     }));
     return index;
@@ -73,10 +73,9 @@
     out.innerHTML = hits
       .map(([, p]) => {
         const body = p.summary && words.some((w) => norm(p.summary).includes(w)) ? p.summary : around(p.content, words[0]);
-        const topic = p.topics && p.topics[0] ? `<span class="sticker" style="--tone:${esc(p.tone)}">${esc(p.topics[0])}</span>` : "";
-        return `<li class="row"><span class="row__date">${esc(p.date)}</span><div class="row__body">
-<a class="row__title" href="${esc(p.url)}">${mark(p.title, words)}</a>
-<p class="row__sum">${mark(body, words)}</p><p class="row__meta">${topic}${(p.tags || []).map((t) => `<span>#${esc(t)}</span>`).join("")}</p></div></li>`;
+        const tags = (p.tags || []).map((t) => `<span>#${esc(t)}</span>`).join("");
+        return `<li class="item"><a class="item__title" href="${esc(p.url)}">${mark(p.title, words)}</a>
+<p class="item__sum">${mark(body, words)}</p><p class="item__meta"><span>${esc(p.date)}</span><span class="item__tags">${tags}</span></p></li>`;
       })
       .join("");
   };

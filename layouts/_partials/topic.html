@@ -1,4 +1,0 @@
-{{- /* 글의 첫 주제 쪽(없으면 nil) */ -}}
-{{- $t := false -}}
-{{- with .GetTerms "topics" }}{{ $t = index . 0 }}{{ end -}}
-{{- return $t -}}

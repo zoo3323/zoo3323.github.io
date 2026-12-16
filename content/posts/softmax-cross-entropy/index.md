@@ -2,9 +2,8 @@
 title: "서식 예시: softmax 와 cross entropy"
 date: 2026-12-16T12:00:00+09:00
 draft: false
-topics: ["머신러닝"]
 series: ["블로그 서식 예시"]
-tags: ["예시", "수식", "softmax"]
+tags: ["머신러닝", "수식", "예시"]
 summary: "이 블로그에서 쓸 수 있는 서식(소제목, 수식, 코드, 표, 그림, 각주)을 softmax 와 cross entropy 정의로 보여 주는 예시 글."
 math: true
 toc: true

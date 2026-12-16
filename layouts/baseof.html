@@ -3,13 +3,13 @@
 <head>
 {{- partial "head.html" . }}
 </head>
-<body class="is-{{ .Kind }}{{ with .Layout }} is-{{ . }}{{ end }}">
+<body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<div class="wall">
 {{- partial "header.html" . }}
-<main id="main">
+<main id="main" class="wrap">
 {{- block "main" . }}{{ end }}
 </main>
+<div class="wrap">
 {{- partial "footer.html" . }}
 </div>
 {{- partial "scripts.html" . }}

@@ -1,13 +1,12 @@
 {{- define "main" }}
-<div class="lost">
-  {{ partial "hook.html" }}
-  <div class="sticky sticky--lemon lost__note" style="--tilt:1.4deg">
-    <p class="sticky__title">빈 고리입니다</p>
-    <p>찾는 쪽이 여기에 없습니다. 주소가 바뀌었거나 지운 글일 수 있습니다.</p>
-    <p class="lost__moved"><b>포트폴리오는 <a href="{{ "portfolio/" | relURL }}">/portfolio/</a> 로 옮겼습니다.</b></p>
-    <p class="lost__guess" data-guess hidden>혹시 이 쪽을 찾으셨나요? <a href="#"></a></p>
-    <p class="lost__btns"><a class="btn btn--small" href="{{ "/" | relURL }}">{{ partial "icon.html" "back" }} 첫 화면</a> <a class="btn btn--small" href="{{ "search/" | relURL }}">{{ partial "icon.html" "search" }} 검색</a></p>
-  </div>
+<header class="page-title">
+  <h1>찾는 쪽이 없습니다</h1>
+</header>
+<div class="prose">
+  <p>주소가 바뀌었거나 지운 글일 수 있습니다.</p>
+  <p><strong>포트폴리오는 <a href="{{ "portfolio/" | relURL }}">/portfolio/</a> 로 옮겼습니다.</strong></p>
+  <p data-guess hidden>혹시 이 쪽을 찾으셨나요? <a href="#"></a></p>
+  <p><a href="{{ "/" | relURL }}">첫 화면</a> · <a href="{{ "search/" | relURL }}">검색</a> · <a href="{{ "archives/" | relURL }}">보관함</a></p>
 </div>
 {{- /* 옛 주소로 들어온 사람에게 새 주소를 짐작해 알려 준다: /blog/… 는 블로그 맨 위로, 그 밖은 /portfolio/ 아래로 */}}
 <script>
@@ -15,7 +14,7 @@
   var p = location.pathname, g = null;
   if (p === "/404.html") return;
   if (/^\/blog(\/|$)/.test(p)) g = p.replace(/^\/blog/, "") || "/";
-  else if (!/^\/(portfolio|posts|topics|series|tags|archives|search)(\/|$)/.test(p) && p !== "/") g = "/portfolio" + p;
+  else if (!/^\/(portfolio|posts|series|tags|archives|search)(\/|$)/.test(p) && p !== "/") g = "/portfolio" + p;
   if (!g) return;
   var box = document.querySelector("[data-guess]"), a = box.querySelector("a");
   a.href = g; a.textContent = decodeURI(g); box.hidden = false;

@@ -9,28 +9,25 @@ capitalizeListTitles: false  # 태그 이름을 적은 그대로(softmax → Sof
 summaryLength: 60
 
 pagination:
-  pagerSize: 12
+  pagerSize: 20
 
 outputs:
   home: [HTML, RSS, JSON]     # JSON 은 검색 색인(index.json)
 
-# 글을 묶는 세 가지. 글 머리말에 topics / series / tags 로 적는다.
+# 글 머리말에 tags(태그), series(연재)로 적는다.
 taxonomies:
-  topic: topics               # 주제: 큰 갈래. 글마다 하나(많아야 둘)
-  series: series              # 연재: 순서가 있는 글 묶음
-  tag: tags                   # 태그: 자잘한 낱말
+  tag: tags                   # 태그: 주제 낱말 몇 개
+  series: series              # 연재: 순서대로 읽을 글 묶음(글 안에 연재 목차가 붙는다)
 
 permalinks:
   page:
     posts: /posts/:contentbasename/
 
 params:
-  description: "공부한 것을 차곡차곡 쌓아 두는 기록장"
+  description: "AI 개발 공부 기록"
   author: NamJuKim
-  # 첫 화면 맨 위의 소개 두 줄(임시 문구, 사용자가 바꾼다)
-  intro:
-    - "AI 개발을 공부하며 정리한 것을 쌓아 두는 곳입니다."
-    - "개념은 정의와 수식으로, 구현은 코드로 남깁니다."
+  # 첫 화면 맨 위의 소개(임시 문구, 사용자가 바꾼다)
+  intro: "AI 개발을 공부하며 정리한 것을 적어 두는 곳입니다."
   portfolio: "https://zoo3323.github.io/portfolio/"
   github: "https://github.com/zoo3323"
   mainSections: [posts]
@@ -45,22 +42,14 @@ menus:
       name: 글
       pageRef: /posts
       weight: 10
-    - identifier: topics
-      name: 주제
-      pageRef: /topics
-      weight: 20
-    - identifier: series
-      name: 연재
-      pageRef: /series
-      weight: 30
     - identifier: tags
       name: 태그
       pageRef: /tags
-      weight: 40
+      weight: 20
     - identifier: archives
       name: 보관함
       pageRef: /archives
-      weight: 50
+      weight: 30
 
 markup:
   goldmark:

@@ -1,5 +1,0 @@
-{{- /* 목록 쪽 머리: 벽에 쓴 큰 이름과 한 줄. 인자: dict "title" "count" "desc" "tone" */ -}}
-<header class="page-head">
-  <h1 class="page-head__title">{{ if .tone }}<span class="page-head__dot" style="--tone:{{ .tone }}" aria-hidden="true"></span>{{ end }}{{ .title }}{{ with .count }}<span class="count">{{ . }}</span>{{ end }}</h1>
-  {{- with .desc }}<p class="page-head__desc">{{ . }}</p>{{ end }}
-</header>

@@ -1,10 +1,15 @@
 {{- define "main" }}
 {{- $pages := .Pages.ByDate.Reverse }}
-{{ partial "page-head.html" (dict "title" .Title "count" (len $pages) "desc" .Description) }}
-{{ partial "topic-chips.html" . }}
+<header class="page-title">
+  <h1>{{ .Title }} <small>{{ len $pages }}</small></h1>
+</header>
 {{- $pag := .Paginate $pages }}
-{{- $body := "" }}
-{{- if $pag.Pages }}{{ $body = partial "rows-by-year.html" $pag.Pages }}{{ else }}{{ $body = `<p class="empty-line">아직 쓴 글이 없습니다.</p>` | safeHTML }}{{ end }}
-{{ partial "paper.html" (dict "body" $body) }}
+{{- with $pag.Pages }}
+<ul class="items">
+  {{- range . }}{{ partial "post-item.html" (dict "page" . "sum" true) }}{{ end }}
+</ul>
+{{- else }}
+<p class="empty">아직 쓴 글이 없습니다.</p>
+{{- end }}
 {{ partial "pager.html" . }}
 {{- end }}

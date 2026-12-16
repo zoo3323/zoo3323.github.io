@@ -6,9 +6,9 @@
     <line x1="0" y1="180" x2="230" y2="180" stroke="#888"/>
     <line x1="0" y1="90" x2="230" y2="90" stroke="#ccc" stroke-dasharray="4 4"/>
     <text x="-8" y="94" text-anchor="end" fill="#666" font-size="12">0</text>
-    <rect x="20"  y="30"  width="50" height="60" fill="#4c78a8"/>
-    <rect x="90"  y="60"  width="50" height="30" fill="#4c78a8"/>
-    <rect x="160" y="90"  width="50" height="30" fill="#e45756"/>
+    <rect x="20"  y="30"  width="50" height="60" fill="#6b6b66"/>
+    <rect x="90"  y="60"  width="50" height="30" fill="#6b6b66"/>
+    <rect x="160" y="90"  width="50" height="30" fill="#b5b4ad"/>
     <text x="45"  y="24"  text-anchor="middle" fill="#222">2.0</text>
     <text x="115" y="54"  text-anchor="middle" fill="#222">1.0</text>
     <text x="185" y="138" text-anchor="middle" fill="#222">−1.0</text>
@@ -23,9 +23,9 @@
   <!-- probs -->
   <g transform="translate(370,60)">
     <line x1="0" y1="180" x2="230" y2="180" stroke="#888"/>
-    <rect x="20"  y="58.6"  width="50" height="121.4" fill="#54a24b"/>
-    <rect x="90"  y="135.4" width="50" height="44.6"  fill="#54a24b"/>
-    <rect x="160" y="174.0" width="50" height="6.0"   fill="#54a24b"/>
+    <rect x="20"  y="58.6"  width="50" height="121.4" fill="#2a2a2c"/>
+    <rect x="90"  y="135.4" width="50" height="44.6"  fill="#2a2a2c"/>
+    <rect x="160" y="174.0" width="50" height="6.0"   fill="#2a2a2c"/>
     <text x="45"  y="52"  text-anchor="middle" fill="#222">0.705</text>
     <text x="115" y="129" text-anchor="middle" fill="#222">0.259</text>
     <text x="185" y="168" text-anchor="middle" fill="#222">0.035</text>

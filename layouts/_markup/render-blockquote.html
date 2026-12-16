@@ -1,4 +1,4 @@
-{{- /* > [!NOTE] 처럼 쓰면 포스트잇 상자. 종류: NOTE(메모) TIP(팁) WARNING(주의) */ -}}
+{{- /* > [!NOTE] 처럼 쓰면 테두리 상자. 종류: NOTE(메모) TIP(팁) WARNING(주의) */ -}}
 {{- if eq .Type "alert" -}}
 {{- $names := dict "note" "메모" "tip" "팁" "important" "중요" "warning" "주의" "caution" "주의" -}}
 <aside class="callout callout--{{ .AlertType }}">

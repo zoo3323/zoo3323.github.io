@@ -1,7 +1,7 @@
 {{- with .Paginator }}{{ if gt .TotalPages 1 }}
 <nav class="pager" aria-label="쪽 넘기기">
-  {{- with .Prev }}<a class="btn btn--small" href="{{ .URL }}">{{ partial "icon.html" "back" }} 새 글</a>{{ end }}
-  <span class="pager__at">{{ .PageNumber }} / {{ .TotalPages }}</span>
-  {{- with .Next }}<a class="btn btn--small" href="{{ .URL }}">지난 글 {{ partial "icon.html" "go" }}</a>{{ end }}
+  {{- with .Prev }}<a href="{{ .URL }}">← 새 글</a>{{ else }}<span></span>{{ end }}
+  <span>{{ .PageNumber }} / {{ .TotalPages }}</span>
+  {{- with .Next }}<a href="{{ .URL }}">지난 글 →</a>{{ else }}<span></span>{{ end }}
 </nav>
 {{- end }}{{ end }}
