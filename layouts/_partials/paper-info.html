@@ -1,0 +1,18 @@
+{{- with .Params.paper }}
+  {{- $paper := . }}
+  {{- with .title }}
+    {{- $title := strings.TrimSpace . }}
+    {{- if $title }}
+      {{- $publication := partial "paper-venue.html" $paper }}
+      {{- $url := $paper.url | default "" | strings.TrimSpace }}
+      {{- $linked := findRE `(?i)^https?://[^/?#\s]+(?:[/?#][^\s]*)?$` $url }}
+  <section class="paper-info" aria-label="논문 정보">
+    <p class="paper-info__title">{{ $title }}</p>
+    {{- with $paper.authors }}<p class="paper-info__authors">{{ delimit . ", " }}</p>{{ end }}
+    {{- if or $publication $linked }}
+    <p class="paper-info__source">{{ with $publication }}<span>{{ . }}</span>{{ end }}{{ if and $publication $linked }}<span aria-hidden="true"> · </span>{{ end }}{{ if $linked }}<a href="{{ $url }}">원문 보기{{ partial "icon.html" "out" }}</a>{{ end }}</p>
+    {{- end }}
+  </section>
+    {{- end }}
+  {{- end }}
+{{- end }}

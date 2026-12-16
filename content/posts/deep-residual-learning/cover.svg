@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">잔차 연결에서 입력과 잔차를 더하는 과정</title>
+  <desc id="desc">입력 x가 두 경로로 갈라진다. 위쪽 경로에서 계산한 F(x)와 아래쪽 경로로 그대로 전달한 x를 더해 y를 얻는다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10Z" fill="#545b60"/>
+    </marker>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10Z" fill="#16816f"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" fill="#fafafa"/>
+  <g fill="none" stroke="#545b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 145 H246" marker-end="url(#arrow)"/>
+    <path d="M454 145 H565" marker-end="url(#arrow)"/>
+    <path d="M635 145 H701" marker-end="url(#arrow)"/>
+    <path d="M167 145 V259 Q167 283 191 283 H576 Q600 283 600 259 V181" stroke="#16816f" marker-end="url(#accent)"/>
+  </g>
+  <circle cx="167" cy="145" r="6" fill="#303438"/>
+  <rect x="250" y="94" width="204" height="102" rx="12" fill="#ebedef" stroke="#a6adb2" stroke-width="2"/>
+  <circle cx="600" cy="145" r="33" fill="#fff" stroke="#545b60" stroke-width="2.5"/>
+  <path d="M586 145 H614 M600 131 V159" stroke="#303438" stroke-width="3.5" stroke-linecap="round"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle" fill="#303438">
+    <g font-size="34" font-weight="600">
+      <text x="76" y="156" font-style="italic">x</text>
+      <text x="352" y="156">F(x)</text>
+      <text x="728" y="156" font-style="italic">y</text>
+    </g>
+    <rect x="351" y="261" width="64" height="44" rx="8" fill="#fafafa"/>
+    <text x="383" y="293" font-size="30" font-weight="600" font-style="italic" fill="#126d5e">x</text>
+    <text x="400" y="357" font-size="27" font-weight="500">y = F(x) + <tspan fill="#126d5e" font-weight="650">x</tspan></text>
+  </g>
+</svg>

@@ -12,106 +12,58 @@
     --serif: Georgia, 'AppleMyungjo', 'Nanum Myeongjo', 'Noto Serif CJK KR', 'Noto Serif KR', 'Batang', 'Times New Roman', serif;
   }
 
-  /* 발행처와 탐색 */
   .brand { letter-spacing: -.045em; }
   .pub__name { font-weight: 500; letter-spacing: -.035em; }
   .pub__tag { letter-spacing: -.015em; }
   .pub__meta, .card__meta, .post__meta { font-variant-numeric: normal; }
-  .pub__rss { align-self: start; }
   .tabs a, .nav a { letter-spacing: -.012em; }
   .shelf__head h2 { font-weight: 600; letter-spacing: -.02em; }
   .shelf--topic .shelf__head { margin-bottom: 22px; }
   .shelf__head > a, .more a { text-decoration: none; }
   .more a:hover { color: var(--ink); text-decoration: underline; }
 
-  /* 그림의 바깥 비율은 고정하고 SVG의 내부 정보는 보존한다. */
+  /* SVG 도표의 축과 범례까지 표시한다. */
   .thumb--fit { background: #fff; }
   .thumb--fit img { padding: 0; object-fit: contain; }
   .thumb--fit::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: light-dark(rgb(0 0 0 / 2.5%), transparent);
+    background: light-dark(rgb(0 0 0 / 2.5%), rgb(0 0 0 / 4%));
     pointer-events: none;
   }
-  .thumb--type {
-    justify-content: center;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 24px 28px;
-    color: #282828;
-    background: light-dark(#f2f2f0, #e8e8e6);
-  }
-  .thumb__s {
-    display: block;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #626262;
-    font-size: .8125rem;
-    line-height: 1.125rem;
-    font-weight: 500;
-  }
-  .thumb__t {
-    max-width: 100%;
-    font-size: 1.5rem;
-    line-height: 1.875rem;
-    font-weight: 700;
-    letter-spacing: -.035em;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-  }
-  .card__title, .item__title {
-    font-weight: 600;
-    letter-spacing: -.025em;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
+  .thumb--type { justify-content: center; align-items: flex-start; gap: 12px; padding: 24px 28px; color: #282828; background: light-dark(#f2f2f0, #e8e8e6); }
+  .thumb__s { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #626262; font-size: .8125rem; line-height: 1.125rem; font-weight: 500; }
+  .thumb__t { max-width: 100%; font-size: 1.5rem; line-height: 1.875rem; font-weight: 700; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+  .card__body { padding-top: 15px; }
+  .card__kind { margin-bottom: 4px; font-size: .8125rem; line-height: 1.125rem; }
+  .card__title, .item__title { font-weight: 600; letter-spacing: -.025em; word-break: keep-all; overflow-wrap: anywhere; }
   .card__title a { text-wrap: pretty; }
   .card__sum, .item__sum { letter-spacing: -.012em; }
-  .card__sum { margin-top: 10px; }
+  .card__sum { margin-top: 8px; line-height: 1.375rem; word-break: keep-all; overflow-wrap: anywhere; }
   .card__meta { margin-top: 12px; }
   .card__title a:focus-visible { outline-offset: 3px; }
   .compact a, .rows a { word-break: keep-all; overflow-wrap: anywhere; }
-  .compact__tags {
-    max-width: 164px;
-    white-space: normal;
-    overflow: visible;
-    font-size: .8125rem;
-    line-height: 1.25rem;
-  }
+  .compact__tags { max-width: 164px; white-space: normal; overflow: visible; font-size: .8125rem; line-height: 1.25rem; }
   .compact__tags a { overflow-wrap: anywhere; }
   .compact__extra { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
   /* 글 머리와 본문 */
-  .post__title {
-    font-weight: 750;
-    letter-spacing: -.035em;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
+  .post__title { font-weight: 750; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
   .pills + .post__title { margin-top: 15px; }
-  .post__head { margin-bottom: 36px; }
-  .byline { margin-top: 34px; }
+  .post__head { margin-bottom: 28px; }
+  .byline { margin-top: 26px; }
   .byline__text { column-gap: 16px; }
+  .paper-info__title { letter-spacing: -.012em; text-wrap: pretty; }
+  .paper-info__authors { text-wrap: pretty; }
+  .paper-info__source a:hover { text-decoration-thickness: 2px; }
   .actbar { border-color: light-dark(#eaeaea, #2c2c2c); }
   .post__end .actbar { border: 0; }
   .prose { letter-spacing: 0; }
   .prose > p + p { margin-top: 34px; }
-  .prose :is(h1, h2, h3, h4, h5, h6) {
-    font-weight: 650;
-    letter-spacing: -.03em;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
+  .prose :is(h1, h2, h3, h4, h5, h6) { font-weight: 650; letter-spacing: -.03em; word-break: keep-all; overflow-wrap: anywhere; }
   .prose :is(h1, h2) { font-size: 1.4375rem; }
-  .prose :is(h1, h2, h3, h4, h5, h6) > .anchor {
-    position: relative;
-    width: 0;
-    margin-left: 0;
-  }
+  .prose :is(h1, h2, h3, h4, h5, h6) > .anchor { position: relative; width: 0; margin-left: 0; }
   .prose .anchor::before { position: absolute; left: .3em; bottom: 0; }
   .prose .anchor:focus-visible { outline: none; }
   .prose .anchor:focus-visible::before { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -122,11 +74,7 @@
   .prose > :first-child { margin-top: 0; }
   .prose :is(pre, code, .katex, table, figcaption, .footnotes) { letter-spacing: normal; }
   .prose :is(p, li) { text-wrap: pretty; }
-  .prose sup:has(> .footnote-ref) {
-    font: 500 .6875em/0 var(--sans);
-    vertical-align: super;
-    white-space: nowrap;
-  }
+  .prose sup:has(> .footnote-ref) { font: 500 .6875em/0 var(--sans); vertical-align: super; white-space: nowrap; }
   .prose sup > .footnote-ref { padding-inline: 1px; }
   .prose .footnote-ref:focus-visible { outline-offset: 2px; }
   .prose .code { border-color: light-dark(#dedede, #3b3b3b); }
@@ -137,13 +85,14 @@
   .code:has(.code__lang:empty):not(:has(.copy)) pre { padding-top: 28px; }
   .prose > .code + .code { margin-top: 24px; }
   .prose .footnotes { line-height: 1.5rem; }
-  .post__end > .pills { margin-bottom: 30px; }
-  .about { gap: 28px; margin-top: 48px; }
-  .about + .about { margin-top: 48px; }
+  .post__end > .pills { margin-bottom: 24px; }
+  .about { gap: 20px; margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--rule); }
   .about__name { font-weight: 600; }
   .about__meta { margin-top: 6px; }
-  .about__desc { margin-top: 14px; }
-  .series, .near { margin-top: 48px; }
+  .about__meta a { text-decoration-color: var(--line); }
+  .about__meta a:hover { color: var(--ink); text-decoration-color: currentColor; }
+  .about__desc { margin-top: 12px; }
+  .series, .near { margin-top: 40px; }
   .near a { word-break: keep-all; overflow-wrap: anywhere; }
 }
 
@@ -153,15 +102,10 @@
 }
 
 @media screen and (max-width: 679px) {
-  .tabs__in {
-    gap: 15px;
-    scroll-padding-inline: 4px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .tabs a { font-size: .84375rem; }
+  .tabs__in { gap: 18px; scroll-padding-inline: 4px; -webkit-overflow-scrolling: touch; }
+  .tabs a { font-size: .875rem; }
   .tabs__sep { margin-inline: 3px; }
   .tabs a:focus-visible { outline-offset: -2px; }
-  .pub__rss { align-self: center; }
   .pub__name { font-weight: 600; }
   .thumb--type { padding: 18px 22px; gap: 8px; }
   .thumb__t { font-size: 1.3125rem; line-height: 1.625rem; }
@@ -171,10 +115,11 @@
   .card__title a, .post__title { text-wrap: balance; }
   .shelf--topic .shelf__head { margin-bottom: 20px; }
   .post__title { font-weight: 750; line-height: 2.5rem; }
-  .pills + .post__title { margin-top: 14px; }
-  .byline { margin-top: 24px; }
+  .pills + .post__title { margin-top: 12px; }
+  .byline { margin-top: 20px; }
   .byline__text { column-gap: 12px; }
-  .post__head { margin-bottom: 24px; }
+  .paper-info { margin-top: 20px; padding-left: 14px; }
+  .post__head { margin-bottom: 20px; }
   .toc--inline { margin-top: 8px; padding-bottom: 6px; }
   .toc summary { min-height: 44px; }
   .prose { margin-top: 28px; letter-spacing: 0; }
@@ -182,25 +127,20 @@
   .prose :is(h1, h2) { font-size: 1.375rem; }
   .prose > :is(ul, ol) { margin-top: 18px; padding-left: 24px; }
   .prose > :is(ul, ol) + p { margin-top: 24px; }
-  .prose :is(h1, h2, h3, h4, h5, h6) > .anchor {
-    position: static;
-    width: auto;
-    margin-left: .25em;
-  }
+  .prose :is(h1, h2, h3, h4, h5, h6) > .anchor { position: static; width: auto; margin-left: .25em; }
   .prose .anchor::before { position: static; }
   .prose > :first-child { margin-top: 0; }
   .prose > .code + .code { margin-top: 20px; }
   .code:has(.code__lang:empty):not(:has(.copy)) pre { padding-top: 20px; }
-  .about { gap: 14px; margin-top: 36px; }
-  .about + .about { margin-top: 32px; }
+  .about { gap: 14px; margin-top: 28px; padding-top: 24px; }
   .about__meta { margin-top: 4px; }
   .about__desc { margin-top: 10px; }
-  .post__end > .pills { margin-bottom: 24px; }
-  .series, .near { margin-top: 36px; }
+  .post__end > .pills { margin-bottom: 20px; }
+  .series, .near { margin-top: 32px; }
 }
 
 @media screen and (max-width: 359px) {
-  .tabs__in { gap: 14px; }
+  .tabs__in { gap: 16px; }
   .post__title { font-size: 1.8125rem; line-height: 2.3125rem; }
   .thumb--type { padding: 14px 18px; gap: 6px; }
   .thumb__t { font-size: 1.1875rem; line-height: 1.4375rem; }

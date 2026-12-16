@@ -4,7 +4,7 @@
 <span class="thumb{{ if $image.fit }} thumb--fit{{ end }}" aria-hidden="true"><img src="{{ $image.src }}" alt="" loading="{{ if .eager }}eager{{ else }}lazy{{ end }}" decoding="async"></span>
 {{- else -}}
 <span class="thumb thumb--type" aria-hidden="true">
-  <span class="thumb__s">{{ with $p.GetTerms "tags" }}{{ (index . 0).LinkTitle }}{{ else }}{{ site.Title }}{{ end }}</span>
+  <span class="thumb__s">{{ site.Title }}</span>
   <span class="thumb__t">{{ $p.Title }}</span>
 </span>
 {{- end -}}

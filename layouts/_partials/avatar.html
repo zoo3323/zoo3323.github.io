@@ -1,2 +1,3 @@
-{{- $initial := substr (site.Params.author | default site.Title) 0 1 -}}
-<span class="avatar avatar--{{ .size | default "m" }}" aria-hidden="true">{{ $initial }}</span>
+{{- $size := .size | default "m" -}}
+{{- $px := index (dict "s" 20 "m" 32 "l" 48) $size | default 32 -}}
+<img class="avatar avatar--{{ $size }}" src="{{ "images/brand/avatar.png" | relURL }}" width="{{ $px }}" height="{{ $px }}" alt="" aria-hidden="true" decoding="async">

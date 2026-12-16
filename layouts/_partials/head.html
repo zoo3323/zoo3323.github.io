@@ -9,11 +9,7 @@
 <title>{{ if not .IsHome }}{{ $name }} | {{ end }}{{ site.Title }}</title>
 {{- $desc := .Description | default site.Params.description }}
 {{- if .IsHome }}{{ $desc = site.Params.intro | default site.Params.description }}{{ end }}
-{{- if $post }}
-  {{- $summary := .RawSummary | default .Summary }}
-  {{- $summary = $summary | replaceRE `(?s)<figure[^>]*>.*?</figure>` "" | replaceRE `(?s)<pre[^>]*>.*?</pre>` "" | plainify | htmlUnescape | strings.TrimSpace }}
-  {{- $desc = .Description | default $summary | default site.Params.description }}
-{{- end }}
+{{- if $post }}{{ $desc = .Description | default (partial "summary-text.html" .) | default site.Params.description }}{{ end }}
 {{- $desc = $desc | truncate 150 }}
 <meta name="description" content="{{ $desc }}">
 {{- if eq .Kind "404" }}
@@ -27,28 +23,43 @@
 <meta property="og:title" content="{{ $name }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:locale" content="ko_KR">
-{{- $cover := "" }}
+{{- $brand := "images/brand/og.png" | absURL }}
+{{- $cover := $brand }}
 {{- if $post }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
   {{- with .Params.cover }}
-    {{- $src := . }}
-    {{- with $.Resources.Get $src }}
-      {{- $cover = .Permalink }}
-    {{- else }}
-      {{- if or (strings.HasPrefix $src "https://") (strings.HasPrefix $src "http://") (strings.HasPrefix $src "/") }}{{ $cover = $src | absURL }}{{ end }}
+    {{- $src := strings.TrimSpace . }}
+    {{- $file := replaceRE `[?#].*$` "" $src }}
+    {{- if findRE `(?i)\.(png|jpe?g|webp|gif|avif)$` $file }}
+      {{- if findRE `(?i)^https?://[^/]+/` $src }}
+        {{- $cover = $src }}
+      {{- else if and (not (strings.HasPrefix $file "//")) (not (findRE `(^|/)\.\.(/|$)` $file)) }}
+        {{- $local := strings.TrimPrefix "/" $file }}
+        {{- if strings.HasPrefix $file $.RelPermalink }}{{ $local = strings.TrimPrefix $.RelPermalink $file }}{{ end }}
+        {{- with $.Resources.Get $local }}
+          {{- if eq .MediaType.MainType "image" }}{{ $cover = .Permalink }}{{ end }}
+        {{- else }}
+          {{- if fileExists (path.Join "static" $local) }}{{ $cover = $local | absURL }}{{ end }}
+        {{- end }}
+      {{- end }}
     {{- end }}
   {{- end }}
 {{- end }}
-{{- with $cover }}
-<meta property="og:image" content="{{ . }}">
-<meta name="twitter:card" content="summary_large_image">
-{{- else }}
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ $cover }}">
+{{- if eq $cover $brand }}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.Title }}">
 {{- end }}
-<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $cover }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16.png" | relURL }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
 {{- $rss := "index.xml" | absURL }}
-{{- with .OutputFormats.Get "rss" }}{{ $rss = .RelPermalink }}{{ end }}
-<link rel="alternate" type="application/rss+xml" href="{{ $rss }}" title="{{ $name }} RSS">
+{{- $rssTitle := site.Title }}
+{{- with .OutputFormats.Get "rss" }}{{ $rss = .RelPermalink }}{{ $rssTitle = $name }}{{ end }}
+<link rel="alternate" type="application/rss+xml" href="{{ $rss }}" title="{{ $rssTitle }} RSS">
 {{- if and $post (.Param "math") }}
   {{- with site.Params.katex }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@{{ .version }}/dist/katex.min.css" integrity="{{ .integrity }}" crossorigin="anonymous">

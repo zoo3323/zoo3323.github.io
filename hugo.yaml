@@ -1,47 +1,41 @@
 baseURL: "https://zoo3323.github.io/"
 locale: ko-KR
 defaultContentLanguage: ko
-hasCJKLanguage: true          # 한글 글자 수로 읽는 시간·요약 길이를 센다
-title: "Joo's study"
-enableRobotsTXT: true         # layouts/robots.txt (포트폴리오 sitemap 도 알린다)
+hasCJKLanguage: true
+title: "Joo'study"
+enableRobotsTXT: true
 enableEmoji: false
-capitalizeListTitles: false  # 태그 이름을 적은 그대로(softmax → Softmax 로 바꾸지 않음)
+capitalizeListTitles: false
 summaryLength: 60
-enableGitInfo: true          # 글의 고친 날을 git 기록에서 읽는다(Actions 는 fetch-depth: 0)
+enableGitInfo: true
 
 frontmatter:
   lastmod: [lastmod, ":git", date]
 
 pagination:
-  pagerSize: 18                # 3단 격자에 맞춰 3의 배수
+  pagerSize: 18
 
 outputs:
-  home: [HTML, RSS, JSON]     # JSON 은 검색 색인(index.json)
+  home: [HTML, RSS, JSON]
 
-# 글 머리말에 tags(태그), series(연재)로 적는다.
 taxonomies:
-  tag: tags                   # 태그: 주제 낱말 몇 개
-  series: series              # 연재: 순서대로 읽을 글 묶음(글 안에 연재 목차가 붙는다)
+  category: categories
+  tag: tags
+  series: series
 
 permalinks:
   page:
     posts: /posts/:contentbasename/
 
 params:
-  description: "AI 개발 공부 기록"
+  description: "논문과 관련 개념을 정리하는 개인 공부 블로그"
   author: NamJuKim
-  # ── 사용자가 채울 것 ──────────────────────────────
-  # 첫 화면 맨 위 소개. 두세 문장. 비워 두면 description 을 쓴다.
-  intro: "AI 개발을 공부하며 정리한 것을 적어 두는 곳입니다."
-  # 요즘 공부하는 것 한두 줄. 비워 두면 첫 화면에서 이 줄을 숨긴다.
+  intro: "논문을 읽고 공부한 내용을 정리합니다."
   now: ""
-  # 바닥글의 짧은 소개. 비워 두면 description 을 쓴다.
   footerNote: ""
-  # ──────────────────────────────────────────────
   portfolio: "https://zoo3323.github.io/portfolio/"
   github: "https://github.com/zoo3323"
   mainSections: [posts]
-  # KaTeX CSS 버전. Hugo 에 든 KaTeX 와 맞춰야 한다(Hugo 0.172.3 → 0.18.4). Hugo 를 올리면 함께 바꾼다.
   katex:
     version: "0.18.4"
     integrity: "sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ"
@@ -64,11 +58,11 @@ menus:
 markup:
   goldmark:
     parser:
-      wrapStandAloneImageWithinParagraph: false   # 한 줄짜리 그림은 <figure>(설명 붙음)로
+      wrapStandAloneImageWithinParagraph: false
     renderer:
       unsafe: false
     extensions:
-      passthrough:             # $...$, $$...$$ 를 그대로 넘겨 빌드할 때 KaTeX HTML 로 바꾼다
+      passthrough:
         enable: true
         delimiters:
           inline:
@@ -78,7 +72,7 @@ markup:
             - ['\[', '\]']
             - ['$$', '$$']
   highlight:
-    noClasses: false           # 색은 assets/css/main.css 의 .chroma 가 정한다(밝은/어두운)
+    noClasses: false
     lineNos: false
   tableOfContents:
     startLevel: 2

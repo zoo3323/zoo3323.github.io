@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">멀티 헤드 어텐션의 출력 차원</title>
+  <desc id="desc">64차원인 헤드 8개의 출력을 이어 붙이면 512차원이 된다. 첫 번째 헤드를 청록색으로 표시했다.</desc>
+  <rect width="800" height="400" fill="#fafafa"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle">
+    <text x="400" y="63" font-size="23" font-weight="600" fill="#303438">8 heads</text>
+    <g fill="#ebedef" stroke="#a6adb2" stroke-width="1.5">
+      <rect x="68" y="94" width="69" height="76" rx="7" fill="#dcf2ed" stroke="#16816f" stroke-width="2"/>
+      <rect x="153" y="94" width="69" height="76" rx="7"/>
+      <rect x="238" y="94" width="69" height="76" rx="7"/>
+      <rect x="323" y="94" width="69" height="76" rx="7"/>
+      <rect x="408" y="94" width="69" height="76" rx="7"/>
+      <rect x="493" y="94" width="69" height="76" rx="7"/>
+      <rect x="578" y="94" width="69" height="76" rx="7"/>
+      <rect x="663" y="94" width="69" height="76" rx="7"/>
+    </g>
+    <g font-size="23" font-weight="600" fill="#454b50">
+      <text x="102.5" y="140" fill="#126d5e">64</text>
+      <text x="187.5" y="140">64</text>
+      <text x="272.5" y="140">64</text>
+      <text x="357.5" y="140">64</text>
+      <text x="442.5" y="140">64</text>
+      <text x="527.5" y="140">64</text>
+      <text x="612.5" y="140">64</text>
+      <text x="697.5" y="140">64</text>
+    </g>
+    <g fill="none" stroke="#a6adb2" stroke-width="2" stroke-linecap="round">
+      <path d="M102.5 181 V226" stroke="#16816f"/>
+      <path d="M187.5 181 L187.5 226 M272.5 181 V226 M357.5 181 V226 M442.5 181 V226 M527.5 181 V226 M612.5 181 V226 M697.5 181 V226"/>
+    </g>
+    <rect x="60" y="237" width="680" height="47" rx="5" fill="#dfe3e5"/>
+    <path d="M65 237 H145 V284 H65 Q60 284 60 279 V242 Q60 237 65 237Z" fill="#16816f"/>
+    <path d="M145 237 V284 M230 237 V284 M315 237 V284 M400 237 V284 M485 237 V284 M570 237 V284 M655 237 V284" stroke="#fafafa" stroke-width="3"/>
+    <path d="M60 301 V311 H740 V301" fill="none" stroke="#81898f" stroke-width="1.5"/>
+    <text x="400" y="353" font-size="28" font-weight="600" fill="#303438">8 × 64 = 512</text>
+  </g>
+</svg>

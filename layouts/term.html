@@ -1,8 +1,9 @@
 {{- define "main" }}
 {{- $series := eq .Data.Plural "series" }}
+{{- $label := index (dict "series" "연재" "categories" "분류" "tags" "태그") .Data.Plural | default "분류" }}
 {{- $pages := .Pages.ByDate }}
 {{- $newest := $pages.Reverse }}
-{{- $parent := dict "url" .Parent.RelPermalink "name" (cond $series "연재 전체" "태그 전체") }}
+{{- $parent := dict "url" .Parent.RelPermalink "name" (printf "%s 전체" $label) }}
 {{- if not $series }}{{ partial "tabs.html" . }}{{ end }}
 <div class="wrap{{ if not $series }} wrap--wide{{ end }}">
   {{- partial "page-head.html" (dict "title" .LinkTitle "desc" .Description "count" (len $pages) "unit" "편" "pages" $newest "back" $parent) }}
@@ -16,7 +17,7 @@
     {{- partial "cards.html" (dict "pages" $newest "h" "h2" "eager" true) }}
   {{- end }}
   {{- $links := slice $parent (dict "url" ("posts/" | relURL) "name" "모든 글") }}
-  {{- with .OutputFormats.Get "rss" }}{{ $links = $links | append (dict "url" .RelPermalink "name" (cond $series "연재 RSS" "태그 RSS")) }}{{ end }}
+  {{- with .OutputFormats.Get "rss" }}{{ $links = $links | append (dict "url" .RelPermalink "name" (printf "이 %s 구독(RSS)" $label)) }}{{ end }}
   {{- partial "list-end.html" $links }}
 </div>
 {{- end }}

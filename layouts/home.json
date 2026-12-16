@@ -1,15 +1,22 @@
-{{- /* 검색 색인(index.json). assets/js/search.js 가 읽는다. */ -}}
 {{- $list := slice -}}
-{{- range where site.RegularPages "Section" "in" site.Params.mainSections -}}
+{{- range (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse -}}
   {{- $tags := slice }}{{ range .GetTerms "tags" }}{{ $tags = $tags | append .LinkTitle }}{{ end -}}
   {{- $series := slice }}{{ range .GetTerms "series" }}{{ $series = $series | append .LinkTitle }}{{ end -}}
+  {{- $categories := slice }}{{ range .GetTerms "categories" }}{{ $categories = $categories | append .LinkTitle }}{{ end -}}
+  {{- $paper := dict -}}
+  {{- with .Params.paper -}}
+    {{- if .title -}}
+      {{- $paper = dict "title" .title "authors" (.authors | default (slice)) "venue" (.venue | default "") "year" (.year | default "") -}}
+    {{- end -}}
+  {{- end -}}
   {{- $list = $list | append (dict
       "title" .Title
       "url" .RelPermalink
       "date" (.Date.Format "2006. 1. 2.")
-      "summary" (.Summary | plainify | htmlUnescape)
+      "summary" (partial "summary-text.html" .)
       "content" (partial "search-text.html" .)
       "minutes" .ReadingTime
+      "categories" $categories "paper" $paper
       "tags" $tags "series" $series) -}}
 {{- end -}}
 {{- $list | jsonify -}}

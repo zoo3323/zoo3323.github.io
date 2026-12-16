@@ -1,3 +1,8 @@
-{{- with .GetTerms "tags" }}
-<p class="pills">{{ range . }}<a class="pill" href="{{ .RelPermalink }}" rel="tag">{{ .LinkTitle }}</a>{{ end }}</p>
+{{- $categories := .GetTerms "categories" }}
+{{- $tags := .GetTerms "tags" }}
+{{- if or $categories $tags }}
+<p class="pills">
+  {{- range $categories }}<a class="pill pill--category" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  {{- range $tags }}<a class="pill" href="{{ .RelPermalink }}" rel="tag">{{ .LinkTitle }}</a>{{ end }}
+</p>
 {{- end }}

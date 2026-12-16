@@ -1,0 +1,4 @@
+{{- $parts := slice -}}
+{{- with .venue }}{{ $parts = $parts | append (strings.TrimSpace .) }}{{ end -}}
+{{- with .year }}{{ $parts = $parts | append (printf "%v" .) }}{{ end -}}
+{{- return (strings.TrimSpace (delimit $parts " ")) -}}

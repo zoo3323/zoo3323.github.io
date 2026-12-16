@@ -1,101 +1,154 @@
-// 검색: index.json(제목, 요약, 본문, 태그, 연재)을 받아 브라우저에서 찾는다.
-// 띄어 쓴 낱말이 모두 든 글만 보이고, 제목에 든 글을 앞에 둔다. 한글은 낱말 일부로도 찾는다(「엔트로」 → 엔트로피).
 (() => {
+  'use strict';
   const me = document.currentScript;
-  const form = document.querySelector("[data-search]");
-  if (!form) return;
-  const input = form.querySelector("input");
-  const note = document.querySelector("[data-search-note]");
-  const out = document.querySelector("[data-search-results]");
-  const hint = document.querySelector("[data-search-hint]");
-  const first = note.textContent;
-  let index = null;
+  const form = document.querySelector('[data-search]');
+  if (!form || !me) return;
+  const input = form.querySelector('input');
+  const note = document.querySelector('[data-search-note]');
+  const out = document.querySelector('[data-search-results]');
+  const hint = document.querySelector('[data-search-hint]');
+  const norm = value => String(value ?? '').normalize('NFC').toLowerCase();
+  let pending;
+  let revision = 0;
+  let timer;
 
-  const norm = (s) => (s || "").normalize("NFC").toLowerCase();
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const mark = (text, words) => {
-    let html = esc(text);
-    for (const w of words) {
-      const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/&/g, "&amp;").replace(/</g, "&lt;"), "gi");
-      html = html.replace(re, (m) => `<mark>${m}</mark>`);
+  function load() {
+    if (!pending) {
+      pending = fetch(me.dataset.index).then(response => {
+        if (!response.ok) throw new Error('검색 색인 오류');
+        return response.json();
+      }).then(rows => rows.map(p => {
+        const paper = p.paper || {};
+        const meta = [...(p.categories || []), ...(p.tags || []), ...(p.series || []), ...(paper.authors || []), paper.venue, paper.year];
+        return { ...p, paper, _title: norm([p.title, paper.title].join(' ')), _meta: norm(meta.join(' ')), _all: norm([p.summary, p.content].join(' ')) };
+      })).catch(error => { pending = null; throw error; });
     }
-    return html;
-  };
-  // 본문에서 첫 낱말 둘레 글을 잘라 보여 준다
-  const around = (text, word) => {
-    const i = norm(text).indexOf(word);
-    if (i < 0) return text.slice(0, 110);
-    const s = Math.max(0, i - 40);
-    return (s ? "…" : "") + text.slice(s, s + 120) + (s + 120 < text.length ? "…" : "");
-  };
+    return pending;
+  }
 
-  const load = async () => {
-    if (index) return index;
-    const res = await fetch(me.dataset.index);
-    index = (await res.json()).map((p) => ({
-      ...p,
-      _title: norm(p.title),
-      _meta: norm([...(p.tags || []), ...(p.series || [])].join(" ")),
-      _all: norm([p.title, p.summary, p.content].join(" ")),
-    }));
-    return index;
-  };
+  function element(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
 
-  const run = async () => {
+  function highlight(node, value, words) {
+    const text = String(value ?? '').normalize('NFC');
+    const lower = norm(text);
+    const spans = [];
+    for (const word of words) {
+      let start = 0;
+      while ((start = lower.indexOf(word, start)) !== -1) {
+        spans.push([start, start + word.length]);
+        start += word.length;
+      }
+    }
+    spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    let cursor = 0;
+    for (const [start, end] of spans) {
+      if (end <= cursor) continue;
+      if (start > cursor) node.append(text.slice(cursor, start));
+      node.append(element('mark', '', text.slice(Math.max(cursor, start), end)));
+      cursor = end;
+    }
+    node.append(text.slice(cursor));
+  }
+
+  function snippet(p, words) {
+    if (p.summary && words.some(w => norm(p.summary).includes(w))) return p.summary;
+    const text = String(p.content || '').normalize('NFC');
+    const lower = norm(text);
+    const word = words.find(w => lower.includes(w));
+    if (!word) return p.summary || text.slice(0, 110);
+    const start = Math.max(0, lower.indexOf(word) - 40);
+    return (start ? '…' : '') + text.slice(start, start + 120) + (start + 120 < text.length ? '…' : '');
+  }
+
+  function result(p, words) {
+    const row = element('li', 'item');
+    const title = element('h2', 'item__title');
+    const link = element('a');
+    const target = new URL(p.url, location.origin);
+    if (target.origin !== location.origin) return null;
+    link.href = target.href;
+    highlight(link, p.title, words);
+    title.append(link);
+    row.append(title);
+    if (p.paper.title) {
+      const citation = element('p', 'item__citation');
+      const source = [p.paper.venue, p.paper.year].filter(Boolean).join(' ');
+      const authors = (p.paper.authors || []).join(', ');
+      const fields = [p.paper.title, source];
+      if (words.some(w => norm(authors).includes(w))) fields.push(authors);
+      highlight(citation, fields.filter(Boolean).join(' · '), words);
+      row.append(citation);
+    }
+    const body = element('p', 'item__sum');
+    highlight(body, snippet(p, words), words);
+    row.append(body);
+    const meta = element('p', 'item__meta');
+    for (const category of p.categories || []) meta.append(element('span', '', category));
+    meta.append(element('span', '', p.date));
+    if (p.minutes) meta.append(element('span', '', `${p.minutes}분`));
+    const tags = element('span', 'item__tags');
+    for (const tag of p.tags || []) tags.append(element('span', '', `#${tag}`));
+    meta.append(tags);
+    row.append(meta);
+    return row;
+  }
+
+  async function run() {
+    const token = ++revision;
     const q = input.value.trim();
     const url = new URL(location.href);
-    if (q) url.searchParams.set("q", q);
-    else url.searchParams.delete("q");
-    history.replaceState(null, "", url);
-    if (!q) {
-      out.innerHTML = "";
-      note.textContent = first;
-      if (hint) hint.hidden = false;
-      return;
-    }
-    const words = norm(q).split(/\s+/).filter(Boolean);
-    const list = await load();
-    const hits = [];
-    for (const p of list) {
-      let score = 0;
-      let ok = true;
-      for (const w of words) {
-        const inTitle = p._title.includes(w);
-        const inMeta = p._meta.includes(w);
-        if (!inTitle && !inMeta && !p._all.includes(w)) {
-          ok = false;
-          break;
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    out.replaceChildren();
+    if (hint) hint.hidden = false;
+    if (!q) { note.textContent = ''; return; }
+    const words = [...new Set(norm(q).split(/\s+/).filter(Boolean))];
+    note.textContent = '글을 찾고 있습니다.';
+    try {
+      const list = await load();
+      if (token !== revision || input.value.trim() !== q) return;
+      const hits = [];
+      for (const p of list) {
+        let score = 0;
+        for (const word of words) {
+          if (p._title.includes(word)) score += 10;
+          else if (p._meta.includes(word)) score += 5;
+          else if (p._all.includes(word)) score += 1;
+          else { score = 0; break; }
         }
-        score += inTitle ? 10 : inMeta ? 5 : 1;
+        if (score) hits.push([score, p]);
       }
-      if (ok) hits.push([score, p]);
+      hits.sort((a, b) => b[0] - a[0]);
+      const fragment = document.createDocumentFragment();
+      for (const [, p] of hits) {
+        const row = result(p, words);
+        if (row) fragment.append(row);
+      }
+      const count = fragment.childElementCount;
+      out.replaceChildren(fragment);
+      if (hint) hint.hidden = count > 0;
+      note.textContent = count ? `‘${q}’ 검색 결과 ${count}편` : `‘${q}’ 검색 결과가 없습니다. 낱말을 줄이거나 바꿔 보세요.`;
+    } catch {
+      if (token === revision) note.textContent = '검색 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
     }
-    hits.sort((a, b) => b[0] - a[0]);
-    if (hint) hint.hidden = hits.length > 0;
-    note.textContent = hits.length ? `‘${q}’ 이(가) 든 글 ${hits.length}편` : `‘${q}’ 이(가) 든 글이 없습니다. 낱말을 줄이거나 바꿔 보세요.`;
-    out.innerHTML = hits
-      .map(([, p]) => {
-        const body = p.summary && words.some((w) => norm(p.summary).includes(w)) ? p.summary : around(p.content, words[0]);
-        const tags = (p.tags || []).map((t) => `<span>#${esc(t)}</span>`).join("");
-        const rt = p.minutes ? `<span>${esc(String(p.minutes))}분</span>` : "";
-        return `<li class="item"><h2 class="item__title"><a href="${esc(p.url)}">${mark(p.title, words)}</a></h2>
-<p class="item__sum">${mark(body, words)}</p><p class="item__meta"><span>${esc(p.date)}</span>${rt}<span class="item__tags">${tags}</span></p></li>`;
-      })
-      .join("");
-  };
+  }
 
-  let timer = 0;
-  input.addEventListener("input", () => {
+  input.addEventListener('input', () => {
+    revision++;
     clearTimeout(timer);
     timer = setTimeout(run, 120);
   });
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    clearTimeout(timer);
     run();
   });
-  const q = new URL(location.href).searchParams.get("q");
-  if (q) {
-    input.value = q;
-    run();
-  }
+  const query = new URL(location.href).searchParams.get('q');
+  if (query) { input.value = query; run(); }
 })();

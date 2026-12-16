@@ -10,6 +10,6 @@
   <p class="empty">아직 쓴 글이 없습니다.</p>
   {{- end }}
   {{- partial "pager.html" $pager }}
-  {{- partial "list-end.html" (slice (dict "url" ("archives/" | relURL) "name" "연도별 보기") (dict "url" ("tags/" | relURL) "name" "태그로 보기") (dict "url" ("index.xml" | relURL) "name" "RSS")) }}
+  {{- partial "list-end.html" (slice (dict "url" ("archives/" | relURL) "name" "연도별 보기") (dict "url" ("tags/" | relURL) "name" "태그로 보기")) }}
 </div>
 {{- end }}

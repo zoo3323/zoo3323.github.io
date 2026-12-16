@@ -19,7 +19,7 @@
   if (path === '/404.html' || path === '/' || path.startsWith('//')) return;
   let guess = '';
   if (/^\/blog(?:\/|$)/.test(path)) guess = path.slice(5) || '/';
-  else if (!/^\/(?:portfolio|posts|series|tags|archives|search)(?:\/|$)/.test(path)) guess = '/portfolio' + path;
+  else if (!/^\/(?:portfolio|posts|series|tags|categories|archives|search|page)(?:\/|$)/.test(path)) guess = '/portfolio' + path;
   if (!guess || !guess.startsWith('/') || guess.startsWith('//') || guess.includes('\\')) return;
   try {
     const destination = new URL(guess, location.origin);

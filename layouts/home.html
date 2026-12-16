@@ -2,6 +2,9 @@
 {{- partial "moved.html" . }}
 {{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
 {{- $recent := first 12 $posts }}
+<div class="banner" aria-hidden="true">
+  <img src="{{ "images/brand/banner.webp" | relURL }}" width="2172" height="308" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+</div>
 {{- partial "publication.html" $posts }}
 {{- partial "tabs.html" . }}
 <section class="shelf" aria-labelledby="recent">
@@ -17,46 +20,19 @@
     {{- end }}
   </div>
 </section>
-{{- /* 최근 글과 주제별 탐색은 목적이 다르다. 최근 글 밖의 글을 우선하되 부족하면 최근 글로 채운다. */}}
-{{- $recentURLs := slice }}
-{{- range $recent }}{{ $recentURLs = $recentURLs | append .RelPermalink }}{{ end }}
+{{- /* 최근 글과 앞서 표시한 주제의 카드는 다시 사용하지 않는다. */}}
 {{- $used := slice }}
-{{- $groups := slice }}
+{{- range $recent }}{{ $used = $used | append .RelPermalink }}{{ end }}
 {{- $shown := 0 }}
-{{- if ge (len $posts) 6 }}
+{{- if ge (len $posts) 15 }}
   {{- range site.Taxonomies.tags.ByCount }}
-    {{- if and (ge .Count 3) (lt $shown 4) }}
+    {{- if and (ne .Page.LinkTitle "예시") (ge .Count 3) (lt $shown 4) }}
       {{- $term := .Page }}
       {{- $pages := where .Pages.ByDate.Reverse "Section" "in" site.Params.mainSections }}
-      {{- $older := slice }}
-      {{- $newer := slice }}
-      {{- $shared := slice }}
-      {{- $members := slice }}
-      {{- range $pages }}
-        {{- $url := .RelPermalink }}
-        {{- $members = $members | append $url }}
-        {{- if in $used $url }}
-          {{- $shared = $shared | append . }}
-        {{- else if in $recentURLs $url }}
-          {{- $newer = $newer | append . }}
-        {{- else }}
-          {{- $older = $older | append . }}
-        {{- end }}
-      {{- end }}
-      {{- $key := delimit (sort $members) "|" }}
-      {{- $available := add (len $older) (len $newer) }}
-      {{- if and (ge (len $pages) 3) (ge $available 2) (not (in $groups $key)) }}
-        {{- $urls := slice }}
-        {{- range $pool := slice $older $newer $shared }}
-          {{- range $pool }}
-            {{- if lt (len $urls) 3 }}{{ $urls = $urls | append .RelPermalink }}{{ end }}
-          {{- end }}
-        {{- end }}
-        {{- $selection := where $pages "RelPermalink" "in" $urls }}
-        {{- if eq (len $selection) 3 }}
-          {{- range $selection }}{{ $used = $used | append .RelPermalink }}{{ end }}
-          {{- $groups = $groups | append $key }}
-          {{- $shown = add $shown 1 }}
+      {{- $selection := first 3 (where $pages "RelPermalink" "not in" $used) }}
+      {{- if eq (len $selection) 3 }}
+        {{- range $selection }}{{ $used = $used | append .RelPermalink }}{{ end }}
+        {{- $shown = add $shown 1 }}
 <section class="shelf shelf--topic" aria-labelledby="topic-{{ $shown }}">
   <div class="wrap wrap--wide">
     <div class="shelf__head">
@@ -66,7 +42,6 @@
     {{- partial "cards.html" (dict "pages" $selection "h" "h3" "eager" false) }}
   </div>
 </section>
-        {{- end }}
       {{- end }}
     {{- end }}
   {{- end }}

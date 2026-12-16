@@ -7,6 +7,6 @@
   {{- else }}
   <p class="empty">아직 쓴 글이 없습니다.</p>
   {{- end }}
-  {{- partial "list-end.html" (slice (dict "url" ("tags/" | relURL) "name" "태그로 보기") (dict "url" ("search/" | relURL) "name" "검색") (dict "url" ("index.xml" | relURL) "name" "RSS")) }}
+  {{- partial "list-end.html" (slice (dict "url" ("tags/" | relURL) "name" "태그로 보기") (dict "url" ("search/" | relURL) "name" "검색")) }}
 </div>
 {{- end }}
