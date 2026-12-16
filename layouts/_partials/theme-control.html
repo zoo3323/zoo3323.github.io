@@ -1,0 +1,12 @@
+<details class="theme" data-theme-control hidden>
+  <summary class="icon-btn" aria-label="화면 테마 선택" aria-controls="theme-options">
+    <span data-theme-icon="system">{{ partial "icon.html" "system" }}</span>
+    <span data-theme-icon="light" hidden>{{ partial "icon.html" "sun" }}</span>
+    <span data-theme-icon="dark" hidden>{{ partial "icon.html" "moon" }}</span>
+  </summary>
+  <div class="theme__options" id="theme-options" role="group" aria-label="화면 테마">
+    <button type="button" data-theme-choice="system" aria-pressed="true">{{ partial "icon.html" "system" }}시스템 설정</button>
+    <button type="button" data-theme-choice="light" aria-pressed="false">{{ partial "icon.html" "sun" }}밝게</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">{{ partial "icon.html" "moon" }}어둡게</button>
+  </div>
+</details>

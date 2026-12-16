@@ -1,0 +1,12 @@
+<header class="pub wrap wrap--wide">
+  {{ partial "logo.html" 80 }}
+  <div class="pub__text">
+    <h1 class="pub__name">{{ site.Title }}</h1>
+    <p class="pub__tag">{{ site.Params.intro | default site.Params.description }}</p>
+    {{- with site.Params.now }}<p class="pub__now"><b>요즘</b> {{ . }}</p>{{ end }}
+    {{- partial "site-stats.html" . }}
+  </div>
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <a class="pub__rss" href="{{ .RelPermalink }}" aria-label="블로그 RSS">{{ partial "icon.html" "rss" }}RSS</a>
+  {{- end }}
+</header>

@@ -1,7 +1,8 @@
-{{- /* 코드 블록: 위 띠에 언어(또는 title="파일 이름")와 복사 단추(assets/js/site.js 가 붙임) */ -}}
+{{- /* 파일 이름을 우선하고 일반 텍스트 블록에는 별도 언어 이름을 붙이지 않는다. */ -}}
 {{- $lang := .Type | default "text" }}
-{{- $label := .Attributes.title | default (cond (eq $lang "text") "" $lang) }}
+{{- $plain := in (slice "text" "txt" "plaintext" "plain") (lower $lang) }}
+{{- $label := .Attributes.title | default (cond $plain "" $lang) }}
 <figure class="code" data-lang="{{ $lang }}">
-  <figcaption class="code__bar"><span class="code__lang">{{ $label | default "코드" }}</span></figcaption>
+  <figcaption class="code__bar"><span class="code__lang">{{ $label }}</span></figcaption>
   {{- transform.Highlight .Inner .Type .Options }}
 </figure>

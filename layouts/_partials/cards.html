@@ -1,5 +1,9 @@
-{{- /* 카드 격자. 글 수에 따라 단 수를 바꾼다: 1편은 넓은 카드 하나(그림 왼쪽·글 오른쪽), 2편은 2단, 3편 이상은 3단. 인자: dict "pages" "h" */ -}}
-{{- $n := len .pages }}
-<ul class="cards cards--n{{ cond (ge $n 3) 3 $n }}">
-  {{- range .pages }}{{ partial "card.html" (dict "page" . "h" $.h) }}{{ end }}
+{{- $level := .h | default "h2" }}
+{{- $eager := .eager }}
+{{- with .pages }}
+<ul class="cards">
+  {{- range $i, $page := . }}
+    {{- partial "card.html" (dict "page" $page "h" $level "eager" (and $eager (lt $i 3))) }}
+  {{- end }}
 </ul>
+{{- end }}

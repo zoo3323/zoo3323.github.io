@@ -1,7 +1,7 @@
-{{- /* 목록 끝 마감: 굵은 선 아래 실제 개수와 다음 갈 곳. 인자: dict "note"(HTML) "links"(slice of dict url name) */ -}}
-<footer class="list-end">
-  {{- with .note }}<p>{{ . }}</p>{{ end }}
-  <p class="list-end__links">
-    {{- range .links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
-  </p>
-</footer>
+{{- with . }}
+<nav class="list-end" aria-label="관련 페이지">
+  <div class="list-end__links">
+    {{- range . }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+  </div>
+</nav>
+{{- end }}

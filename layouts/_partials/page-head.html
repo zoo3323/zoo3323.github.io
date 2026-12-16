@@ -1,7 +1,11 @@
-{{- /* 목록 쪽 머리: 제목, 설명, 실제 값으로 센 한 줄. 인자: dict "title" "desc" "meta"(HTML) "back"(dict url name) */ -}}
 <header class="page-head">
   {{- with .back }}<p class="page-head__back"><a href="{{ .url }}">← {{ .name }}</a></p>{{ end }}
   <h1>{{ .title }}</h1>
   {{- with .desc }}<p class="page-head__desc">{{ . }}</p>{{ end }}
-  {{- with .meta }}<p class="stats">{{ . }}</p>{{ end }}
+  {{- if .unit }}
+  <p class="stats">
+    <span>{{ .label | default "글" }} <b>{{ .count }}</b>{{ .unit }}</span>
+    {{- with .pages }}<span>마지막 글 {{ partial "date.html" (index . 0).Date }}</span>{{ end }}
+  </p>
+  {{- end }}
 </header>

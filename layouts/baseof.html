@@ -1,18 +1,15 @@
 <!doctype html>
 <html lang="ko">
 <head>
-{{- partial "head.html" . }}
+  {{ partial "head.html" . }}
 </head>
-<body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-{{- partial "header.html" . }}
-{{- $wide := or .IsHome (and .IsPage (eq .Layout "")) (eq .Kind "section") (eq .Kind "term") }}
-<main id="main" class="wrap{{ if $wide }} wrap--wide{{ end }}">
-{{- block "main" . }}{{ end }}
-</main>
-<div class="wrap wrap--wide wrap--foot">
-{{- partial "footer.html" . }}
-</div>
-{{- partial "scripts.html" . }}
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  {{ partial "header.html" . }}
+  <main id="main" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
 </body>
 </html>

@@ -1,10 +1,16 @@
-{{- /* 카드 한 장: 썸네일 / 제목 / 두 줄 요약 / 글쓴이 · 날짜 · 읽는 시간. 인자: dict "page" "h"(제목 태그, 기본 h2) */ -}}
-{{- $p := .page }}{{ $h := .h | default "h2" }}
+{{- $p := .page }}
 <li class="card">
-  <a class="card__media" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" $p }}</a>
+  <a class="card__media" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" (dict "page" $p "eager" .eager) }}</a>
   <div class="card__body">
-    {{ printf "<%s class=\"card__title\">" $h | safeHTML }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ printf "</%s>" $h | safeHTML }}
-    {{- with $p.Summary | replaceRE `(?s)<figure.*?</figure>` "" | plainify | htmlUnescape | strings.TrimSpace }}<p class="card__sum">{{ . | truncate 160 }}</p>{{ end }}
-    <p class="card__meta">{{ with site.Params.author }}<span class="card__by">{{ partial "avatar.html" (dict "size" "s") }}{{ . }}</span>{{ end }}{{ partial "date.html" $p.Date }}<span>{{ $p.ReadingTime }}분</span></p>
+    {{- if eq .h "h3" }}
+    <h3 class="card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    {{- else }}
+    <h2 class="card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    {{- end }}
+    {{- with partial "summary-text.html" $p }}<p class="card__sum">{{ . }}</p>{{ end }}
+    <p class="card__meta">
+      {{- with site.Params.author }}<span class="card__by">{{ partial "avatar.html" (dict "size" "s") }}{{ . }}</span>{{ end }}
+      {{- partial "date.html" $p.Date }}<span>{{ $p.ReadingTime }}분</span>
+    </p>
   </div>
 </li>

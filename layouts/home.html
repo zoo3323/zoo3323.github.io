@@ -1,55 +1,83 @@
 {{- define "main" }}
 {{- partial "moved.html" . }}
 {{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
-{{- $tags := site.Taxonomies.tags }}
-{{- $series := site.Taxonomies.series }}
-{{- /* 발행처 머리: 왼쪽 정사각 표지, 이름, 소개, 실제로 센 한 줄. 오른쪽에 RSS */}}
-<header class="pub">
-  {{ partial "logo.html" 80 }}
-  <div class="pub__text">
-    <h1 class="pub__name">{{ site.Title }}</h1>
-    <p class="pub__tag">{{ site.Params.intro | default site.Params.description }}</p>
-    {{- with site.Params.now }}<p class="pub__now"><b>요즘</b> {{ . }}</p>{{ end }}
-    {{- partial "site-stats.html" (dict "posts" $posts "tags" $tags "series" $series) }}
-  </div>
-  <p class="pub__acts"><a class="btn btn--sm" href="{{ "index.xml" | relURL }}">{{ partial "icon.html" "rss" }}RSS 구독</a></p>
-</header>
-{{- partial "tabs.html" (dict "page" . "tags" $tags) }}
-
+{{- $recent := first 12 $posts }}
+{{- partial "publication.html" $posts }}
+{{- partial "tabs.html" . }}
 <section class="shelf" aria-labelledby="recent">
-  <h2 class="vh" id="recent">최근 글</h2>
-  {{- with $posts }}
-  {{- partial "cards.html" (dict "pages" (first 9 .) "h" "h3") }}
-  {{- if gt (len .) 9 }}<p class="more"><a href="{{ "posts/" | relURL }}">글 {{ len . }}편 모두 보기 →</a></p>{{ end }}
-  {{- else }}
-  <p class="empty">아직 쓴 글이 없습니다. 첫 글이 올라오면 여기에 보입니다.</p>
-  {{- end }}
-</section>
-
-{{- /* 태그 단락: 글이 3편 이상 모인 태그만, 많은 순으로 셋까지 */}}
-{{- $shown := 0 }}
-{{- range $tags.ByCount }}
-{{- if and (ge .Count 3) (lt $shown 3) }}
-{{- $shown = add $shown 1 }}
-<section class="shelf" aria-labelledby="t-{{ .Page.Title | urlize }}">
-  <div class="shelf__head">
-    <h2 id="t-{{ .Page.Title | urlize }}">#{{ .Page.LinkTitle }}</h2>
-    <a href="{{ .Page.RelPermalink }}">{{ .Count }}편 모두 보기 →</a>
-  </div>
-  {{- partial "cards.html" (dict "pages" (first 3 .Pages.ByDate.Reverse) "h" "h3") }}
-</section>
-{{- end }}
-{{- end }}
-
-{{- if $series }}
-<section class="shelf" aria-labelledby="series">
-  <div class="shelf__head"><h2 id="series">연재</h2><a href="{{ "series/" | relURL }}">연재 모음 →</a></div>
-  <ul class="rows">
-    {{- range $series.ByCount }}
-    {{- $first := index .Pages.ByDate 0 }}
-    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span>{{ .Count }}편 · {{ partial "date.html" $first.Date }}부터</span></li>
+  <div class="wrap wrap--wide">
+    <h2 class="vh" id="recent">최근 글</h2>
+    {{- with $recent }}
+      {{- partial "cards.html" (dict "pages" . "h" "h3" "eager" true) }}
+      {{- if gt (len $posts) 12 }}
+      <p class="more"><a href="{{ "posts/" | relURL }}">글 {{ len $posts }}편 모두 보기 →</a></p>
+      {{- end }}
+    {{- else }}
+    <p class="empty">아직 쓴 글이 없습니다.</p>
     {{- end }}
-  </ul>
+  </div>
+</section>
+{{- /* 최근 글과 주제별 탐색은 목적이 다르다. 최근 글 밖의 글을 우선하되 부족하면 최근 글로 채운다. */}}
+{{- $recentURLs := slice }}
+{{- range $recent }}{{ $recentURLs = $recentURLs | append .RelPermalink }}{{ end }}
+{{- $used := slice }}
+{{- $groups := slice }}
+{{- $shown := 0 }}
+{{- if ge (len $posts) 6 }}
+  {{- range site.Taxonomies.tags.ByCount }}
+    {{- if and (ge .Count 3) (lt $shown 4) }}
+      {{- $term := .Page }}
+      {{- $pages := where .Pages.ByDate.Reverse "Section" "in" site.Params.mainSections }}
+      {{- $older := slice }}
+      {{- $newer := slice }}
+      {{- $shared := slice }}
+      {{- $members := slice }}
+      {{- range $pages }}
+        {{- $url := .RelPermalink }}
+        {{- $members = $members | append $url }}
+        {{- if in $used $url }}
+          {{- $shared = $shared | append . }}
+        {{- else if in $recentURLs $url }}
+          {{- $newer = $newer | append . }}
+        {{- else }}
+          {{- $older = $older | append . }}
+        {{- end }}
+      {{- end }}
+      {{- $key := delimit (sort $members) "|" }}
+      {{- $available := add (len $older) (len $newer) }}
+      {{- if and (ge (len $pages) 3) (ge $available 2) (not (in $groups $key)) }}
+        {{- $urls := slice }}
+        {{- range $pool := slice $older $newer $shared }}
+          {{- range $pool }}
+            {{- if lt (len $urls) 3 }}{{ $urls = $urls | append .RelPermalink }}{{ end }}
+          {{- end }}
+        {{- end }}
+        {{- $selection := where $pages "RelPermalink" "in" $urls }}
+        {{- if eq (len $selection) 3 }}
+          {{- range $selection }}{{ $used = $used | append .RelPermalink }}{{ end }}
+          {{- $groups = $groups | append $key }}
+          {{- $shown = add $shown 1 }}
+<section class="shelf shelf--topic" aria-labelledby="topic-{{ $shown }}">
+  <div class="wrap wrap--wide">
+    <div class="shelf__head">
+      <h2 id="topic-{{ $shown }}"><a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a></h2>
+      {{- if gt (len $pages) 3 }}<a href="{{ $term.RelPermalink }}">{{ len $pages }}편 모두 보기 →</a>{{ end }}
+    </div>
+    {{- partial "cards.html" (dict "pages" $selection "h" "h3" "eager" false) }}
+  </div>
+</section>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $series := where site.Taxonomies.series.ByCount "Count" "ge" 2 }}
+{{- with $series }}
+<section class="shelf" aria-labelledby="series">
+  <div class="wrap wrap--wide">
+    <div class="shelf__head"><h2 id="series"><a href="{{ "series/" | relURL }}">연재</a></h2><a href="{{ "series/" | relURL }}">연재 전체 →</a></div>
+    {{- partial "series-rows.html" . }}
+  </div>
 </section>
 {{- end }}
 {{- end }}

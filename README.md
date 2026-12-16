@@ -1,17 +1,28 @@
 # Joo's study
 
-공부한 것을 쌓아 두는 블로그. Hugo 로 만들고 GitHub Pages 에 올린다. 주소: <https://zoo3323.github.io/>
-포트폴리오는 <https://zoo3323.github.io/portfolio/> (다른 저장소)에 있다.
+AI 개발 공부 기록을 모아 두는 개인 블로그다. Hugo extended 0.172.3으로 만들고 GitHub Pages에 배포한다.
 
-테마 없이 이 저장소의 `layouts/`·`assets/` 가 모양을 정한다. 가운데 한 단의 담백한 블로그이고, 포트폴리오와는 제목 글꼴(Do Hyeon)·검은 테두리 단추·옅은 종이색 바탕만 같다. 색은 회색 단계와 형광펜(레몬) 하나뿐이다. 위계는 글자 크기, 굵은 선(2px 검정)·가는 선(1px 회색), 간격, 실제로 센 숫자(글 수·날짜)로 만든다. 레몬은 평소에 "지금 있는 곳"(메뉴·탭의 지금 쪽) 한 곳에만 칠한다. 배치는 발행처형 기술 블로그(첫 화면 = 발행처 머리 → 분류 탭 → 카드 격자, 글 = 왼쪽 소개 · 가운데 본문 680px · 오른쪽 목차)를 참고했다. 사이트·단락 이름과 자리표시는 Do Hyeon, 글 제목·소제목은 고딕 굵게.
+- 블로그 <https://zoo3323.github.io/>
+- 포트폴리오 <https://zoo3323.github.io/portfolio/>
 
-## 처음 받을 때
+별도 테마 없이 `layouts/`와 `assets/`가 화면을 구성한다. 시스템 고딕으로 메뉴와 제목을 표시하고 글 본문에는 시스템 명조 계열을 사용한다. 외부 글꼴을 내려받지 않는다.
+
+## 시작하기
 
 ```bash
 git clone https://github.com/zoo3323/zoo3323.github.io.git
+cd zoo3323.github.io
+hugo version
+hugo server -D
 ```
 
-Hugo extended **0.172.3** 이 필요하다(배포 워크플로와 같은 버전).
+배포와 같은 Hugo extended 0.172.3을 사용한다. 미리 보기는 <http://localhost:1313/>에서 확인한다. `-D`를 붙이면 초안도 보인다.
+
+배포용 빌드는 다음 명령으로 확인한다.
+
+```bash
+hugo --gc --minify
+```
 
 ## 새 글 쓰기
 
@@ -19,86 +30,118 @@ Hugo extended **0.172.3** 이 필요하다(배포 워크플로와 같은 버전)
 hugo new posts/글-주소/index.md
 ```
 
-`content/posts/글-주소/` 폴더가 생기고 주소는 `/posts/글-주소/` 가 된다. 글은 `index.md` 에 쓰고, 그림은 같은 폴더에 넣어 붙인다.
-서식 예시는 `content/posts/softmax-cross-entropy/` 에 있다.
+`content/posts/글-주소/index.md`에 글을 쓰고 같은 폴더에 그림을 넣는다. 공개 주소는 `/posts/글-주소/`다. `content/posts/softmax-cross-entropy/`에서 수식, 그림, 코드, 표와 각주 예시를 볼 수 있다.
 
-머리말:
+### 머리말 예시
 
 ```yaml
+---
 title: "글 제목"
 date: 2026-12-16T12:00:00+09:00
-draft: true            # 다 쓰면 false 로 바꾸거나 지운다(초안은 사이트에 올라가지 않는다)
-tags: ["머신러닝", "수식"]   # 태그: 주제 낱말 몇 개
-series: ["연재 이름"]  # 연재: 순서대로 읽을 글 묶음. 없으면 []
-summary: "목록에 보일 한두 줄 요약"
-math: true             # 수식을 쓰면 true
-toc: true              # 목차
+draft: true
+series: ["연재 이름"]
+tags: ["머신러닝", "수식"]
+summary: "목록에 표시할 한두 문장 요약"
+cover: "diagram.svg"
+math: true
+toc: true
+---
 ```
 
-### 태그
+- `draft`를 `false`로 바꾸거나 지우면 발행 날짜가 지난 글이 공개된다.
+- `tags`에는 주제를 배열로 적는다. 태그 이름의 대소문자를 유지한다.
+- `series`에는 연재 이름을 배열로 적는다. 연재에 속하지 않으면 `[]`로 둔다. 같은 이름의 글은 작성 날짜가 빠른 순서로 묶인다.
+- `summary`는 카드와 연재 목록, 검색 및 메타 설명에 사용한다. 비우면 본문에서 요약을 가져온다. 글 제목 아래에는 요약을 반복하지 않는다.
+- `cover`는 카드에 사용할 그림이다. 글 폴더의 파일 이름을 권장한다. 비우면 본문 첫 그림을 쓰고 그림이 없으면 제목과 사이트 이름으로 흑백 표지를 만든다.
+- `math`를 켜면 빌드할 때 수식을 렌더링하고 해당 글에서 KaTeX CSS를 읽는다.
+- `toc`를 켜고 2단계와 3단계 소제목이 합쳐 세 개 이상이면 목차가 생긴다.
+- `lastmod`를 직접 적으면 수정일로 사용한다. 비우면 Git 기록과 작성일 순서로 읽는다. 작성일보다 24시간 이상 늦을 때 수정일을 표시한다.
 
-글을 묶는 큰 갈래도 태그로 한다(예: 머신러닝, 딥러닝, 컴퓨터 비전, LLM, 수학, 개발 도구). 이름은 적은 그대로 나온다(대문자로 바꾸지 않음).
+### 그림과 표지
 
-### 연재
+```markdown
+![그림의 대체 글](diagram.svg "그림 아래 설명")
+```
 
-글 머리말에 `series: ["연재 이름"]` 만 적으면 된다. 같은 이름을 단 글이 쓴 날짜 순으로 1편, 2편… 이 되고, 글 끝에 연재 목차가 붙는다.
-연재 쪽의 설명을 따로 두고 싶으면 `content/series/<연재-이름>/_index.md` 에 `description` 을 적는다.
+독립된 줄에 그림을 넣으면 본문 폭 안에서 가운데 정렬한다. 따옴표 안 설명은 그림 아래에 붙는다.
 
-### 글 속 서식
+카드의 그림 영역은 2:1이다. 일반 사진은 가운데를 기준으로 잘리므로 중요한 부분을 중앙에 둔다. SVG 도표는 흰 바탕에 전체가 보이도록 맞춘다. `cover`에는 번들 파일 외에도 `static/images/`의 파일을 `/images/파일명.png` 형식으로 지정하거나 절대 HTTP(S) 이미지 주소를 쓸 수 있다. 잘못된 로컬 표지 경로는 본문 첫 그림으로 넘어간다. 공유 미리보기 그림을 확실히 지정하려면 글 폴더의 실제 파일을 `cover`에 적는다.
 
-- 그림: `![대체 글](그림.png "그림 아래 설명")`. 설명(따옴표 안)이 있으면 그림 아래에 붙는다.
-- 수식: 머리말 `math: true` 뒤 `$...$`(줄 안), `$$...$$`(따로 한 줄). 빌드할 때 KaTeX 로 그린다(브라우저 스크립트 없음).
-- 코드: ```` ```python ```` 처럼 언어를 적으면 낱말 굵기·회색으로 강조되고, 위 띠에 언어 이름과 복사 단추가 붙는다. ```` ```python {title="train.py"} ```` 처럼 쓰면 언어 대신 파일 이름이 보인다.
-- 표, 각주(`[^1]`), 인용(`>`)은 마크다운 그대로.
-- 메모 상자: `> [!NOTE]`(메모), `> [!TIP]`(팁), `> [!WARNING]`(주의) 를 첫 줄에 쓰면 테두리 상자가 된다.
-- 머리말 `cover: "그림.png"`(이 폴더의 파일)는 카드 썸네일과 공유 미리보기(og:image)가 된다. 비우면 본문의 첫 그림, 그것도 없으면 제목 글자로 만든 흑백 자리표시가 쓰인다. 썸네일은 가로:세로 2:1 로 잘리므로(도표 SVG 는 자르지 않고 통째로) 중요한 것은 가운데에 둔다.
-- 머리말 `summary` 는 목록의 요약과 글 제목 아래 한 줄 소개로 쓴다. `toc: true` 이고 소제목이 셋 이상이면 목차가 붙는다.
-- 고친 날은 git 기록에서 읽는다(머리말 `lastmod` 를 쓰면 그것이 먼저). 쓴 날과 하루 넘게 차이 나면 글 머리와 끝에 보인다.
+### 본문 서식
 
-## 쪽 구성
+- 줄 안 수식은 `$...$`, 독립 수식은 `$$...$$`로 쓴다. 머리말에 `math: true`가 필요하다.
+- 코드 블록에 언어를 적으면 구문을 강조하고 복사 단추를 표시한다. 언어 뒤에 `{title="train.py"}`를 붙이면 파일 이름을 표시한다.
+- 표와 인용은 일반 마크다운 문법을 쓴다. 각주는 `[^1]`과 `[^1]: 설명`으로 적는다.
+- 인용 첫 줄에 `> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`을 쓰면 메모, 팁, 주의로 표시한다.
+- 글 제목은 화면 틀이 출력한다. 본문 소제목은 `##`부터 시작한다.
+
+연재 설명을 따로 표시하려면 `content/series/연재-이름/_index.md`에 `description`을 적는다.
+
+## 화면 구성
 
 | 주소 | 내용 |
 |---|---|
-| `/` | 발행처 머리(표지, 이름, 소개, `요즘`, 글 수·마지막 글·태그·연재 수, RSS), 분류 탭(전체·글 많은 태그 넷·보관함·바깥 링크), 최근 글 9편 카드(글 1편이면 넓은 카드 하나, 2편이면 2단, 3편부터 3단), 3편 이상 모인 태그 단락(셋까지), 연재 |
-| `/posts/` | 모든 글 카드 격자(18개씩 쪽 넘김) |
-| `/tags/`, `/tags/<태그>/` | 태그 모음과 태그마다 글 제목, 태그별 글 |
-| `/series/`, `/series/<연재>/` | 연재 모음(메뉴에는 없음, 첫 화면·바닥·글 안의 연재 링크로 들어감), 연재 글 순서대로 |
-| `/archives/` | 보관함(해마다 날짜·제목) |
-| `/search/` | 검색(`index.json` 을 브라우저에서 찾음) |
-| `/index.xml` | RSS (태그·연재마다도 있음) |
+| `/` | 사이트 소개, 글쓴이와 글 수, RSS, 분류 탭, 최근 글 최대 12편, 태그별 글과 연재 |
+| `/posts/` | 최신순 카드 격자와 18편 단위 쪽 이동 |
+| `/posts/글-주소/` | 발행처 이름, 글 머리, 본문, 목차, 글쓴이 소개, 연재와 인접 글 |
+| `/tags/` | 사용 빈도순 태그와 태그별 글 제목 |
+| `/tags/태그/` | 선택한 태그의 최신순 카드 격자와 RSS |
+| `/series/` | 연재 이름, 편수와 시작 날짜 |
+| `/series/연재/` | 작성 날짜순 연재 목록과 RSS |
+| `/archives/` | 연도별 날짜, 글 제목과 태그 |
+| `/search/` | 브라우저에서 `index.json`을 읽어 검색 |
+| `/index.xml` | 전체 RSS |
+| `/404.html` | 없는 주소 안내, 옮긴 주소 추정과 최근 글 |
 
-## 손볼 곳
+첫 화면은 최대 1192px 폭이다. 카드 열 수는 화면 폭에 따라 3열, 2열, 1열로 바뀐다. 글이 한 편이어도 첫 열의 카드 크기를 유지한다. 최근 글이 12편을 넘으면 전체 글 링크가 나타난다.
 
-| 파일 | 하는 일 |
+글이 세 편 이상인 태그 중에서 최대 네 단락을 보여 준다. 같은 세 편을 반복하는 단락은 건너뛴다. 첫 화면 아래에는 두 편 이상인 연재를 모은다. 한 편짜리 연재도 연재 목록과 글 끝에서 볼 수 있다.
+
+본문은 최대 680px 폭이다. 넓은 화면에서는 왼쪽에 블로그 소개를 두고 오른쪽에 목차 눈금을 표시한다. 눈금에 마우스를 올리거나 키보드로 초점을 옮기면 목차가 열린다. Escape로 닫을 수 있다. 좁은 화면과 자바스크립트가 꺼진 환경에서는 글 머리 아래 접이식 목차를 사용한다.
+
+기본 테마는 기기 설정을 따른다. 상단에서 밝게, 어둡게, 시스템 설정 중 하나를 선택할 수 있다. 수동 선택은 브라우저의 `joo-study:theme`에 저장한다.
+
+검색은 제목, 요약, 본문, 태그와 연재를 대상으로 한다. 한글 낱말 일부로도 검색할 수 있다. 띄어 쓴 낱말을 모두 포함하는 글을 보여 주고 제목에 일치하는 글을 우선한다. 검색어는 `?q=`에 남는다.
+
+## 파일 안내
+
+| 파일 | 역할 |
 |---|---|
-| `hugo.yaml` | 제목, 설명(`params.description`), 메뉴, KaTeX CSS 버전. **직접 채울 곳**: `params.intro`(첫 화면 소개 두세 문장), `params.now`(요즘 공부하는 것, 비우면 숨김), `params.footerNote`(바닥 소개, 비우면 description) |
-| `assets/css/main.css` | 모든 모양. 색은 맨 위 `:root` 의 여덟 개(`light-dark(밝은, 어두운)`)뿐 |
-| `assets/js/site.js` | 밝은/어두운 바꾸기, 코드 복사 |
-| `assets/js/search.js` | 검색 |
-| `layouts/` | 쪽 틀(`home`, `page`=글, `section`=글 목록, `taxonomy`·`term`=태그·연재, `archives`, `search`, `404`). 카드는 `_partials/card.html`·`cards.html`·`thumb.html`, 분류 탭은 `tabs.html`, 목록 쪽 머리는 `_partials/page-head.html`, 끝 마감은 `list-end.html`, 글 한 항목은 `post-item.html`, 코드 상자는 `_markup/render-codeblock.html` |
-| `data/moved.yaml` | 옛 주소 옮김(아래) |
-| `static/fonts/` | 제목 글꼴 Do Hyeon(OFL, 포트폴리오와 같은 파일) |
+| `hugo.yaml` | 사이트 주소와 이름, 글쓴이, 소개, 메뉴, 분류, 쪽 크기, KaTeX 설정 |
+| `layouts/baseof.html` | 건너뛰기 링크와 공통 상단, 본문, 하단 조립 |
+| `layouts/home.html` | 옛 주소 처리, 첫 화면과 중복 없는 태그 단락 |
+| `layouts/page.html` | 글 본문과 양옆 배치 |
+| `layouts/section.html` | 전체 글과 쪽 이동 |
+| `layouts/taxonomy.html`, `layouts/term.html` | 태그와 연재 목록 및 상세 |
+| `layouts/archives.html`, `layouts/search.html`, `layouts/404.html` | 보관함, 검색, 오류 안내 |
+| `layouts/_partials/publication.html`, `tabs.html` | 홈 소개와 분류 탭 |
+| `layouts/_partials/cards.html`, `card.html` | 카드 격자와 개별 글 |
+| `layouts/_partials/thumb-source.html`, `thumb.html` | 썸네일 선택과 표시 |
+| `layouts/_partials/summary-text.html` | 카드와 목록에 사용할 요약 정리 |
+| `layouts/_partials/post-head.html`, `post-toc.html`, `post-end.html` | 글 머리, 목차와 글 끝 |
+| `layouts/_partials/series-rows.html`, `post-series.html` | 연재 목록과 글 안의 연재 목차 |
+| `layouts/_markup/` | 마크다운 그림, 소제목, 코드, 인용, 표와 수식 렌더링 |
+| `assets/css/main.css` | 색, 시스템 글꼴, 화면 배치, 반응형과 인쇄 스타일 |
+| `assets/js/site.js` | 테마, 메뉴, 복사, 목차와 긴 코드의 키보드 접근 |
+| `assets/js/search.js`, `layouts/home.json` | 브라우저 검색과 검색 색인 |
+| `static/favicon.svg` | 사이트 표지와 파비콘 |
+| `archetypes/posts.md` | 새 글 기본 머리말 |
+| `data/moved.yaml` | 옛 주소와 이동할 주소 |
+| `.github/workflows/hugo.yml` | GitHub Pages 빌드와 배포 |
 
-Hugo 를 올리면 `hugo.yaml` 의 `params.katex.version` 도 Hugo 에 든 KaTeX 버전에 맞춘다(0.172.3 → 0.18.4). 다르면 아래첨자·분수가 깨진다.
+`hugo.yaml`의 `params.intro`는 첫 화면 소개다. 비우면 `params.description`을 쓴다. `params.now`는 값이 있을 때만 소개 아래에 표시한다. `params.footerNote`는 하단 소개에 사용한다.
 
-## 옛 주소
+Hugo 버전을 올릴 때는 내장 KaTeX와 `params.katex.version` 및 무결성 값을 함께 확인한다. 현재 Hugo 0.172.3과 KaTeX CSS 0.18.4를 사용한다.
 
-`data/moved.yaml` 에 적은 옛 주소마다 빌드가 새 주소로 바로 넘기는 작은 HTML 을 만든다.
+## 옛 주소 유지
 
-- 포트폴리오: 예전에는 사이트 맨 위(`/about/`, `/pocketpet/privacy` …)에 있었다. 지금은 `/portfolio/…`. 이력서·앱 장터·앱 안에 옛 주소가 걸려 있으니 지우지 않는다.
-- 블로그: 예전 주소 `/blog/…` → 지금 주소.
+홈을 빌드할 때 `layouts/_partials/moved.html`이 `data/moved.yaml`의 각 주소에 이동용 HTML을 만든다. 폴더 주소와 `.html` 주소를 모두 유지한다. 자바스크립트가 켜져 있으면 쿼리와 해시도 전달한다.
 
-이 경로들(`about`, `resume`, `work`, 앱 이름, `blog`, `portfolio`)은 블로그 글·쪽 주소로 쓰지 않는다. 그 밖의 없는 주소는 404 쪽이 포트폴리오로 옮겼다고 알리고 새 주소를 짐작해 보여 준다.
+- 기존 포트폴리오 주소는 `/portfolio/` 아래로 이동한다.
+- 기존 `/blog/` 아래의 블로그 주소는 현재 주소로 이동한다.
+- `data/moved.yaml`에 등록된 주소와 `/portfolio/`는 새 글 주소로 사용하지 않는다.
 
-## 로컬에서 미리 보기
-
-```bash
-hugo server -D        # -D: 초안도 보여 준다
-```
-
-브라우저에서 <http://localhost:1313/> 를 연다. 저장하면 바로 고쳐진다.
-
-## 올리기
+## 배포
 
 ```bash
 git add .
@@ -106,4 +149,4 @@ git commit -m "글: 제목"
 git push
 ```
 
-`main` 에 올리면 GitHub Actions 가 빌드해 1~2분 뒤 사이트에 반영된다(저장소의 Actions 탭에서 진행 상황을 볼 수 있다).
+`main` 브랜치에 올리면 GitHub Actions가 빌드하고 배포한다. 진행 상태는 저장소의 Actions 탭에서 확인한다.

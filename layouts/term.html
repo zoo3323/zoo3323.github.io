@@ -1,22 +1,22 @@
 {{- define "main" }}
-{{- $isSeries := eq .Data.Plural "series" }}
-{{- $pages := cond $isSeries .Pages.ByDate .Pages.ByDate.Reverse }}
-{{- $meta := "" }}
-{{- with $pages }}{{ $meta = printf "<span>글 <b>%d</b>편</span><span>마지막 글 %s</span>" (len .) (partial "date.html" (index $.Pages.ByDate.Reverse 0).Date) }}{{ end }}
-{{- if not $isSeries }}{{ partial "tabs.html" (dict "page" . "tags" site.Taxonomies.tags) }}{{ end }}
-{{- partial "page-head.html" (dict
-  "title" (cond $isSeries .Title (printf "#%s" .Title))
-  "desc" (.Description | default (cond $isSeries "순서대로 읽으면 좋은 글 묶음입니다." (printf "‘%s’ 태그를 단 글입니다." .Title)))
-  "meta" ($meta | safeHTML)
-  "back" (dict "url" .Parent.RelPermalink "name" (cond $isSeries "연재 전체" "태그 전체"))) }}
-{{- if $isSeries }}
-<ol class="items items--series">
-  {{- range $pages }}{{ partial "post-item.html" (dict "page" . "sum" true) }}{{ end }}
-</ol>
-{{- else }}
-{{- partial "cards.html" (dict "pages" $pages "h" "h2") }}
-{{- end }}
-{{- $links := slice (dict "url" .Parent.RelPermalink "name" (cond $isSeries "다른 연재" "다른 태그")) (dict "url" ("posts/" | relURL) "name" "모든 글") }}
-{{- with .OutputFormats.Get "rss" }}{{ $links = $links | append (dict "url" .RelPermalink "name" "이 묶음의 RSS") }}{{ end }}
-{{- partial "list-end.html" (dict "links" $links) }}
+{{- $series := eq .Data.Plural "series" }}
+{{- $pages := .Pages.ByDate }}
+{{- $newest := $pages.Reverse }}
+{{- $parent := dict "url" .Parent.RelPermalink "name" (cond $series "연재 전체" "태그 전체") }}
+{{- if not $series }}{{ partial "tabs.html" . }}{{ end }}
+<div class="wrap{{ if not $series }} wrap--wide{{ end }}">
+  {{- partial "page-head.html" (dict "title" .LinkTitle "desc" .Description "count" (len $pages) "unit" "편" "pages" $newest "back" $parent) }}
+  {{- if not $pages }}
+  <p class="empty">아직 이곳에 등록된 글이 없습니다.</p>
+  {{- else if $series }}
+  <ol class="items items--series" aria-label="연재 순서">
+    {{- range $pages }}{{ partial "post-item.html" (dict "page" . "sum" true "h" "h2") }}{{ end }}
+  </ol>
+  {{- else }}
+    {{- partial "cards.html" (dict "pages" $newest "h" "h2" "eager" true) }}
+  {{- end }}
+  {{- $links := slice $parent (dict "url" ("posts/" | relURL) "name" "모든 글") }}
+  {{- with .OutputFormats.Get "rss" }}{{ $links = $links | append (dict "url" .RelPermalink "name" (cond $series "연재 RSS" "태그 RSS")) }}{{ end }}
+  {{- partial "list-end.html" $links }}
+</div>
 {{- end }}

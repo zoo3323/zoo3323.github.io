@@ -1,0 +1,37 @@
+{{- /* 번들 리소스와 static의 실제 파일을 우선 확인한다. */ -}}
+{{- $p := . -}}
+{{- $src := "" -}}
+{{- with .Params.cover -}}
+  {{- $cover := strings.TrimSpace . -}}
+  {{- $file := replaceRE `[?#].*$` "" $cover -}}
+  {{- if findRE `(?i)^https?://[^/]+/` $cover -}}
+    {{- $src = $cover -}}
+  {{- else if and $file (not (strings.HasPrefix $file "//")) (not (findRE `(^|/)\.\.(/|$)` $file)) -}}
+    {{- $local := strings.TrimPrefix "/" $file -}}
+    {{- if not (strings.HasPrefix $file "/") -}}
+      {{- with $p.Resources.Get $file -}}
+        {{- if eq .MediaType.MainType "image" }}{{ $src = .RelPermalink }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and (not $src) (findRE `(?i)\.(avif|gif|jpe?g|png|svg|webp|bmp|ico)$` $local) (fileExists (path.Join "static" $local)) -}}
+      {{- $src = $cover | relURL -}}
+    {{- end -}}
+    {{- if and (not $src) (strings.HasPrefix $file $p.RelPermalink) -}}
+      {{- with $p.Resources.Get (strings.TrimPrefix $p.RelPermalink $file) -}}
+        {{- if eq .MediaType.MainType "image" }}{{ $src = .RelPermalink }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $src -}}
+  {{- with findRESubmatch `(?i)<img\b[^>]*\ssrc="([^"]+)"` $p.Content 1 -}}
+    {{- $first := index (index . 0) 1 | htmlUnescape -}}
+    {{- if or (strings.HasPrefix $first "/") (findRE `(?i)^https?://` $first) -}}
+      {{- $src = $first -}}
+    {{- else if not (findRE `^[a-zA-Z][a-zA-Z0-9+.-]*:` $first) -}}
+      {{- $src = printf "%s%s" $p.RelPermalink $first -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $fit := gt (len (findRE `(?i)\.svg([?#]|$)` $src)) 0 -}}
+{{- return (dict "src" $src "fit" $fit) -}}

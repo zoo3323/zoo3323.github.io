@@ -1,0 +1,17 @@
+{{- if .inline }}
+<details class="toc toc--inline">
+  <summary>목차</summary>
+  {{ .outline | safeHTML }}
+</details>
+{{- else }}
+<aside class="toc-rail" aria-label="글 목차">
+  <button class="toc-rail__toggle" type="button" data-toc-toggle aria-label="목차" aria-expanded="false" aria-controls="post-toc-panel">
+    <span class="toc-rail__ticks" aria-hidden="true"></span>
+  </button>
+  <div class="toc-rail__panel" id="post-toc-panel" data-toc-panel hidden>
+    <p class="toc-rail__h">목차</p>
+    {{ replace .outline `id="TableOfContents"` `aria-label="본문 소제목"` | safeHTML }}
+    <p class="toc-rail__top"><a href="#main">맨 위로 ↑</a></p>
+  </div>
+</aside>
+{{- end }}

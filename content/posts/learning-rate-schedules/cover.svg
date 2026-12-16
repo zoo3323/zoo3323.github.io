@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="system-ui, sans-serif">
+  <title>계단식 학습률과 코사인 학습률 비교</title>
+  <rect width="800" height="400" fill="#fafaf9"/>
+  <g font-size="19" font-weight="550" fill="#303331">
+    <path d="M245 42 H291" stroke="#353836" stroke-width="4"/>
+    <text x="304" y="49">Step</text>
+    <path d="M424 42 H470" stroke="#287c70" stroke-width="4"/>
+    <text x="483" y="49">Cosine</text>
+  </g>
+  <g stroke="#d8dad6" stroke-width="1.5" fill="none">
+    <path d="M100 90 H740 M100 200 H740 M100 310 H740"/>
+    <path d="M260 90 V310 M420 90 V310 M580 90 V310 M740 90 V310" stroke-dasharray="5 6"/>
+  </g>
+  <path d="M100 80 V310 H754" stroke="#777b76" stroke-width="2" fill="none"/>
+  <g font-size="19" fill="#555954" text-anchor="end">
+    <text x="82" y="97">0.10</text>
+    <text x="82" y="207">0.05</text>
+    <text x="82" y="317">0</text>
+  </g>
+  <g font-size="19" fill="#555954" text-anchor="middle">
+    <text x="100" y="343">0</text>
+    <text x="260" y="343">2</text>
+    <text x="420" y="343">4</text>
+    <text x="580" y="343">6</text>
+    <text x="740" y="343">8</text>
+    <text x="420" y="378" font-style="italic">t</text>
+  </g>
+  <path d="M100 90 H420 V200 H740 V255" fill="none" stroke="#353836" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#353836">
+    <circle cx="100" cy="90" r="5"/>
+    <circle cx="180" cy="90" r="5"/>
+    <circle cx="260" cy="90" r="5"/>
+    <circle cx="340" cy="90" r="5"/>
+    <circle cx="420" cy="200" r="5"/>
+    <circle cx="500" cy="200" r="5"/>
+    <circle cx="580" cy="200" r="5"/>
+    <circle cx="660" cy="200" r="5"/>
+    <circle cx="740" cy="255" r="5"/>
+  </g>
+  <g stroke="#353836" stroke-width="2.5" fill="#fafaf9">
+    <circle cx="420" cy="90" r="5"/>
+    <circle cx="740" cy="200" r="5"/>
+  </g>
+  <path d="M100 90 C126.67 90 153.33 92.86 180 98.37 C206.67 103.88 233.33 112.04 260 122.22 C286.67 132.40 313.33 144.60 340 157.90 C366.67 171.20 393.33 185.60 420 200 C446.67 214.40 473.33 228.80 500 242.10 C526.67 255.40 553.33 267.60 580 277.78 C606.67 287.96 633.33 296.12 660 301.63 C686.67 307.14 713.33 310 740 310" fill="none" stroke="#287c70" stroke-width="4.5"/>
+  <g fill="#287c70" stroke="#fafaf9" stroke-width="2">
+    <circle cx="100" cy="90" r="6"/>
+    <circle cx="180" cy="98.37" r="6"/>
+    <circle cx="260" cy="122.22" r="6"/>
+    <circle cx="340" cy="157.90" r="6"/>
+    <circle cx="420" cy="200" r="6"/>
+    <circle cx="500" cy="242.10" r="6"/>
+    <circle cx="580" cy="277.78" r="6"/>
+    <circle cx="660" cy="301.63" r="6"/>
+    <circle cx="740" cy="310" r="6"/>
+  </g>
+</svg>

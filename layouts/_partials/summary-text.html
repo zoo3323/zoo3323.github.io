@@ -1,0 +1,6 @@
+{{- $text := .RawSummary | strings.TrimSpace -}}
+{{- if not $text -}}
+  {{- $text = .Summary | replaceRE `(?is)<figure\b[^>]*>.*?</figure>` " " | replaceRE `(?is)<pre\b[^>]*>.*?</pre>` " " | replaceRE `(?is)<img\b[^>]*>` " " -}}
+{{- end -}}
+{{- $text = $text | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- return $text -}}

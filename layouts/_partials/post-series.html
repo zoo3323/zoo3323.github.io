@@ -1,0 +1,11 @@
+{{- $term := .term }}
+{{- $current := .page.RelPermalink }}
+{{- $pages := $term.Pages.ByDate }}
+<nav class="series" aria-label="연재 {{ $term.LinkTitle }}">
+  <h2 class="series__name"><a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a> <small>{{ len $pages }}편</small></h2>
+  <ol>
+    {{- range $pages }}
+    <li>{{ if eq .RelPermalink $current }}<strong aria-current="page">{{ .LinkTitle }}</strong>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</li>
+    {{- end }}
+  </ol>
+</nav>

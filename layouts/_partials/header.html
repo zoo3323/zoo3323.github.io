@@ -1,18 +1,27 @@
+{{- $page := . }}
 <header class="top">
   <div class="top__in">
-    <a class="brand" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a>
-    <nav class="nav" aria-label="메뉴">
-      {{- $page := . }}
+    <a class="brand" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a>
+    {{ partial "header-search.html" . }}
+    <nav class="nav" aria-label="주 메뉴">
       {{- range site.Menus.main }}
-      {{- $on := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}
-      {{- with .Page }}{{ if and (not $on) (eq $page.Section .Section) (ne .Section "") }}{{ $on = true }}{{ end }}{{ end }}
-      {{- /* 연재 쪽은 '태그' 메뉴 아래로 본다 */}}
-      {{- if and (eq .Identifier "tags") (eq $page.Section "series") }}{{ $on = true }}{{ end }}
-      <a href="{{ .URL }}"{{ if $on }} aria-current="page"{{ end }}><span>{{ .Name }}</span></a>
+        {{- $current := $page.IsMenuCurrent "main" . }}
+        {{- $parent := or ($page.HasMenuCurrent "main" .) (and (ne $page.Section "") (eq $page.Section .Identifier)) (and (eq .Identifier "tags") (eq $page.Section "series")) }}
+        <a href="{{ .URL }}"{{ if $current }} aria-current="page"{{ else if $parent }} aria-current="location"{{ end }}>{{ .Name }}</a>
       {{- end }}
-      <a class="nav__out" href="{{ site.Params.portfolio }}">포트폴리오{{ partial "icon.html" "out" }}</a>
-      <a class="nav__icon nav__search" href="{{ "search/" | relURL }}" aria-label="검색" title="검색"{{ if eq .Layout "search" }} aria-current="page"{{ end }}>{{ partial "icon.html" "search" }}</a>
-      <button class="nav__icon" type="button" data-theme-toggle aria-label="밝은/어두운 화면 바꾸기" title="밝은/어두운 화면 바꾸기">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+      {{- with site.Params.portfolio }}<a class="nav__out" href="{{ . }}">포트폴리오{{ partial "icon.html" "out" }}</a>{{ end }}
     </nav>
+    {{ partial "theme-control.html" . }}
+    <details class="mobile-nav" data-menu>
+      <summary class="icon-btn" aria-controls="mobile-links"><span class="vh">메뉴</span>{{ partial "icon.html" "menu" }}{{ partial "icon.html" "close" }}</summary>
+      <nav id="mobile-links" aria-label="모바일 메뉴">
+        {{- range site.Menus.main }}
+          <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ else if eq $page.Section .Identifier }} aria-current="location"{{ end }}>{{ .Name }}</a>
+          {{- if eq .Identifier "tags" }}<a href="{{ "series/" | relURL }}"{{ if eq $page.Section "series" }} aria-current="location"{{ end }}>연재</a>{{ end }}
+        {{- end }}
+        {{- with site.Params.portfolio }}<a href="{{ . }}">포트폴리오{{ partial "icon.html" "out" }}</a>{{ end }}
+        {{- with site.Params.github }}<a href="{{ . }}" rel="me">GitHub{{ partial "icon.html" "out" }}</a>{{ end }}
+      </nav>
+    </details>
   </div>
 </header>

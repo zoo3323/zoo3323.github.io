@@ -1,98 +1,28 @@
 {{- define "main" }}
-{{- $series := .GetTerms "series" }}
-{{- $tags := .GetTerms "tags" }}
-{{- $hasToc := and (.Param "toc") (gt (len (findRE `<li>` .TableOfContents)) 2) }}
 {{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
-{{- $edited := gt (.Lastmod.Sub .Date).Hours 24 }}
-<div class="read">
-  {{- /* 넓은 화면 왼쪽 단: 사이트 소개 */}}
-  <aside class="read__side read__side--pub" aria-label="이 블로그">
-    <a href="{{ "/" | relURL }}" aria-label="{{ site.Title }} 첫 화면">{{ partial "logo.html" 40 }}</a>
+{{- $edited := ge (.Lastmod.Sub .Date).Hours 24 }}
+{{- $context := dict "page" . "edited" $edited "posts" $posts }}
+{{- $toc := "" }}
+{{- if .Param "toc" }}
+  {{- $outline := .TableOfContents }}
+  {{- if ge (len (findRE `<a\s+href="#[^"]+"` $outline)) 3 }}{{ $toc = $outline }}{{ end }}
+{{- end }}
+{{- partial "publication-bar.html" . }}
+<div class="read wrap wrap--wide">
+  <aside class="read__side" aria-label="블로그 소개">
+    <a href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 첫 화면">{{ partial "logo.html" 38 }}</a>
     <p>{{ site.Params.intro | default site.Params.description }}</p>
     <p><a href="{{ "posts/" | relURL }}">글 {{ len $posts }}편 모두 보기</a></p>
   </aside>
-
-  <article class="post">
-    <header class="post__head">
-      {{- with $tags }}<p class="pills">{{ range . }}<a class="pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
-      <h1 class="post__title">{{ .Title }}</h1>
-      {{- if isset .Params "summary" }}{{ with .RawSummary }}<p class="post__lead">{{ . }}</p>{{ end }}{{ end }}
-      <div class="byline">
-        {{ partial "avatar.html" (dict "size" "m") }}
-        <p class="byline__text">
-          <span class="byline__name">{{ site.Params.author }}</span>
-          <span class="post__meta"><span>{{ .ReadingTime }}분 분량</span>{{ partial "date.html" .Date }}{{ if $edited }}<span>고침 {{ partial "date.html" .Lastmod }}</span>{{ end }}
-            {{- range first 1 $series }}<span><a href="{{ .RelPermalink }}">연재 「{{ .LinkTitle }}」</a></span>{{ end }}</span>
-        </p>
-      </div>
-    </header>
-    {{ partial "actbar.html" . }}
-
-    {{- if $hasToc }}
-    <details class="toc toc--inline" open>
-      <summary>목차</summary>
-      {{ .TableOfContents }}
-    </details>
-    {{- end }}
-
+  <article class="post" aria-labelledby="post-title">
+    {{- partial "post-head.html" $context }}
+    {{- partial "actbar.html" . }}
+    {{- with $toc }}{{ partial "post-toc.html" (dict "outline" . "inline" true) }}{{ end }}
     <div class="prose">
-{{ .Content }}
+      {{ .Content }}
     </div>
-
-    <footer class="post__end">
-      {{- with $tags }}<p class="pills">{{ range . }}<a class="pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}<small>{{ len .Pages }}</small></a>{{ end }}</p>{{ end }}
-      {{ partial "actbar.html" . }}
-
-      <section class="about" aria-label="글쓴이">
-        {{ partial "avatar.html" (dict "size" "l") }}
-        <div>
-          <p class="about__name">글쓴이 {{ site.Params.author }}</p>
-          <p class="about__meta">{{ partial "date.html" .Date }}에 씀{{ if $edited }} · {{ partial "date.html" .Lastmod }}에 고침{{ end }}</p>
-        </div>
-      </section>
-      <section class="about" aria-label="실린 곳">
-        <a href="{{ "/" | relURL }}" tabindex="-1" aria-hidden="true">{{ partial "logo.html" 48 }}</a>
-        <div>
-          <p class="about__name"><a href="{{ "/" | relURL }}">{{ site.Title }}</a>에 실림</p>
-          <p class="about__meta">글 {{ len $posts }}편{{ with $posts }} · 마지막 글 {{ partial "date.html" (index . 0).Date }}{{ end }}</p>
-          <p class="about__desc">{{ site.Params.intro | default site.Params.description }}</p>
-        </div>
-        <a class="btn btn--sm about__act" href="{{ "index.xml" | relURL }}">{{ partial "icon.html" "rss" }}RSS 구독</a>
-      </section>
-
-      {{- range first 1 $series }}
-      {{- $all := .Pages.ByDate }}
-      <nav class="series" aria-label="연재 {{ .LinkTitle }}">
-        <p class="series__name"><a href="{{ .RelPermalink }}">연재 「{{ .LinkTitle }}」</a> <small>{{ len $all }}편</small></p>
-        <ol>
-          {{- range $all }}
-          <li>{{ if eq . $ }}<b aria-current="page">{{ .LinkTitle }}</b> <small>지금 글</small>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</li>
-          {{- end }}
-        </ol>
-      </nav>
-      {{- end }}
-
-      {{- /* 이전 글(더 오래된 글)·다음 글(더 새 글). Hugo 의 Pages.Next 는 정렬에서 앞쪽(ByDate 면 더 오래된 글)을 준다 */}}
-      {{- $byDate := (where site.RegularPages "Section" .Section).ByDate }}
-      {{- $older := $byDate.Next . }}{{ $newer := $byDate.Prev . }}
-      {{- if or $older $newer }}
-      <nav class="near" aria-label="이전 글과 다음 글">
-        {{- with $older }}<a class="near__prev" href="{{ .RelPermalink }}"><span>← 이전 글</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
-        {{- with $newer }}<a class="near__next" href="{{ .RelPermalink }}"><span>다음 글 →</span>{{ .Title }}</a>{{ end }}
-      </nav>
-      {{- end }}
-    </footer>
+    {{- partial "post-end.html" $context }}
   </article>
-
-  {{- /* 넓은 화면 오른쪽 단: 따라오는 목차 */}}
-  <aside class="read__side read__side--toc">
-    {{- if $hasToc }}
-    <nav class="toc-rail" aria-label="목차">
-      <p class="toc-rail__h">목차</p>
-      {{ replace .TableOfContents `id="TableOfContents"` "" | safeHTML }}
-      <p class="toc-rail__top"><a href="#main">맨 위로 ↑</a></p>
-    </nav>
-    {{- end }}
-  </aside>
 </div>
+{{- with $toc }}{{ partial "post-toc.html" (dict "outline" . "inline" false) }}{{ end }}
 {{- end }}

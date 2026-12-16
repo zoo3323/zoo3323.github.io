@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="system-ui, sans-serif">
+  <title>어텐션 가중치와 값 벡터의 가중합</title>
+  <rect width="800" height="400" fill="#fafaf9"/>
+  <g fill="#696966" font-size="17" font-weight="600" letter-spacing="2" text-anchor="middle">
+    <text x="127" y="47">VALUE</text>
+    <text x="335" y="47">WEIGHT</text>
+    <text x="654" y="47">OUTPUT</text>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M205 100 H370 C450 100 438 200 514 200" stroke="#287c70" stroke-width="13.3"/>
+    <path d="M205 200 H514" stroke="#777773" stroke-width="4.9"/>
+    <path d="M205 300 H370 C450 300 438 200 514 200" stroke="#777773" stroke-width="1.8"/>
+    <path d="M514 200 H557" stroke="#292a29" stroke-width="3"/>
+  </g>
+  <path d="M549 191 L563 200 549 209Z" fill="#292a29"/>
+  <g fill="#fff" stroke="#c9cac6" stroke-width="2">
+    <rect x="49" y="66" width="156" height="68" rx="10"/>
+    <rect x="49" y="166" width="156" height="68" rx="10"/>
+    <rect x="49" y="266" width="156" height="68" rx="10"/>
+  </g>
+  <g fill="#222422" font-size="26" text-anchor="middle" font-weight="550">
+    <text x="127" y="109">(1, 0)</text>
+    <text x="127" y="209">(0, 1)</text>
+    <text x="127" y="309">(1, 1)</text>
+  </g>
+  <g fill="#fafaf9">
+    <rect x="269" y="78" width="114" height="44"/>
+    <rect x="269" y="178" width="114" height="44"/>
+    <rect x="269" y="278" width="114" height="44"/>
+  </g>
+  <g font-size="24" text-anchor="middle" font-weight="600" fill="#525450">
+    <text x="326" y="108" fill="#236d62">0.6652</text>
+    <text x="326" y="208">0.2447</text>
+    <text x="326" y="308">0.0900</text>
+  </g>
+  <circle cx="514" cy="200" r="21" fill="#292a29"/>
+  <path d="M504 200 H524 M514 190 V210" stroke="#fff" stroke-width="3"/>
+  <rect x="565" y="143" width="184" height="114" rx="12" fill="#242826"/>
+  <g fill="#fff" font-size="26" font-weight="550" text-anchor="middle">
+    <text x="657" y="190">0.7553</text>
+    <text x="657" y="230">0.3348</text>
+  </g>
+</svg>

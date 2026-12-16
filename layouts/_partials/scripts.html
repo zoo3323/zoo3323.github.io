@@ -1,6 +1,8 @@
 {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{- if eq .Layout "search" }}
-{{- $s := resources.Get "js/search.js" | minify | fingerprint }}
-<script src="{{ $s.RelPermalink }}" integrity="{{ $s.Data.Integrity }}" data-index="{{ "index.json" | relURL }}" defer></script>
+  {{- $search := resources.Get "js/search.js" | minify | fingerprint }}
+  {{- $index := "index.json" | relURL }}
+  {{- with site.Home.OutputFormats.Get "json" }}{{ $index = .RelPermalink }}{{ end }}
+<script src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}" data-index="{{ $index }}" defer></script>
 {{- end }}

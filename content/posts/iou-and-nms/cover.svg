@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="system-ui, sans-serif">
+  <title>IoU 임계값 0.5로 NMS를 적용한 전후의 검출 상자</title>
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0 H0 V36" stroke="#dedfdb" stroke-width="1.5" fill="none"/>
+    </pattern>
+    <g id="plane">
+      <rect width="288" height="180" fill="url(#grid)"/>
+      <rect width="288" height="180" stroke="#dedfdb" fill="none"/>
+      <rect width="144" height="144" fill="#343735" fill-opacity=".06" stroke="#303330" stroke-width="3"/>
+      <rect x="144" y="36" width="144" height="144" fill="#343735" fill-opacity=".06" stroke="#303330" stroke-width="3"/>
+      <g font-size="21" font-weight="650" fill="#272a28">
+        <text x="0" y="-14">A</text>
+        <text x="270" y="23">C</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="800" height="400" fill="#fafaf9"/>
+  <g font-size="18" font-weight="600" fill="#5c605c" letter-spacing="2" text-anchor="middle">
+    <text x="196" y="53">BEFORE</text>
+    <text x="604" y="53">AFTER</text>
+  </g>
+  <g transform="translate(52 115)">
+    <use href="#plane"/>
+    <rect x="36" width="108" height="144" fill="#287c70" fill-opacity=".22"/>
+    <rect x="36" width="144" height="144" stroke="#287c70" stroke-width="4" stroke-dasharray="9 5" fill="none"/>
+    <text x="40" y="-14" font-size="21" font-weight="650" fill="#226b60">B</text>
+    <text x="90" y="81" text-anchor="middle" font-size="27" font-weight="650" fill="#205d54">12</text>
+  </g>
+  <g transform="translate(460 115)">
+    <use href="#plane"/>
+  </g>
+  <path d="M368 205 H430 M416 191 L430 205 416 219" fill="none" stroke="#353835" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="181" text-anchor="middle" font-size="18" font-weight="650" fill="#353835">NMS</text>
+  <g font-size="22" text-anchor="middle" font-weight="550">
+    <text x="196" y="350" fill="#226b60">IoU(A, B) = 0.60</text>
+    <text x="604" y="350" fill="#303330">A + C</text>
+  </g>
+</svg>

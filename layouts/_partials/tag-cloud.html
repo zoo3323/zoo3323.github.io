@@ -1,6 +1,7 @@
-{{- /* 태그 목록(이름과 글 수). 인자: taxonomy 의 WeightedPages 목록 */ -}}
-<ul class="tags">
+{{- with . }}
+<ul class="tags" aria-label="태그별 글 수">
   {{- range . }}
-  <li><a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}<small>{{ .Count }}</small></a></li>
+  <li><a class="tag" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<small>{{ .Count }}<span class="vh">편</span></small></a></li>
   {{- end }}
 </ul>
+{{- end }}

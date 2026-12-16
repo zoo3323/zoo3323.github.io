@@ -1,12 +1,14 @@
-{{- /* 분류 탭 한 줄: 전체, 글이 많은 태그 넷, 보관함 | 바깥 링크. 실제로 있는 것만. 인자: dict "page" "tags" */ -}}
-{{- $p := .page }}
-<nav class="tabs" aria-label="분류">
-  <a href="{{ "/" | relURL }}"{{ if $p.IsHome }} aria-current="page"{{ end }}>전체</a>
-  {{- range first 4 .tags.ByCount }}
-  <a href="{{ .Page.RelPermalink }}"{{ if eq $p.RelPermalink .Page.RelPermalink }} aria-current="page"{{ end }}>#{{ .Page.LinkTitle }}</a>
-  {{- end }}
-  <a href="{{ "archives/" | relURL }}">보관함</a>
-  <span class="tabs__sep" aria-hidden="true"></span>
-  {{- with site.Params.portfolio }}<a href="{{ . }}">포트폴리오{{ partial "icon.html" "out" }}</a>{{ end }}
-  {{- with site.Params.github }}<a href="{{ . }}" rel="me">GitHub{{ partial "icon.html" "out" }}</a>{{ end }}
+{{- $current := .RelPermalink }}
+<nav class="tabs" aria-label="글 분류">
+  <div class="wrap wrap--wide tabs__in">
+    {{- range first 4 site.Taxonomies.tags.ByCount }}
+    <a href="{{ .Page.RelPermalink }}"{{ if eq $current .Page.RelPermalink }} aria-current="page"{{ end }}>{{ .Page.LinkTitle }}</a>
+    {{- end }}
+    <a href="{{ "posts/" | relURL }}"{{ if and .IsSection (eq .Section "posts") }} aria-current="page"{{ end }}>전체 글</a>
+    {{- with site.Taxonomies.series }}<a href="{{ "series/" | relURL }}">연재</a>{{ end }}
+    <a href="{{ "archives/" | relURL }}">보관함</a>
+    {{- if or site.Params.portfolio site.Params.github }}<span class="tabs__sep" aria-hidden="true"></span>{{ end }}
+    {{- with site.Params.portfolio }}<a href="{{ . }}">포트폴리오{{ partial "icon.html" "out" }}</a>{{ end }}
+    {{- with site.Params.github }}<a href="{{ . }}" rel="me">GitHub{{ partial "icon.html" "out" }}</a>{{ end }}
+  </div>
 </nav>

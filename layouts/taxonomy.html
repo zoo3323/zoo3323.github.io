@@ -1,33 +1,27 @@
 {{- define "main" }}
-{{- $terms := .Data.Terms }}
-{{- $isSeries := eq .Data.Plural "series" }}
-{{- $meta := "" }}
-{{- with $terms }}{{ $top := index .ByCount 0 }}{{ $meta = printf "<span>%s <b>%d</b>개</span><span>가장 많은 것 %s%s (%d편)</span>" (cond $isSeries "연재" "태그") (len .) (cond $isSeries "" "#") ($top.Page.LinkTitle | htmlEscape) $top.Count }}{{ end }}
-{{- partial "page-head.html" (dict "title" .Title "desc" .Description "meta" ($meta | safeHTML)) }}
-{{- if $terms }}
-{{- if $isSeries }}
-<ul class="rows rows--lead">
-  {{- range $terms.ByCount }}
-  {{- $first := index .Pages.ByDate 0 }}
-  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span>{{ .Count }}편 · {{ partial "date.html" $first.Date }}부터</span></li>
-  {{- end }}
-</ul>
-{{- else }}
-{{- partial "tag-cloud.html" $terms.ByCount }}
-{{- /* 태그마다 글 제목을 모아 보인다(보관함과 같은 짧은 줄) */}}
-{{- range $terms.ByCount }}
-<section class="group" id="t-{{ .Page.Title | urlize }}">
-  <h2 class="group__name"><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a> <small>{{ .Count }}</small></h2>
-  <ul class="compact">
-    {{- range .Pages.ByDate.Reverse }}
-    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{- $series := eq .Data.Plural "series" }}
+{{- $terms := .Data.Terms.ByCount }}
+<div class="wrap">
+  {{- partial "page-head.html" (dict "title" .Title "desc" .Description "count" (len $terms) "label" .Title "unit" "개") }}
+  {{- if $terms }}
+    {{- if $series }}
+      {{- partial "series-rows.html" $terms }}
+    {{- else }}
+      {{- partial "tag-cloud.html" $terms }}
+      {{- range $i, $term := $terms }}
+  <section class="group" aria-labelledby="tag-{{ $i }}">
+    <h2 class="group__name" id="tag-{{ $i }}"><a href="{{ $term.Page.RelPermalink }}">{{ $term.Page.LinkTitle }}</a> <small>{{ $term.Count }}편</small></h2>
+    <ul class="compact compact--date">
+      {{- range $term.Pages.ByDate.Reverse }}
+      <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+      {{- end }}
     {{- end }}
-  </ul>
-</section>
-{{- end }}
-{{- end }}
-{{- else }}
-<p class="empty">아직 없습니다. 글에 {{ cond $isSeries "series" "tags" }} 를 적으면 여기에 모입니다.</p>
-{{- end }}
-{{- partial "list-end.html" (dict "links" (slice (dict "url" ("posts/" | relURL) "name" "모든 글") (dict "url" ("archives/" | relURL) "name" "보관함") (dict "url" ("search/" | relURL) "name" "검색"))) }}
+  {{- else }}
+  <p class="empty">{{ if $series }}아직 등록된 연재가 없습니다.{{ else }}아직 사용한 태그가 없습니다.{{ end }}</p>
+  {{- end }}
+  {{- partial "list-end.html" (slice (dict "url" ("posts/" | relURL) "name" "모든 글") (dict "url" ("archives/" | relURL) "name" "보관함") (dict "url" ("search/" | relURL) "name" "검색")) }}
+</div>
 {{- end }}

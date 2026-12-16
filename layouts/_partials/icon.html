@@ -1,12 +1,16 @@
-{{- /* 작은 선 그림. 인자: 이름 */ -}}
-{{- $d := dict
-  "out" "M4 10 10 4M5.5 4H10v4.5"
-  "go" "M2 7h9.5M7.5 3l4 4-4 4"
-  "back" "M12 7H2.5M6.5 3l-4 4 4 4"
-  "search" "M6 10.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zM9.3 9.3 12.5 12.5"
-  "moon" "M11.5 8.6A5 5 0 0 1 5.4 2.5a5 5 0 1 0 6.1 6.1z"
-  "sun" "M7 4.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM7 .8v1.3M7 11.9v1.3M.8 7h1.3M11.9 7h1.3M2.6 2.6l.9.9M10.5 10.5l.9.9M2.6 11.4l.9-.9M10.5 3.5l.9-.9"
-  "rss" "M2.5 2.5a9 9 0 0 1 9 9M2.5 6.5a5 5 0 0 1 5 5M3 11.2v.1"
-  "link" "M5.8 8.2a2.6 2.6 0 0 0 3.7 0l2-2a2.6 2.6 0 0 0-3.7-3.7l-.6.6M8.2 5.8a2.6 2.6 0 0 0-3.7 0l-2 2a2.6 2.6 0 0 0 3.7 3.7l.6-.6"
+{{- $paths := dict
+  "out" "M5 19 19 5M7 5h12v12"
+  "go" "M3 12h18m-7-7 7 7-7 7"
+  "back" "M21 12H3m7-7-7 7 7 7"
+  "search" "M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15ZM16 16l5 5"
+  "moon" "M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"
+  "sun" "M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+  "system" "M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM12 18v3m-4 0h8"
+  "rss" "M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10M5 17a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3Z"
+  "link" "M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"
+  "menu" "M3 5h18M3 12h18M3 19h18"
+  "close" "M5 5l14 14M19 5 5 19"
+  "toc" "M4 5h16M8 12h12M4 19h16"
+  "copy" "M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM16 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2"
 -}}
-<svg class="ico" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="{{ index $d . }}"/></svg>
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="{{ index $paths . }}"/></svg>

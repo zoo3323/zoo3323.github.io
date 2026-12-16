@@ -1,0 +1,3 @@
+{{- with .GetTerms "tags" }}
+<p class="pills">{{ range . }}<a class="pill" href="{{ .RelPermalink }}" rel="tag">{{ .LinkTitle }}</a>{{ end }}</p>
+{{- end }}

@@ -1,0 +1,9 @@
+{{- $search := eq .Layout "search" }}
+{{- if not $search }}
+<form class="quick-find" action="{{ "search/" | relURL }}" method="get" role="search" aria-label="블로그 검색">
+  <button type="submit" aria-label="검색">{{ partial "icon.html" "search" }}</button>
+  <label class="vh" for="header-q">검색어</label>
+  <input type="search" id="header-q" name="q" placeholder="블로그 검색" autocomplete="off" enterkeyhint="search">
+</form>
+{{- end }}
+<a class="icon-btn quick-link{{ if $search }} quick-link--current{{ end }}" href="{{ "search/" | relURL }}{{ if $search }}#q{{ end }}" aria-label="검색"{{ if $search }} aria-current="page"{{ end }}>{{ partial "icon.html" "search" }}</a>

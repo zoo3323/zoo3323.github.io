@@ -1,2 +1,2 @@
-{{- /* 글쓴이 표시: 사진이 없으므로 이름 첫 글자를 원 안에. 인자: dict "size"(s/m/l) */ -}}
-<span class="avatar avatar--{{ .size | default "m" }}" aria-hidden="true">{{ substr (site.Params.author | default site.Title) 0 1 }}</span>
+{{- $initial := substr (site.Params.author | default site.Title) 0 1 -}}
+<span class="avatar avatar--{{ .size | default "m" }}" aria-hidden="true">{{ $initial }}</span>

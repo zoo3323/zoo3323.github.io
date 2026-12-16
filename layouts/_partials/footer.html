@@ -1,30 +1,21 @@
-{{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
 <footer class="foot">
-  <div class="foot__in">
-    <div class="foot__about">
-      <p class="foot__name"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
-      <p>{{ site.Params.footerNote | default site.Params.description }}</p>
+  <div class="wrap wrap--wide">
+    <div class="foot__in">
+      <div class="foot__about">
+        <p class="foot__name"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></p>
+        <p>{{ site.Params.footerNote | default site.Params.description }}</p>
+      </div>
+      <nav class="foot__links" aria-label="하단 메뉴">
+        <a href="{{ "posts/" | relURL }}">글</a>
+        <a href="{{ "tags/" | relURL }}">태그</a>
+        <a href="{{ "series/" | relURL }}">연재</a>
+        <a href="{{ "archives/" | relURL }}">보관함</a>
+        <a href="{{ "search/" | relURL }}">검색</a>
+        {{- with site.Params.portfolio }}<a href="{{ . }}">포트폴리오</a>{{ end }}
+        {{- with site.Params.github }}<a href="{{ . }}" rel="me">GitHub</a>{{ end }}
+        {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+      </nav>
     </div>
-    <nav class="foot__cols" aria-label="바닥 메뉴">
-      <div>
-        <h2>둘러보기</h2>
-        <ul>
-          <li><a href="{{ "posts/" | relURL }}">글</a>{{ with $posts }} <small>{{ len . }}</small>{{ end }}</li>
-          <li><a href="{{ "tags/" | relURL }}">태그</a></li>
-          {{- if site.Taxonomies.series }}<li><a href="{{ "series/" | relURL }}">연재</a></li>{{ end }}
-          <li><a href="{{ "archives/" | relURL }}">보관함</a></li>
-          <li><a href="{{ "search/" | relURL }}">검색</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>바깥</h2>
-        <ul>
-          {{- with site.Params.portfolio }}<li><a href="{{ . }}">포트폴리오</a></li>{{ end }}
-          {{- with site.Params.github }}<li><a href="{{ . }}" rel="me">GitHub</a></li>{{ end }}
-          <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
-        </ul>
-      </div>
-    </nav>
+    <p class="foot__base">© {{ now.Year }} {{ site.Params.author }}</p>
   </div>
-  <p class="foot__base"><span>© {{ now.Year }} {{ site.Params.author }}</span><span>Hugo 로 만들고 GitHub Pages 에 올림</span></p>
 </footer>

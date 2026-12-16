@@ -1,16 +1,15 @@
 {{- define "main" }}
-{{- $pages := .Pages.ByDate.Reverse }}
-{{- $meta := "" }}
-{{- with $pages }}{{ $meta = printf "<span>글 <b>%d</b>편</span><span>%s ~ %s</span>" (len .) (partial "date.html" (index (last 1 .) 0).Date) (partial "date.html" (index . 0).Date) }}{{ end }}
-{{- partial "page-head.html" (dict "title" .Title "desc" .Description "meta" ($meta | safeHTML)) }}
-{{- $pag := .Paginate $pages }}
-{{- with $pag.Pages }}
-{{- partial "cards.html" (dict "pages" . "h" "h2") }}
-{{- else }}
-<p class="empty">아직 쓴 글이 없습니다.</p>
-{{- end }}
-{{ partial "pager.html" . }}
-{{- partial "list-end.html" (dict
-  "note" (cond (gt (len $pages) 0) (printf "글 %d편을 모두 보였습니다." (len $pages)) "")
-  "links" (slice (dict "url" ("archives/" | relURL) "name" "해마다 보기") (dict "url" ("tags/" | relURL) "name" "태그로 보기") (dict "url" ("index.xml" | relURL) "name" "RSS"))) }}
+{{- $pages := .RegularPages.ByDate.Reverse }}
+{{- $pager := .Paginate $pages }}
+{{- partial "tabs.html" . }}
+<div class="wrap wrap--wide">
+  {{- partial "page-head.html" (dict "title" .Title "desc" .Description "count" (len $pages) "unit" "편" "pages" $pages) }}
+  {{- with $pager.Pages }}
+    {{- partial "cards.html" (dict "pages" . "h" "h2" "eager" true) }}
+  {{- else }}
+  <p class="empty">아직 쓴 글이 없습니다.</p>
+  {{- end }}
+  {{- partial "pager.html" $pager }}
+  {{- partial "list-end.html" (slice (dict "url" ("archives/" | relURL) "name" "연도별 보기") (dict "url" ("tags/" | relURL) "name" "태그로 보기") (dict "url" ("index.xml" | relURL) "name" "RSS")) }}
+</div>
 {{- end }}

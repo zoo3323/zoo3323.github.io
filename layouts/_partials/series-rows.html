@@ -1,0 +1,8 @@
+<ul class="rows">
+  {{- range . }}
+  <li>
+    <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+    <span>{{ .Count }}편{{ with .Pages.ByDate }} · {{ partial "date.html" (index . 0).Date }}부터{{ end }}</span>
+  </li>
+  {{- end }}
+</ul>

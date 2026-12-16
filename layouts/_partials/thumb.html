@@ -1,13 +1,10 @@
-{{- /* 카드 썸네일: 머리말 cover → 글 본문의 첫 그림 → 제목 글자로 만든 흑백 자리표시. 장식이라 alt 는 비운다(제목이 바로 아래 있다). 인자: page */ -}}
-{{- $p := . }}
-{{- $src := "" }}
-{{- with $p.Params.cover }}
-  {{- with $p.Resources.Get . }}{{ $src = .RelPermalink }}{{ else }}{{ $src = . | relURL }}{{ end }}
-{{- else }}
-  {{- with findRESubmatch `<img[^>]*\ssrc="([^"]+)"` $p.Content 1 }}{{ $src = index (index . 0) 1 | htmlUnescape }}{{ end }}
-{{- end }}
-{{- if $src }}
-<span class="thumb{{ if strings.HasSuffix (lower $src) ".svg" }} thumb--fit{{ end }}"><img src="{{ $src }}" alt="" loading="lazy" decoding="async"></span>
-{{- else }}
-<span class="thumb thumb--type"><span class="thumb__t">{{ $p.Title }}</span><span class="thumb__s">{{ site.Title }}</span></span>
-{{- end }}
+{{- $p := .page -}}
+{{- $image := partial "thumb-source.html" $p -}}
+{{- if $image.src -}}
+<span class="thumb{{ if $image.fit }} thumb--fit{{ end }}" aria-hidden="true"><img src="{{ $image.src }}" alt="" loading="{{ if .eager }}eager{{ else }}lazy{{ end }}" decoding="async"></span>
+{{- else -}}
+<span class="thumb thumb--type" aria-hidden="true">
+  <span class="thumb__s">{{ with $p.GetTerms "tags" }}{{ (index . 0).LinkTitle }}{{ else }}{{ site.Title }}{{ end }}</span>
+  <span class="thumb__t">{{ $p.Title }}</span>
+</span>
+{{- end -}}

@@ -1,25 +1,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-{{- /* 밝은/어두운 고른 값을 CSS 보다 먼저 붙여 깜빡임을 막는다(assets/js/site.js 와 같은 키) */}}
-<script>try{var t=localStorage.getItem("joo-study:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-{{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
-<title>{{ $title }}</title>
-{{- $desc := "" }}
-{{- if .IsPage }}{{ $desc = .Summary | plainify | htmlUnescape | strings.TrimSpace }}{{ else }}{{ $desc = or .Description site.Params.description }}{{ end }}
-<meta name="description" content="{{ $desc | truncate 150 }}">
-<link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
-<meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
-<meta property="og:description" content="{{ $desc | truncate 150 }}">
-<meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:locale" content="ko_KR">
-{{- if .IsPage }}
-<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+<script>try{const t=localStorage.getItem('joo-study:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+{{- $post := and .IsPage (in site.Params.mainSections .Section) }}
+{{- $name := .Title | default site.Title }}
+{{- if .IsHome }}{{ $name = site.Title }}{{ end }}
+{{- if eq .Kind "404" }}{{ $name = "찾는 쪽이 없습니다" }}{{ end }}
+<title>{{ if not .IsHome }}{{ $name }} | {{ end }}{{ site.Title }}</title>
+{{- $desc := .Description | default site.Params.description }}
+{{- if .IsHome }}{{ $desc = site.Params.intro | default site.Params.description }}{{ end }}
+{{- if $post }}
+  {{- $summary := .RawSummary | default .Summary }}
+  {{- $summary = $summary | replaceRE `(?s)<figure[^>]*>.*?</figure>` "" | replaceRE `(?s)<pre[^>]*>.*?</pre>` "" | plainify | htmlUnescape | strings.TrimSpace }}
+  {{- $desc = .Description | default $summary | default site.Params.description }}
 {{- end }}
+{{- $desc = $desc | truncate 150 }}
+<meta name="description" content="{{ $desc }}">
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
+<meta property="og:type" content="{{ cond $post "article" "website" }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $name }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:locale" content="ko_KR">
 {{- $cover := "" }}
-{{- if .IsPage }}{{ with .Params.cover }}{{ with $.Resources.Get . }}{{ $cover = .Permalink }}{{ else }}{{ $cover = . | absURL }}{{ end }}{{ end }}{{ end }}
+{{- if $post }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+  {{- with .Params.cover }}
+    {{- $src := . }}
+    {{- with $.Resources.Get $src }}
+      {{- $cover = .Permalink }}
+    {{- else }}
+      {{- if or (strings.HasPrefix $src "https://") (strings.HasPrefix $src "http://") (strings.HasPrefix $src "/") }}{{ $cover = $src | absURL }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
 {{- with $cover }}
 <meta property="og:image" content="{{ . }}">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,18 +46,14 @@
 <meta name="twitter:card" content="summary">
 {{- end }}
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-<link rel="preload" href="{{ "fonts/DoHyeon.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{- with .OutputFormats.Get "rss" }}
-<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
-{{- else }}
-<link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ site.Title }}">
-{{- end }}
-{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-{{- /* 수식: 머리말에 math: true 인 글에만 KaTeX CSS. 수식 HTML 은 빌드할 때 만든다(layouts/_markup/render-passthrough.html).
-       버전은 hugo.yaml 의 params.katex 에서 정한다(Hugo 에 든 KaTeX 와 맞출 것). */}}
-{{- if and .IsPage (.Param "math") }}
-{{- with site.Params.katex }}
+{{- $rss := "index.xml" | absURL }}
+{{- with .OutputFormats.Get "rss" }}{{ $rss = .RelPermalink }}{{ end }}
+<link rel="alternate" type="application/rss+xml" href="{{ $rss }}" title="{{ $name }} RSS">
+{{- if and $post (.Param "math") }}
+  {{- with site.Params.katex }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@{{ .version }}/dist/katex.min.css" integrity="{{ .integrity }}" crossorigin="anonymous">
+  {{- end }}
 {{- end }}
-{{- end }}
+{{- $styles := slice (resources.Get "css/main.css") (resources.Get "css/reading.css") }}
+{{- $css := $styles | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

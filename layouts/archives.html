@@ -1,8 +1,12 @@
 {{- define "main" }}
 {{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
-{{- $meta := "" }}
-{{- with $posts }}{{ $meta = printf "<span>글 <b>%d</b>편</span><span>%d년 동안</span><span>처음 글 %s</span>" (len .) (len (.GroupByDate "2006")) (partial "date.html" (index (last 1 .) 0).Date) }}{{ end }}
-{{- partial "page-head.html" (dict "title" .Title "desc" .Description "meta" ($meta | safeHTML)) }}
-{{- with $posts }}{{ partial "by-year.html" . }}{{ else }}<p class="empty">아직 쓴 글이 없습니다.</p>{{ end }}
-{{- partial "list-end.html" (dict "links" (slice (dict "url" ("tags/" | relURL) "name" "태그로 보기") (dict "url" ("search/" | relURL) "name" "검색") (dict "url" ("index.xml" | relURL) "name" "RSS"))) }}
+<div class="wrap">
+  {{- partial "page-head.html" (dict "title" .Title "desc" .Description "count" (len $posts) "unit" "편" "pages" $posts) }}
+  {{- with $posts }}
+    {{- partial "by-year.html" . }}
+  {{- else }}
+  <p class="empty">아직 쓴 글이 없습니다.</p>
+  {{- end }}
+  {{- partial "list-end.html" (slice (dict "url" ("tags/" | relURL) "name" "태그로 보기") (dict "url" ("search/" | relURL) "name" "검색") (dict "url" ("index.xml" | relURL) "name" "RSS")) }}
+</div>
 {{- end }}

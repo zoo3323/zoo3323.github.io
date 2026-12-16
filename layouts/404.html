@@ -1,26 +1,38 @@
 {{- define "main" }}
-{{- partial "page-head.html" (dict "title" "찾는 쪽이 없습니다" "desc" "주소가 바뀌었거나 지운 글일 수 있습니다.") }}
-<div class="prose">
-  <p><strong>포트폴리오는 <a href="{{ "portfolio/" | relURL }}">/portfolio/</a> 로 옮겼습니다.</strong></p>
-  <p data-guess hidden>혹시 이 쪽을 찾으셨나요? <a href="#"></a></p>
+<div class="wrap">
+  {{- partial "page-head.html" (dict "title" "찾는 쪽이 없습니다" "desc" "주소가 바뀌었거나 삭제된 글일 수 있습니다.") }}
+  <div class="not-found">
+    <p>포트폴리오는 <a href="{{ "portfolio/" | relURL }}">/portfolio/</a>로 옮겼습니다.</p>
+    <p data-guess hidden>이 주소를 찾으셨나요? <a href="#"></a></p>
+  </div>
+  {{- with first 3 (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
+  <section class="block" aria-labelledby="recent">
+    <div class="block__head"><h2 id="recent">최근 글</h2></div>
+    <ul class="items">{{ range . }}{{ partial "post-item.html" (dict "page" . "sum" false "h" "h3") }}{{ end }}</ul>
+  </section>
+  {{- end }}
+  {{- partial "list-end.html" (slice (dict "url" site.Home.RelPermalink "name" "첫 화면") (dict "url" ("search/" | relURL) "name" "검색") (dict "url" ("archives/" | relURL) "name" "보관함")) }}
 </div>
-{{- with first 3 (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
-<section class="block" aria-labelledby="recent">
-  <div class="block__head"><h2 id="recent">최근 글</h2></div>
-  <ul class="items">{{ range . }}{{ partial "post-item.html" (dict "page" . "sum" false "h" "h3") }}{{ end }}</ul>
-</section>
-{{- end }}
-{{- partial "list-end.html" (dict "links" (slice (dict "url" ("/" | relURL) "name" "첫 화면") (dict "url" ("search/" | relURL) "name" "검색") (dict "url" ("archives/" | relURL) "name" "보관함"))) }}
-{{- /* 옛 주소로 들어온 사람에게 새 주소를 짐작해 알려 준다: /blog/… 는 블로그 맨 위로, 그 밖은 /portfolio/ 아래로 */}}
 <script>
-(function () {
-  var p = location.pathname, g = null;
-  if (p === "/404.html") return;
-  if (/^\/blog(\/|$)/.test(p)) g = p.replace(/^\/blog/, "") || "/";
-  else if (!/^\/(portfolio|posts|series|tags|archives|search)(\/|$)/.test(p) && p !== "/") g = "/portfolio" + p;
-  if (!g) return;
-  var box = document.querySelector("[data-guess]"), a = box.querySelector("a");
-  a.href = g; a.textContent = decodeURI(g); box.hidden = false;
+(() => {
+  const path = location.pathname;
+  if (path === '/404.html' || path === '/' || path.startsWith('//')) return;
+  let guess = '';
+  if (/^\/blog(?:\/|$)/.test(path)) guess = path.slice(5) || '/';
+  else if (!/^\/(?:portfolio|posts|series|tags|archives|search)(?:\/|$)/.test(path)) guess = '/portfolio' + path;
+  if (!guess || !guess.startsWith('/') || guess.startsWith('//') || guess.includes('\\')) return;
+  try {
+    const destination = new URL(guess, location.origin);
+    if (destination.origin !== location.origin || destination.pathname === path) return;
+    destination.search = location.search;
+    destination.hash = location.hash;
+    const box = document.querySelector('[data-guess]');
+    const link = box.querySelector('a');
+    link.href = destination.href;
+    try { link.textContent = decodeURI(destination.pathname); }
+    catch { link.textContent = destination.pathname; }
+    box.hidden = false;
+  } catch {}
 })();
 </script>
 {{- end }}
