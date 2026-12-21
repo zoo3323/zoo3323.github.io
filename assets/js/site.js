@@ -317,11 +317,17 @@
     const mark = (links, on) => links.forEach((link, i) => { if (on(link, i)) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
     const show = async (path) => {
       shown = path;
-      mark(tabs, (tab) => tab.pathname === (path === '/' ? tabs[0].pathname : path.split('?')[0]));
+      const [name] = path.split('?');
+      mark(tabs, (tab) => tab.pathname === (name === '/' ? tabs[0].pathname : name));
       try {
         const page = await load(path);
         if (shown !== path) return;
-        document.querySelector('[data-tab-body]').replaceWith(document.importNode(page.querySelector('[data-tab-body]'), true));
+        const top = scrollY, body = document.importNode(page.querySelector('[data-tab-body]'), true);
+        document.querySelector('[data-tab-body]').replaceWith(body);
+        // 글이 적은 탭으로 바꿔도 화면이 밀리지 않게, 모자란 높이만 채운다.
+        const lack = top + innerHeight - root.scrollHeight;
+        if (lack > 0) body.style.minHeight = `${body.offsetHeight + lack}px`;
+        scrollTo({ top, behavior: 'instant' });
         document.title = page.title;
         const menu = page.querySelectorAll('.nav a, #mobile-links a');
         mark([...document.querySelectorAll('.nav a, #mobile-links a')], (link, i) => menu[i]?.hasAttribute('aria-current'));
