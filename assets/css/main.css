@@ -335,7 +335,7 @@ mark { color: inherit; background: var(--highlight); font-weight: 600; }
 
 /* 표, 수식과 각주 */
 .table-wrap { max-width: 100%; overflow-x: auto; }
-.prose table { width: 100%; border-collapse: collapse; font: .9375rem/1.5rem var(--sans); font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.prose table { word-break: keep-all; width: 100%; border-collapse: collapse; font: .9375rem/1.5rem var(--sans); font-variant-numeric: tabular-nums; overflow-wrap: normal; }
 .prose th, .prose td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--rule); }
 .prose th { font-weight: 600; white-space: nowrap; color: var(--ink); border-bottom-color: var(--line); }
 .prose .katex { font-size: 1.04em; overflow-wrap: normal; }
