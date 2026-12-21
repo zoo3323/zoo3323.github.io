@@ -1,0 +1,22 @@
+{{- /* 탭마다 바뀌는 글 목록: 태그 단추와 카드. 고르기와 찾기는 list.js 가 한다. 인자: pages, title */ -}}
+{{- $pages := .pages }}
+<div data-tab-body>
+  <section class="shelf wrap wrap--wide" aria-labelledby="list">
+    <h2 class="vh" id="list">{{ .title }}</h2>
+    {{- $tags := slice }}
+    {{- range site.Taxonomies.tags.ByCount }}
+      {{- if and (not (in site.Params.broadTags .Page.LinkTitle)) (intersect .Pages $pages) }}{{ $tags = $tags | append .Page.LinkTitle }}{{ end }}
+    {{- end }}
+    {{- with $tags }}
+    <div class="tagbar" role="group" aria-label="태그" data-tagbar>
+      {{- range . }}<button type="button" class="tag" data-tag="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end -}}
+    </div>
+    {{- end }}
+    {{- with $pages }}
+      {{- partial "cards.html" (dict "pages" . "h" "h3" "eager" true) }}
+    {{- else }}
+    <p class="empty">아직 쓴 글이 없습니다.</p>
+    {{- end }}
+    <p class="empty" data-none hidden></p>
+  </section>
+</div>

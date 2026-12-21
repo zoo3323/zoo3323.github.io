@@ -1,7 +1,0 @@
-{{- with . }}
-<ul class="tags" aria-label="태그별 글 수">
-  {{- range . }}
-  <li><a class="tag" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<small>{{ .Count }}<span class="vh">편</span></small></a></li>
-  {{- end }}
-</ul>
-{{- end }}

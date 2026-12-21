@@ -1,24 +1,9 @@
-{{- /* data/moved.yaml 의 옛 주소마다 새 주소로 넘기는 작은 HTML 을 만든다(첫 화면을 만들 때 한 번).
-       meta refresh 0초 + canonical + 본문 링크. 스크립트가 되면 주소 뒤의 #부분·?부분도 이어 붙여 넘긴다. */ -}}
+{{- /* data/moved.yaml 의 옛 주소마다 새 주소로 넘기는 작은 HTML 을 만든다(첫 화면을 만들 때 한 번). */ -}}
 {{- range $group, $list := hugo.Data.moved }}
   {{- range $list }}
     {{- $file := cond (strings.HasSuffix .from "/") (printf "%sindex.html" .from) .from }}
     {{- $to := .to | absURL }}
-    {{- $html := printf `<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<title>옮긴 주소</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="%s">
-<meta http-equiv="refresh" content="0; url=%s">
-<script>location.replace(%q + location.search + location.hash)</script>
-</head>
-<body>
-<p>이 쪽은 <a href="%s">%s</a> 로 옮겼습니다.</p>
-</body>
-</html>
-` $to $to $to $to $to }}
+    {{- $html := partial "go.html" $to }}
     {{- (resources.FromString $file $html).Publish }}
   {{- end }}
 {{- end }}

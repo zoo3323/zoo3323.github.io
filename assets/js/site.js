@@ -297,48 +297,6 @@
   }
   initToc();
 
-  // 탭을 누르면 다른 쪽으로 가지 않고 아래 목록만 바꾼다. 주소는 그 탭의 주소로 바뀌어 새로고침, 뒤로 가기, 공유가 그대로 된다.
-  const tabs = [...document.querySelectorAll('.tabs a[data-tab]')];
-  if (tabs.length && document.querySelector('[data-tab-body]')) {
-    const pages = new Map();
-    let shown = location.pathname + location.search;
-    const load = (path) => {
-      if (!pages.has(path)) pages.set(path, fetch(path).then(async (response) => {
-        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-        if (!response.ok || !page.querySelector('[data-tab-body]')) throw new Error('목록 없음');
-        return page;
-      }).catch((error) => { pages.delete(path); throw error; }));
-      return pages.get(path);
-    };
-    const mark = (on) => tabs.forEach((link) => { if (on(link)) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
-    const show = async (path) => {
-      shown = path;
-      const [name] = path.split('?');
-      mark((tab) => tab.pathname === (name === '/' ? tabs[0].pathname : name));
-      try {
-        const page = await load(path);
-        if (shown !== path) return;
-        const top = scrollY, body = document.importNode(page.querySelector('[data-tab-body]'), true);
-        document.querySelector('[data-tab-body]').replaceWith(body);
-        // 글이 적은 탭으로 바꿔도 화면이 밀리지 않게, 모자란 높이만 채운다.
-        const lack = top + innerHeight - root.scrollHeight;
-        if (lack > 0) body.style.minHeight = `${body.offsetHeight + lack}px`;
-        scrollTo({ top, behavior: 'instant' });
-        document.title = page.title;
-      } catch { location.href = path; }
-    };
-    tabs.forEach((tab) => tab.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (tab.hasAttribute('aria-current') && !location.search) return;
-      history.pushState(null, '', tab.pathname);
-      show(tab.pathname);
-    }));
-    addEventListener('popstate', () => { const path = location.pathname + location.search; if (path !== shown) show(path); });
-    // 누르는 즉시 바뀌도록 한가할 때 미리 받아 둔다.
-    if (!navigator.connection?.saveData) (window.requestIdleCallback || setTimeout)(() => tabs.forEach((tab) => load(tab.pathname).catch(() => {})));
-  }
-
   // 맨 아래 「로그인」. 로그인한 브라우저에서만 글마다 「글 고치기」가 보인다. 편집기는 누를 때 내려받는다.
   const door = document.querySelector('[data-login]');
   if (door) {

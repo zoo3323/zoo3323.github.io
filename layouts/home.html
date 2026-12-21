@@ -1,47 +1,5 @@
 {{- define "main" }}
 {{- partial "moved.html" . }}
-{{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
-{{- $recent := first 12 $posts }}
 {{- partial "front.html" . }}
-<div data-tab-body>
-<section class="shelf" aria-labelledby="recent">
-  <div class="wrap wrap--wide">
-    <h2 class="vh" id="recent">최근 글</h2>
-    {{- with $recent }}
-      {{- partial "cards.html" (dict "pages" . "h" "h3" "eager" true) }}
-      {{- if gt (len $posts) 12 }}
-      <p class="more"><a href="{{ "posts/" | relURL }}">글 {{ len $posts }}편 모두 보기 →</a></p>
-      {{- end }}
-    {{- else }}
-    <p class="empty">아직 쓴 글이 없습니다.</p>
-    {{- end }}
-  </div>
-</section>
-{{- /* 최근 글과 앞서 표시한 주제의 카드는 다시 사용하지 않는다. */}}
-{{- $used := slice }}
-{{- range $recent }}{{ $used = $used | append .RelPermalink }}{{ end }}
-{{- $shown := 0 }}
-{{- if ge (len $posts) 15 }}
-  {{- range site.Taxonomies.tags.ByCount }}
-    {{- if and (ne .Page.LinkTitle "예시") (ge .Count 3) (lt $shown 4) }}
-      {{- $term := .Page }}
-      {{- $pages := where .Pages.ByDate.Reverse "Section" "in" site.Params.mainSections }}
-      {{- $selection := first 3 (where $pages "RelPermalink" "not in" $used) }}
-      {{- if eq (len $selection) 3 }}
-        {{- range $selection }}{{ $used = $used | append .RelPermalink }}{{ end }}
-        {{- $shown = add $shown 1 }}
-<section class="shelf shelf--topic" aria-labelledby="topic-{{ $shown }}">
-  <div class="wrap wrap--wide">
-    <div class="shelf__head">
-      <h2 id="topic-{{ $shown }}"><a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a></h2>
-      {{- if gt (len $pages) 3 }}<a href="{{ $term.RelPermalink }}">{{ len $pages }}편 모두 보기 →</a>{{ end }}
-    </div>
-    {{- partial "cards.html" (dict "pages" $selection "h" "h3" "eager" false) }}
-  </div>
-</section>
-      {{- end }}
-    {{- end }}
-  {{- end }}
-{{- end }}
-</div>
+{{- partial "list.html" (dict "pages" (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse "title" "전체 글") }}
 {{- end }}

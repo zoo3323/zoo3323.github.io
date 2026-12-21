@@ -3,7 +3,8 @@
 {{- with $p.GetTerms "categories" }}{{ $kind = (index . 0).LinkTitle }}{{ end }}
 {{- $publication := "" }}
 {{- with $p.Params.paper }}{{ if .title }}{{ $publication = partial "paper-venue.html" . }}{{ end }}{{ end }}
-<li class="card">
+{{- $tags := slice }}{{ range $p.GetTerms "tags" }}{{ $tags = $tags | append .LinkTitle }}{{ end }}
+<li class="card" data-tags="{{ delimit $tags "|" }}">
   <a class="card__media" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" (dict "page" $p "eager" .eager) }}</a>
   <div class="card__body">
     <p class="card__top"><span>{{ $kind }}{{ with $publication }} · {{ . }}{{ end }}</span>{{ partial "date.html" $p.Date }}</p>

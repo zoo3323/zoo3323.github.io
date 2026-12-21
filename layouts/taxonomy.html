@@ -1,14 +1,9 @@
 {{- define "main" }}
-{{- $terms := .Data.Terms.ByCount }}
 {{- partial "front.html" . }}
 <div data-tab-body>
   <section class="shelf wrap wrap--wide" aria-labelledby="list">
     <h2 class="vh" id="list">{{ .Title }}</h2>
-    {{- if eq .Data.Plural "series" }}
-      {{- partial "series-rows.html" $terms }}
-    {{- else }}
-      {{- partial "tag-cloud.html" $terms }}
-    {{- end }}
+    {{- partial "series-rows.html" .Data.Terms.ByCount }}
   </section>
 </div>
 {{- end }}

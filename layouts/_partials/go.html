@@ -1,0 +1,18 @@
+{{- /* 다른 주소로 넘기는 작은 HTML. 인자는 새 주소. meta refresh 0초 + canonical + 본문 링크.
+       스크립트가 되면 주소 뒤의 #부분·?부분도 이어 붙여 넘긴다. */ -}}
+{{- $to := . }}
+{{- return (printf `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>옮긴 주소</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="%s">
+<meta http-equiv="refresh" content="0; url=%s">
+<script>location.replace(%q + (%q.includes('?') ? '' : location.search) + location.hash)</script>
+</head>
+<body>
+<p>이 쪽은 <a href="%s">%s</a> 로 옮겼습니다.</p>
+</body>
+</html>
+` $to $to $to $to $to $to) }}

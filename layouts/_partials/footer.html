@@ -6,7 +6,6 @@
         {{- with site.Params.footerNote }}<p>{{ . }}</p>{{ end }}
       </div>
       <nav class="foot__links" aria-label="하단 메뉴">
-        <a href="{{ "tags/" | relURL }}">태그</a>
         {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">새 글 구독(RSS)</a>{{ end }}
         {{- $js := resources.Get "js/edit.js" | minify | fingerprint }}
         {{- $css := resources.Get "css/edit.css" | minify | fingerprint }}

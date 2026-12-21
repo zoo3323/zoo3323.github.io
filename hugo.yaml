@@ -12,9 +12,6 @@ enableGitInfo: true
 frontmatter:
   lastmod: [lastmod, ":git", date]
 
-pagination:
-  pagerSize: 18
-
 outputs:
   home: [HTML, RSS, JSON]
 
@@ -38,6 +35,8 @@ params:
   repo: "zoo3323/zoo3323.github.io"
   loginApi: "https://joo-study.pages.dev/api"
   mainSections: [posts]
+  # 탭과 겹치거나 거의 모든 글에 붙어서 태그 단추로 보이지 않는 태그
+  broadTags: [머신러닝, 딥러닝, 컴퓨터 비전, 자연어 처리, 예시]
   katex:
     version: "0.18.4"
     integrity: "sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ"

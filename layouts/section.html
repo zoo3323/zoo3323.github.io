@@ -1,15 +1,4 @@
 {{- define "main" }}
-{{- $pager := .Paginate .RegularPages.ByDate.Reverse }}
 {{- partial "front.html" . }}
-<div data-tab-body>
-  <section class="shelf wrap wrap--wide" aria-labelledby="list">
-    <h2 class="vh" id="list">전체 글</h2>
-    {{- with $pager.Pages }}
-      {{- partial "cards.html" (dict "pages" . "h" "h3" "eager" true) }}
-    {{- else }}
-    <p class="empty">아직 쓴 글이 없습니다.</p>
-    {{- end }}
-    {{- partial "pager.html" $pager }}
-  </section>
-</div>
+{{- partial "list.html" (dict "pages" .RegularPages.ByDate.Reverse "title" "전체 글") }}
 {{- end }}

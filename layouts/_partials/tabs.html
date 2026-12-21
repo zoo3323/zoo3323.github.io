@@ -1,4 +1,4 @@
-{{- /* 블로그의 하나뿐인 메뉴. 글 화면에서는 그 글의 분류가, 태그 화면에서는 태그 이름이 선택된 탭으로 보인다. */ -}}
+{{- /* 블로그의 하나뿐인 메뉴. 글 화면에서는 그 글의 분류가 선택된 탭으로 보인다. */ -}}
 {{- $here := cond .IsHome ("posts/" | relURL) .RelPermalink }}
 {{- if and .IsPage (eq .Section "posts") }}{{ with .GetTerms "categories" }}{{ $here = (index . 0).RelPermalink }}{{ end }}{{ end }}
 {{- $tabs := slice (dict "url" ("posts/" | relURL) "name" "전체 글") }}
@@ -8,12 +8,15 @@
   {{- end }}
 {{- end }}
 {{- if eq .Kind "taxonomy" }}{{ $tabs = $tabs | append (dict "url" .RelPermalink "name" .Title) }}{{ end }}
-{{- if and (eq .Kind "term") (eq .Data.Plural "tags") }}{{ $tabs = $tabs | append (dict "url" .RelPermalink "name" (printf "#%s" .LinkTitle)) }}{{ end }}
 <nav class="tabs" aria-label="메뉴">
   <div class="wrap wrap--wide tabs__in">
     {{- range $tabs }}
     <a href="{{ .url }}" data-tab{{ if eq .url $here }} aria-current="{{ cond $.IsPage "true" "page" }}"{{ end }}>{{ .name }}</a>
     {{- end }}
+    <form class="tabs__find" action="{{ "posts/" | relURL }}" method="get" role="search" data-find{{ with site.Home.OutputFormats.Get "json" }} data-index="{{ .RelPermalink }}"{{ end }}>
+      <label for="find">{{ partial "icon.html" "search" }}<span class="vh">글 검색</span></label>
+      <input type="search" id="find" name="q" placeholder="검색" autocomplete="off" enterkeyhint="search">
+    </form>
     {{- with site.Params.portfolio }}<a class="tabs__out" href="{{ . }}">포트폴리오{{ partial "icon.html" "out" }}</a>{{ end }}
     {{- with site.Params.github }}<a class="tabs__out" href="{{ . }}" rel="me">GitHub{{ partial "icon.html" "out" }}</a>{{ end }}
   </div>
