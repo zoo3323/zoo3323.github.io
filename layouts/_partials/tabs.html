@@ -13,6 +13,11 @@
     {{- range $tabs }}
     <a href="{{ .url }}" data-tab{{ if eq .url $here }} aria-current="{{ cond $.IsPage "true" "page" }}"{{ end }}>{{ .name }}</a>
     {{- end }}
+    {{- if or .IsHome (eq .Kind "section") (and (eq .Kind "term") (eq .Data.Plural "categories")) }}
+    <button type="button" class="tabs__tag" data-tag-toggle aria-expanded="false" aria-controls="tag-list">태그</button>
+    {{- else }}
+    <a class="tabs__tag" href="{{ "posts/" | relURL }}#tags">태그</a>
+    {{- end }}
     <form class="tabs__find" action="{{ "posts/" | relURL }}" method="get" role="search" data-find{{ with site.Home.OutputFormats.Get "json" }} data-index="{{ .RelPermalink }}"{{ end }}>
       <label for="find">{{ partial "icon.html" "search" }}<span class="vh">글 검색</span></label>
       <input type="search" id="find" name="q" placeholder="검색" autocomplete="off" enterkeyhint="search">

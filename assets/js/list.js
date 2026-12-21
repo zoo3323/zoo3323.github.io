@@ -20,6 +20,14 @@
   let turn = 0;
   let index;
 
+  // 「+ 태그」를 눌러야 태그가 펼쳐진다. 접혀 있을 때는 고른 태그만 보인다.
+  const toggle = document.querySelector('[data-tag-toggle]');
+  let open = location.hash === '#tags';
+  const spread = () => {
+    toggle?.setAttribute('aria-expanded', open);
+    body().querySelector('[data-tagbar]')?.classList.toggle('is-open', open);
+  };
+
   const pages = new Map();
   const load = (path) => {
     if (!pages.has(path)) pages.set(path, fetch(path).then(async (response) => {
@@ -55,15 +63,19 @@
       return mark;
     }));
   };
-  // 요약에 없고 본문에만 있는 낱말이면 그 둘레를 보여 준다.
-  const excerpt = (parts, words) => {
-    for (const part of parts) {
-      const at = Math.min(...words.map((word) => norm(part).indexOf(word)).filter((n) => n >= 0));
-      if (at === Infinity) continue;
-      const start = part === parts[0] || at < 24 ? 0 : at - 16;
-      return (start ? '…' : '') + part.slice(start, start + 140);
+  // 요약에 없고 본문에만 있는 낱말이면 그 둘레를 보여 준다. 수식 원문이 섞인 곳은 건너뛴다.
+  const excerpt = ([summary, ...rest], words) => {
+    if (words.some((word) => norm(summary).includes(word))) return summary;
+    for (const part of rest) {
+      for (const word of words) {
+        for (let at = norm(part).indexOf(word); at >= 0; at = norm(part).indexOf(word, at + word.length)) {
+          const start = at < 24 ? 0 : at - 16;
+          const piece = part.slice(start, start + 90);
+          if (!/[\\{}^]/.test(piece)) return (start ? '…' : '') + piece + (start + 90 < part.length ? '…' : '');
+        }
+      }
     }
-    return parts[0];
+    return summary;
   };
 
   // 목록이 짧아져도 화면이 밀리지 않게, 모자란 높이만 채운다.
@@ -137,7 +149,7 @@
       try {
         const page = await load(path);
         if (now !== turn) return;
-        keep(() => body().replaceWith(document.importNode(page.querySelector('[data-tab-body]'), true)));
+        keep(() => { body().replaceWith(document.importNode(page.querySelector('[data-tab-body]'), true)); spread(); });
         document.title = page.title;
         shown = path;
       } catch { if (now === turn) location.reload(); return; }
@@ -156,6 +168,7 @@
     if (!tab.hasAttribute('aria-current')) go(tab.pathname, [], input.value.trim());
     else if (location.search) go(location.pathname, [], '');
   }));
+  toggle?.addEventListener('click', () => { open = !open; keep(spread); });
   document.addEventListener('click', (event) => {
     const chip = event.target.closest?.('[data-tag]');
     if (!chip) return;
@@ -171,11 +184,12 @@
   form.addEventListener('submit', (event) => { event.preventDefault(); input.blur(); });
   addEventListener('popstate', sync);
 
-  if (location.search) sync().then(() => {
-    const bar = body().querySelector('[data-tagbar]');
-    const chip = bar?.querySelector('[aria-pressed="true"]');
-    if (chip) bar.scrollLeft = chip.offsetLeft - bar.offsetLeft - 20;
-  });
+  // 이 파일을 받기 전에 이미 친 검색어도 살린다.
+  const early = input.value.trim();
+  const start = new URLSearchParams(location.search);
+  if (early || open) history.replaceState(null, '', address(location.pathname, start.getAll('tag'), early || start.get('q')));
+  spread();
+  if (location.search) sync();
   // 누르는 즉시 바뀌도록 한가할 때 미리 받아 둔다.
   if (!navigator.connection?.saveData) (window.requestIdleCallback || setTimeout)(() => tabs.forEach((tab) => load(tab.pathname).catch(() => {})));
 })();

@@ -90,7 +90,7 @@
 }
 
 @media screen and (max-width: 679px) {
-  .tabs__in { gap: 14px; scroll-padding-inline: 4px; -webkit-overflow-scrolling: touch; }
+  .tabs__in { gap: 10px; scroll-padding-inline: 4px; -webkit-overflow-scrolling: touch; }
   .tabs a { font-size: .875rem; }
   .tabs a:focus-visible { outline-offset: -2px; }
   .pub__name { font-weight: 600; }
@@ -118,8 +118,12 @@
   .series, .near { margin-top: 32px; }
 }
 
+@media screen and (max-width: 389px) {
+  .tabs__in { gap: 8px; }
+  .tabs a, .tabs__tag { font-size: .8125rem; }
+}
+
 @media screen and (max-width: 359px) {
-  .tabs__in { gap: 12px; }
   .post__title { font-size: 1.8125rem; line-height: 2.3125rem; }
   .thumb--type { padding: 14px 18px; gap: 6px; }
   .thumb__t { font-size: 1.1875rem; line-height: 1.4375rem; }

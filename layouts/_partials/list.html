@@ -1,4 +1,4 @@
-{{- /* 탭마다 바뀌는 글 목록: 태그 단추와 카드. 고르기와 찾기는 list.js 가 한다. 인자: pages, title */ -}}
+{{- /* 탭마다 바뀌는 글 목록: 「+ 태그」로 펼치는 태그 단추와 카드. 고르기와 찾기는 list.js 가 한다. 인자: pages, title */ -}}
 {{- $pages := .pages }}
 <div data-tab-body>
   <section class="shelf wrap wrap--wide" aria-labelledby="list">
@@ -8,7 +8,7 @@
       {{- if and (not (in site.Params.broadTags .Page.LinkTitle)) (intersect .Pages $pages) }}{{ $tags = $tags | append .Page.LinkTitle }}{{ end }}
     {{- end }}
     {{- with $tags }}
-    <div class="tagbar" role="group" aria-label="태그" data-tagbar>
+    <div class="tagbar" id="tag-list" role="group" aria-label="태그" data-tagbar>
       {{- range . }}<button type="button" class="tag" data-tag="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end -}}
     </div>
     {{- end }}
