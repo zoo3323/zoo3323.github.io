@@ -1,17 +1,13 @@
 {{- $p := .page }}
 <header class="post__head">
-  {{- with $p.GetTerms "categories" }}
-  <p class="pills">
-    {{- range . }}<a class="pill pill--category" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
-  </p>
-  {{- end }}
-  <h1 class="post__title" id="post-title">{{ $p.Title }}</h1>
-  <div class="byline">
-    {{ partial "avatar.html" (dict "size" "m") }}
-    <p class="byline__text">
-      <span class="byline__name">{{ site.Params.author }}</span>
-      <span class="post__meta">{{ partial "date.html" $p.Date }}{{ if .edited }}<span>수정 {{ partial "date.html" $p.Lastmod }}</span>{{ end }}</span>
+  <div class="post__top">
+    {{- with $p.GetTerms "categories" }}
+    <p class="pills">
+      {{- range . }}<a class="pill pill--category" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
     </p>
+    {{- end }}
+    <p class="post__meta">{{ partial "date.html" $p.Date }}{{ if .edited }}<span>수정 {{ partial "date.html" $p.Lastmod }}</span>{{ end }}</p>
   </div>
+  <h1 class="post__title" id="post-title">{{ $p.Title }}</h1>
   {{- partial "paper-info.html" $p }}
 </header>

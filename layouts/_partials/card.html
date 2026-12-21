@@ -6,16 +6,12 @@
 <li class="card">
   <a class="card__media" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" (dict "page" $p "eager" .eager) }}</a>
   <div class="card__body">
-    {{- with $kind }}<p class="card__kind">{{ . }}{{ with $publication }} · {{ . }}{{ end }}</p>{{ end }}
+    <p class="card__top"><span>{{ $kind }}{{ with $publication }} · {{ . }}{{ end }}</span>{{ partial "date.html" $p.Date }}</p>
     {{- if eq .h "h3" }}
     <h3 class="card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
     {{- else }}
     <h2 class="card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
     {{- end }}
     {{- with partial "summary-text.html" $p }}<p class="card__sum">{{ . }}</p>{{ end }}
-    <p class="card__meta">
-      {{- with site.Params.author }}<span class="card__by">{{ partial "avatar.html" (dict "size" "s") }}{{ . }}</span>{{ end }}
-      {{- partial "date.html" $p.Date }}
-    </p>
   </div>
 </li>

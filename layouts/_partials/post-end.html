@@ -2,14 +2,6 @@
 <footer class="post__end">
   {{- partial "post-tags.html" $p }}
   {{- partial "actbar.html" $p }}
-  <section class="about" aria-label="글쓴이와 블로그 소개">
-    {{ partial "avatar.html" (dict "size" "l") }}
-    <div>
-      <p class="about__name">{{ site.Params.author }}</p>
-      <p class="about__meta">작성 {{ partial "date.html" $p.Date }}{{ if .edited }} · 수정 {{ partial "date.html" $p.Lastmod }}{{ end }}</p>
-      <p class="about__meta"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a> · <a href="{{ "posts/" | relURL }}">글 {{ len .posts }}편 모두 보기</a></p>
-    </div>
-  </section>
   {{- range $p.GetTerms "series" }}
     {{- partial "post-series.html" (dict "term" . "page" $p) }}
   {{- end }}
