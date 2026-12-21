@@ -13,8 +13,7 @@
       {{- end }}
     {{- end }}
     <a href="{{ "archives/" | relURL }}">보관함</a>
-    {{- if or site.Params.portfolio site.Params.github }}<span class="tabs__sep" aria-hidden="true"></span>{{ end }}
-    {{- with site.Params.portfolio }}<a href="{{ . }}">포트폴리오{{ partial "icon.html" "out" }}</a>{{ end }}
-    {{- with site.Params.github }}<a href="{{ . }}" rel="me">GitHub{{ partial "icon.html" "out" }}</a>{{ end }}
+    {{- with site.Params.portfolio }}<a class="tabs__out" href="{{ . }}">포트폴리오{{ partial "icon.html" "out" }}</a>{{ end }}
+    {{- with site.Params.github }}<a class="tabs__out" href="{{ . }}" rel="me">GitHub{{ partial "icon.html" "out" }}</a>{{ end }}
   </div>
 </nav>

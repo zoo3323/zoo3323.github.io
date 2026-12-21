@@ -301,20 +301,28 @@
   }
   initToc();
 
-  // 「글 고치기」는 글쓴이의 브라우저에서만 보인다. 주소 끝에 ?edit=1 을 붙여 한 번 열면 켜지고 ?edit=0 이면 꺼진다.
-  // 보이기만 할 뿐이고, 실제로 고치려면 GitHub 로그인과 저장소 권한이 필요하다.
-  try {
-    const editKey = 'joo-study:edit';
-    const url = new URL(location.href);
-    const wanted = url.searchParams.get('edit');
-    if (wanted === '1') localStorage.setItem(editKey, '1');
-    if (wanted === '0') localStorage.removeItem(editKey);
-    if (wanted !== null) {
-      url.searchParams.delete('edit');
-      history.replaceState(null, '', url);
-    }
-    if (localStorage.getItem(editKey) === '1') document.querySelectorAll('[data-edit-link]').forEach((link) => { link.hidden = false; });
-  } catch {}
+  // 맨 아래 「로그인」. 로그인한 브라우저에서만 글마다 「글 고치기」가 보인다. 편집기는 누를 때 내려받는다.
+  const door = document.querySelector('[data-login]');
+  if (door) {
+    const sessionKey = 'joo-study:session';
+    const signedIn = () => { try { return JSON.parse(localStorage.getItem(sessionKey)).until > Date.now(); } catch { return false; } };
+    const buttons = document.querySelectorAll('[data-edit]');
+    const update = () => {
+      door.hidden = false;
+      door.textContent = signedIn() ? '로그아웃' : '로그인';
+      buttons.forEach((button) => { button.hidden = !signedIn(); });
+    };
+    door.addEventListener('click', async () => {
+      if (signedIn()) localStorage.removeItem(sessionKey);
+      else await (await import(door.dataset.src)).login({ ...door.dataset });
+      update();
+    });
+    buttons.forEach((button) => button.addEventListener('click', async () => {
+      await (await import(door.dataset.src)).start({ ...door.dataset, ...button.dataset });
+      update();
+    }));
+    update();
+  }
 
   // 움직임 줄이기를 켠 기기에서는 글 속 영상을 멈춘 채로 둔다. 재생 단추로 직접 볼 수 있다.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {

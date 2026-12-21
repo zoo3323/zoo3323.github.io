@@ -73,7 +73,7 @@ summary.icon-btn::-webkit-details-marker { display: none; }
 .nav { display: flex; align-items: center; margin-left: auto; gap: 12px; color: var(--sub); font-size: .875rem; line-height: 1.25rem; }
 .nav a, .mobile-nav nav a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
 .nav a { justify-content: center; min-width: 44px; padding-inline: 5px; white-space: nowrap; }
-.nav__out .ico, .tabs .ico, .mobile-nav nav .ico { width: 13px; height: 13px; }
+.tabs .ico, .mobile-nav nav .ico { width: 13px; height: 13px; }
 .theme { position: relative; margin-left: 12px; flex: none; }
 .theme summary span { display: inline-flex; }
 .theme__options, .mobile-nav nav { position: absolute; background: var(--bg); border: 1px solid var(--rule); }
@@ -92,7 +92,8 @@ summary.icon-btn::-webkit-details-marker { display: none; }
 .foot__about { max-width: 24rem; }
 .foot__name { margin-bottom: 6px; font-size: 1.125rem; font-weight: 600; color: var(--ink); letter-spacing: -.025em; }
 .foot__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 22px; }
-.foot__links a { display: inline-flex; align-items: center; min-height: 32px; white-space: nowrap; }
+.foot__links :is(a, button) { display: inline-flex; align-items: center; min-height: 32px; white-space: nowrap; }
+.foot__links button:hover { color: var(--ink); text-decoration: underline; }
 .foot__base { margin-top: 24px; font-size: .8125rem; }
 
 /* 표지와 글쓴이 */
@@ -125,7 +126,7 @@ summary.icon-btn::-webkit-details-marker { display: none; }
 .tabs__in::-webkit-scrollbar { display: none; }
 .tabs a { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 44px; color: var(--sub); font: .875rem/1.25rem var(--sans); white-space: nowrap; }
 .tabs a:focus-visible { outline-offset: -2px; }
-.tabs__sep { flex: none; width: 1px; height: 20px; background: var(--rule); }
+.tabs a:not(.tabs__out) + .tabs__out { margin-left: auto; }
 .shelf { padding-top: var(--list-space); }
 .shelf + .shelf { margin-top: var(--section-space); padding-top: var(--section-space); border-top: 1px solid var(--rule); }
 .shelf__head, .block__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 22px; }

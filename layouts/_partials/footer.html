@@ -14,6 +14,9 @@
         {{- with site.Params.portfolio }}<a href="{{ . }}">포트폴리오</a>{{ end }}
         {{- with site.Params.github }}<a href="{{ . }}" rel="me">GitHub</a>{{ end }}
         {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">새 글 구독(RSS)</a>{{ end }}
+        {{- $js := resources.Get "js/edit.js" | minify | fingerprint }}
+        {{- $css := resources.Get "css/edit.css" | minify | fingerprint }}
+        <button type="button" hidden data-login data-src="{{ $js.RelPermalink }}" data-css="{{ $css.RelPermalink }}" data-api="{{ site.Params.loginApi }}" data-repo="{{ site.Params.repo }}">로그인</button>
       </nav>
     </div>
     <p class="foot__base">© {{ now.Year }} {{ site.Params.author }}</p>

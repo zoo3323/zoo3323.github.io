@@ -104,7 +104,6 @@
 @media screen and (max-width: 679px) {
   .tabs__in { gap: 18px; scroll-padding-inline: 4px; -webkit-overflow-scrolling: touch; }
   .tabs a { font-size: .875rem; }
-  .tabs__sep { margin-inline: 3px; }
   .tabs a:focus-visible { outline-offset: -2px; }
   .pub__name { font-weight: 600; }
   .thumb--type { padding: 18px 22px; gap: 8px; }

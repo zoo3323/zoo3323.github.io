@@ -1,7 +1,7 @@
 <div class="actbar">
   <a href="{{ "posts/" | relURL }}">{{ partial "icon.html" "back" }}모든 글</a>
-  {{- with .File }}
-  <a class="actbar__edit" href="{{ site.Params.repo }}/edit/main/content/{{ .Path }}" target="_blank" rel="noopener" data-edit-link hidden>{{ partial "icon.html" "edit" }}글 고치기</a>
+  {{- if .File }}
+  <button class="actbar__btn actbar__edit" type="button" hidden data-edit data-path="content/{{ .File.Path }}" data-hash="{{ .RawContent | strings.TrimSpace | sha256 }}">{{ partial "icon.html" "edit" }}글 고치기</button>
   {{- end }}
   <button class="actbar__btn" type="button" data-copy-url>{{ partial "icon.html" "link" }}<span data-copy-label aria-live="polite" aria-atomic="true">주소 복사</span></button>
 </div>

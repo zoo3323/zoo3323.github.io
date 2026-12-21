@@ -35,7 +35,8 @@ params:
   footerNote: ""
   portfolio: "https://zoo3323.github.io/portfolio/"
   github: "https://github.com/zoo3323"
-  repo: "https://github.com/zoo3323/zoo3323.github.io"
+  repo: "zoo3323/zoo3323.github.io"
+  loginApi: "https://joo-study.pages.dev/api"
   mainSections: [posts]
   katex:
     version: "0.18.4"

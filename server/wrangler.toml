@@ -1,0 +1,9 @@
+# 블로그 로그인과 글 저장 서버 (Cloudflare Pages, https://joo-study.pages.dev)
+name = "joo-study"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "joo-study"
+database_id = "da8f6a7b-832a-4a6f-8b88-a77577f70275"
