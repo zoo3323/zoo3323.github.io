@@ -1,0 +1,6 @@
+{{- /* 첫 화면과 탭 화면(전체 글, 분류, 보관함)이 함께 쓰는 윗부분. 아래 data-tab-body 만 탭마다 다르다. */ -}}
+<div class="banner" aria-hidden="true">
+  <img src="{{ "images/brand/banner.webp" | relURL }}" width="2172" height="308" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+</div>
+{{- partial "publication.html" . }}
+{{- partial "tabs.html" . }}

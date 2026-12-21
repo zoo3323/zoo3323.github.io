@@ -106,7 +106,6 @@ summary.icon-btn::-webkit-details-marker { display: none; }
 .stats, .pub__meta, .item__meta, .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 0; color: var(--sub); font-size: .875rem; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
 :is(.stats, .pub__meta, .item__meta, .post__meta) > * + *::before { content: '·'; margin-inline: 5px; color: var(--sub); }
 .stats b { color: var(--ink); font-weight: 600; }
-.pub__by { display: inline-flex; align-items: center; gap: 8px; }
 
 /* 홈 전용 커버 */
 .banner { width: 100%; height: 178px; overflow: hidden; isolation: isolate; background: var(--bg); }
@@ -126,6 +125,9 @@ summary.icon-btn::-webkit-details-marker { display: none; }
 .tabs__in::-webkit-scrollbar { display: none; }
 .tabs a { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 44px; color: var(--sub); font: .875rem/1.25rem var(--sans); white-space: nowrap; }
 .tabs a:focus-visible { outline-offset: -2px; }
+.tabs a[data-tab] { align-self: stretch; }
+.tabs a[data-tab]:hover { text-decoration: none; }
+.tabs a[data-tab][aria-current] { font-weight: 400; box-shadow: inset 0 -2px 0 var(--ink); }
 .tabs a:not(.tabs__out) + .tabs__out { margin-left: auto; }
 .shelf { padding-top: var(--list-space); }
 .shelf + .shelf { margin-top: var(--section-space); padding-top: var(--section-space); border-top: 1px solid var(--rule); }

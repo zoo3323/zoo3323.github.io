@@ -1,6 +1,15 @@
 {{- define "main" }}
+{{- if eq .Data.Plural "categories" }}
+{{- partial "front.html" . }}
+<div data-tab-body>
+  <section class="shelf wrap wrap--wide" aria-labelledby="list">
+    <h2 class="vh" id="list">{{ .LinkTitle }}</h2>
+    {{- partial "cards.html" (dict "pages" .Pages.ByDate.Reverse "h" "h3" "eager" true) }}
+  </section>
+</div>
+{{- else }}
 {{- $series := eq .Data.Plural "series" }}
-{{- $label := index (dict "series" "연재" "categories" "분류" "tags" "태그") .Data.Plural | default "분류" }}
+{{- $label := index (dict "series" "연재" "tags" "태그") .Data.Plural | default "분류" }}
 {{- $pages := .Pages.ByDate }}
 {{- $newest := $pages.Reverse }}
 {{- $parent := dict "url" .Parent.RelPermalink "name" (printf "%s 전체" $label) }}
@@ -20,4 +29,5 @@
   {{- with .OutputFormats.Get "rss" }}{{ $links = $links | append (dict "url" .RelPermalink "name" (printf "이 %s 구독(RSS)" $label)) }}{{ end }}
   {{- partial "list-end.html" $links }}
 </div>
+{{- end }}
 {{- end }}

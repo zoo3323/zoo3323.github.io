@@ -1,5 +1,0 @@
-<p class="pub__meta">
-  {{- with site.Params.author }}<span class="pub__by">{{ partial "avatar.html" (dict "size" "s") }}{{ . }}</span>{{ end }}
-  <span>글 {{ len . }}편</span>
-  {{- with . }}<span>마지막 글 {{ partial "date.html" (index . 0).Date }}</span>{{ end }}
-</p>

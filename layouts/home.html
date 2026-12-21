@@ -2,11 +2,8 @@
 {{- partial "moved.html" . }}
 {{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
 {{- $recent := first 12 $posts }}
-<div class="banner" aria-hidden="true">
-  <img src="{{ "images/brand/banner.webp" | relURL }}" width="2172" height="308" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
-</div>
-{{- partial "publication.html" $posts }}
-{{- partial "tabs.html" . }}
+{{- partial "front.html" . }}
+<div data-tab-body>
 <section class="shelf" aria-labelledby="recent">
   <div class="wrap wrap--wide">
     <h2 class="vh" id="recent">최근 글</h2>
@@ -46,4 +43,5 @@
     {{- end }}
   {{- end }}
 {{- end }}
+</div>
 {{- end }}

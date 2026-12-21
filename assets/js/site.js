@@ -301,6 +301,44 @@
   }
   initToc();
 
+  // 탭을 누르면 다른 쪽으로 가지 않고 아래 목록만 바꾼다. 주소는 그 탭의 주소로 바뀌어 새로고침, 뒤로 가기, 공유가 그대로 된다.
+  const tabs = [...document.querySelectorAll('.tabs a[data-tab]')];
+  if (tabs.length && document.querySelector('[data-tab-body]')) {
+    const pages = new Map();
+    let shown = location.pathname + location.search;
+    const load = (path) => {
+      if (!pages.has(path)) pages.set(path, fetch(path).then(async (response) => {
+        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+        if (!response.ok || !page.querySelector('[data-tab-body]')) throw new Error('목록 없음');
+        return page;
+      }).catch((error) => { pages.delete(path); throw error; }));
+      return pages.get(path);
+    };
+    const mark = (links, on) => links.forEach((link, i) => { if (on(link, i)) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
+    const show = async (path) => {
+      shown = path;
+      mark(tabs, (tab) => tab.pathname === (path === '/' ? tabs[0].pathname : path.split('?')[0]));
+      try {
+        const page = await load(path);
+        if (shown !== path) return;
+        document.querySelector('[data-tab-body]').replaceWith(document.importNode(page.querySelector('[data-tab-body]'), true));
+        document.title = page.title;
+        const menu = page.querySelectorAll('.nav a, #mobile-links a');
+        mark([...document.querySelectorAll('.nav a, #mobile-links a')], (link, i) => menu[i]?.hasAttribute('aria-current'));
+      } catch { location.href = path; }
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (tab.hasAttribute('aria-current') && !location.search) return;
+      history.pushState(null, '', tab.pathname);
+      show(tab.pathname);
+    }));
+    addEventListener('popstate', () => { const path = location.pathname + location.search; if (path !== shown) show(path); });
+    // 누르는 즉시 바뀌도록 한가할 때 미리 받아 둔다.
+    if (!navigator.connection?.saveData) (window.requestIdleCallback || setTimeout)(() => tabs.forEach((tab) => load(tab.pathname).catch(() => {})));
+  }
+
   // 맨 아래 「로그인」. 로그인한 브라우저에서만 글마다 「글 고치기」가 보인다. 편집기는 누를 때 내려받는다.
   const door = document.querySelector('[data-login]');
   if (door) {

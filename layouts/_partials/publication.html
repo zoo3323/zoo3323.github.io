@@ -3,6 +3,6 @@
   <div class="pub__text">
     <h1 class="pub__name">{{ site.Title }}</h1>
     {{- with site.Params.now }}<p class="pub__now"><b>요즘</b> {{ . }}</p>{{ end }}
-    {{- partial "site-stats.html" . }}
+    <p class="pub__meta">{{ site.Params.author }}</p>
   </div>
 </header>
