@@ -1,0 +1,431 @@
+/* World Models 본론 장들. 무대 1920×1080 위에 px 로 놓는다.
+   내용 칸: 제목 아래 y 250 부터 아래 줄 선(y ≈ 900) 위까지, x 144 ~ 1776 */
+
+.wm-abs { position: absolute; }
+
+/* 글 */
+.wm-label {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.wm-label .wm-num, .wm-note .wm-num { color: var(--accent); }
+.wm-sub {
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.wm-note {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.wm-note + .wm-note { margin-top: 28px; }
+.wm-note b, .wm-lead b { font-weight: 700; }
+.wm-note em, .wm-lead em { font-style: normal; color: var(--accent); font-weight: 700; }
+.wm-lead {
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* 영상·그림 칸: 테두리·그림자 없이 그대로 */
+.wm-media {
+  display: block;
+  background: var(--paper);
+}
+.wm-media video, .wm-media canvas, .wm-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wm-pixel { image-rendering: pixelated; }
+.wm-cap { margin-bottom: 14px; }
+
+/* 화살표 글자 대신 그린 화살표 */
+.wm-arrow line, .wm-arrow path { stroke: var(--ink-2); stroke-width: 3; fill: none; }
+.wm-arrow .wm-head { fill: var(--ink-2); stroke: none; }
+
+/* 구조도 상자 */
+.wm-box {
+  position: absolute;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.wm-box.is-focus { border-color: var(--accent); }
+.wm-box .wm-letter { font-size: var(--fs-title); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.wm-box .wm-role { font-size: var(--fs-body); font-weight: 700; margin-top: 10px; }
+
+/* 조작 요소 */
+.wm-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.wm-btn {
+  font: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 12px 26px;
+  cursor: pointer;
+}
+.wm-btn:hover { border-color: var(--accent); color: var(--accent); }
+.wm-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 36px;
+  background: transparent;
+  cursor: pointer;
+}
+.wm-range::-webkit-slider-runnable-track { height: 6px; background: var(--line); }
+.wm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  background: var(--accent);
+  border: 3px solid var(--paper);
+}
+.wm-range::-moz-range-track { height: 6px; background: var(--line); }
+.wm-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 0; background: var(--accent); border: 3px solid var(--paper); }
+.wm-range:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.wm-tau {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 190px;
+}
+.wm-counter { font-variant-numeric: tabular-nums; }
+/* 15장: C 가 고른 행동 세 개 */
+.wm-acts { display: flex; flex-direction: column; justify-content: space-between; }
+.wm-act { position: relative; display: grid; grid-template-columns: 1fr auto; row-gap: 8px; }
+.wm-act-name { font-size: var(--fs-body); font-weight: 700; line-height: 1.2; }
+.wm-act-val { font-size: var(--fs-body); font-weight: 800; line-height: 1.2; color: var(--accent); font-variant-numeric: tabular-nums; text-align: right; }
+.wm-act-end { grid-row: 3; font-size: var(--fs-meta); color: var(--ink-2); line-height: 1.2; }
+.wm-act-end + .wm-act-end { justify-self: end; }
+.wm-act .wm-range { grid-column: 1 / -1; grid-row: 2; width: 100%; margin: 0; }
+.wm-act .wm-range::-webkit-slider-thumb { width: 36px; height: 36px; margin-top: -15px; }
+/* 처음엔 식, 넘기면 운전. 행동 이름 세 개는 두 단계 모두 같은 자리에 있다 */
+.wm-c-eq, .wm-c-run, .wm-act-val, .wm-act-end, .wm-act .wm-range, .wm-act.is-mid::before { transition: opacity 260ms var(--ease-out), visibility 0s; }
+.wm-cdrive:not(.is-drive) :is(.wm-c-run, .wm-act-val, .wm-act-end, .wm-range), .wm-cdrive:not(.is-drive) .wm-act.is-mid::before, .wm-cdrive.is-drive .wm-c-eq, .wm-cdrive.is-drive .wm-c-eq [data-step] { opacity: 0; visibility: hidden; }
+.wm-cdrive.is-drive .wm-acts { pointer-events: auto; }
+.wm-steer path { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linejoin: miter; }
+.wm-steer [data-steer-halo] { stroke: var(--paper); stroke-width: 17; }
+.wm-act.is-mid::before { content: ""; grid-row: 2; grid-column: 1 / -1; justify-self: center; align-self: center; width: 3px; height: 30px; background: var(--ink-2); }
+
+/* 모델 불러오는 중 */
+.wm-wait {
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.wm-ready .wm-wait { display: none; }
+
+/* V 데모 */
+.wm-vae-sliders {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 480px;
+}
+/* z 슬라이더: 덱의 네모 손잡이, 가운데 0 눈금 */
+.wm-vae-sliders input {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 0; cursor: pointer;
+  background: linear-gradient(var(--ink-2), var(--ink-2)) center / 2px 18px no-repeat;
+}
+.wm-vae-sliders input::-webkit-slider-runnable-track { height: 4px; background: var(--line); }
+.wm-vae-sliders input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px;
+  background: var(--accent); border: 2px solid var(--paper); border-radius: 0;
+}
+.wm-vae-sliders input::-moz-range-track { height: 4px; background: var(--line); }
+.wm-vae-sliders input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 0; background: var(--accent); border: 2px solid var(--paper); }
+.wm-vae-sliders input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* 꿈 데모 캔버스: 사람이 누르면 조종 */
+.wm-dream canvas { touch-action: none; cursor: pointer; }
+
+
+/* 차트 */
+.wm-chart text { font-family: inherit; }
+.wm-chart .wm-ch-name { font-size: var(--fs-body); font-weight: 700; fill: var(--ink); }
+.wm-chart .wm-ch-name-sm { font-size: var(--fs-meta); font-weight: 500; fill: var(--ink-2); }
+.wm-chart .wm-strong { font-weight: 700; fill: var(--ink); }
+.wm-chart .wm-muted { font-weight: 500; fill: var(--ink-2); }
+.wm-chart .wm-ch-sub { font-size: var(--fs-meta); font-weight: 500; fill: var(--ink-2); }
+.wm-chart .wm-ch-val { font-size: var(--fs-body); font-weight: 700; fill: var(--ink); }
+.wm-chart .wm-ch-val-sm { font-size: var(--fs-meta); font-weight: 700; fill: var(--ink); }
+.wm-chart .wm-ch-val-focus { font-size: var(--fs-body); font-weight: 800; fill: var(--ink); }
+.wm-chart .wm-ch-tick { font-size: var(--fs-meta); font-weight: 500; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.wm-chart .wm-ch-ref { font-size: var(--fs-meta); font-weight: 700; fill: var(--ink-2); }
+.wm-chart .wm-bar { fill: var(--ink-2); }
+.wm-chart .wm-bar-focus { fill: var(--accent); }
+.wm-chart .wm-whisker { stroke: var(--ink); stroke-width: 2; }
+.wm-chart .wm-axis, .wm-axis { stroke: var(--ink-2); stroke-width: 2; }
+.wm-chart .wm-grid { stroke: var(--line); stroke-width: 1; }
+.wm-chart .wm-sep { stroke: var(--line); stroke-width: 2; }
+.wm-chart .wm-ref { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 9 6; }
+.wm-chart .wm-ref-pass { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 12 7; }
+.wm-chart .wm-axis { stroke: var(--ink); stroke-width: 2; }
+.wm-chart .wm-accent { fill: var(--accent); }
+.wm-chart .wm-bracket { fill: none; stroke: var(--accent); stroke-width: 3; }
+.wm-chart .wm-ch-note { opacity: 0; transition: opacity 300ms var(--ease-out); }
+.wm-chart .wm-ch-note.is-shown { opacity: 1; }
+.wm-chart .wm-link { stroke: var(--line); stroke-width: 4; }
+.wm-chart .wm-dot-dream { fill: var(--paper); stroke: var(--ink-2); stroke-width: 4; }
+.wm-chart .wm-dot-real { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+
+
+/* 연표: 한 줄에 연도, 이름, 설명 */
+.wm-time > div {
+  display: grid;
+  grid-template-columns: 220px 400px 1fr;
+  align-items: center;
+  height: 86px;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--line);
+}
+.wm-time > div:last-child { border-bottom: none; }
+.wm-time .wm-y { font-size: var(--fs-body); font-weight: 800; font-variant-numeric: tabular-nums; }
+.wm-time .is-first .wm-y { color: var(--accent); }
+.wm-time .wm-t { font-size: var(--fs-body); font-weight: 700; }
+.wm-time .wm-d { font-size: var(--fs-body); font-weight: 500; color: var(--ink-2); }
+
+/* 정리 */
+.wm-sum li { list-style: none; display: flex; gap: 36px; align-items: baseline; }
+.wm-sum li + li { margin-top: 56px; }
+.wm-sum .wm-n { font-size: var(--fs-lead); font-weight: 800; color: var(--accent); min-width: 48px; }
+
+/* 구조도 SVG 글 */
+.wm-svg-key { font-size: 40px; font-weight: 800; fill: var(--accent); stroke: none; }
+.wm-svg-sub { font-size: 31px; font-weight: 500; fill: var(--ink-2); stroke: none; }
+.wm-svg-label { font-size: 31px; font-weight: 700; fill: var(--ink); stroke: none; }
+.wm-box .wm-sub { margin-top: 14px; }
+
+/* LLM 대 World Model 피라미드 */
+.wm-pyr .p-edge { fill: none; stroke: var(--ink); stroke-width: 3; }
+.wm-pyr .p-band { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linejoin: miter; }
+.wm-pyr .p-lab { font-size: var(--fs-body); font-weight: 700; fill: var(--ink); }
+.wm-pyr .p-arrow { fill: none; stroke: var(--ink-2); stroke-width: 3; }
+.wm-pyr .p-head { fill: var(--ink-2); stroke: none; }
+.wm-pyr .p-verb { font-size: var(--fs-meta); font-weight: 500; fill: var(--ink-2); }
+
+/* 왼쪽 V·M·C 흐름도: 지금 설명하는 줄만 파란 테두리, 나머지는 흐리게 */
+.wm-vmc text { font-family: inherit; }
+.wm-vmc .v-box { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.wm-vmc .v-line { fill: none; stroke: var(--ink-2); stroke-width: 2.5; }
+.wm-vmc .v-head { fill: var(--ink-2); }
+.wm-vmc .v-letter { font-size: var(--fs-meta); font-weight: 800; fill: var(--ink); }
+.wm-vmc .v-key { font-size: var(--fs-meta); font-weight: 700; fill: var(--accent); }
+.wm-vmc .v-name { font-size: var(--fs-meta); font-weight: 700; fill: var(--ink); }
+.wm-vmc .v-name-sub { font-size: var(--fs-meta); font-weight: 500; fill: var(--ink-2); }
+.wm-vmc .v-shot { image-rendering: pixelated; }
+.wm-vmc .v-group { transition: opacity 260ms var(--ease-out); }
+.wm-vmc .v-group.is-dim { opacity: 0.18; }
+.wm-vmc .v-group.is-key .v-box, .wm-vmc .v-group.is-key .v-edge { stroke: var(--accent); stroke-width: 5; }
+@media (prefers-reduced-motion: reduce) {
+  .wm-vmc .v-group { transition: none; }
+}
+
+/* V 구조: 실제 특징맵 더미와 z 숫자 32칸 */
+.wm-fm { display: block; overflow: visible; font-family: "Pretendard", sans-serif; }
+.wm-fm .fm-px { image-rendering: pixelated; }
+.wm-fm .fm-card { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.wm-fm .fm-gap { fill: var(--paper); }
+.wm-fm .fm-arrow { stroke: var(--ink-2); stroke-width: 2.5; fill: none; }
+.wm-fm .fm-head { fill: var(--ink-2); }
+.wm-fm .fm-lab { font-size: 31px; font-weight: 700; fill: var(--ink); }
+.wm-fm .fm-lab2 { font-size: 31px; font-weight: 500; fill: var(--ink-2); }
+.wm-fm .fm-zname { font-size: 58px; font-weight: 800; fill: var(--accent); }
+.wm-fm .fm-zbox { stroke: var(--paper); stroke-width: 2; }
+.wm-fm .fm-zframe { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+.wm-fm .fm-zv { font-size: 31px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.wm-fm .fm-zv.is-on-dark { fill: var(--paper); }
+.wm-fm .fm-item, .wm-fm .fm-zc { opacity: 0; transform: translateX(-14px);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out); }
+.wm-fm .fm-item.is-lit, .wm-fm .fm-zc.is-lit { opacity: 1; transform: none; }
+.wm-fm .fm-fan { fill: var(--accent); fill-opacity: 0.14; stroke: var(--accent); stroke-width: 2; }
+.wm-fm .fm-now { fill: none; stroke: var(--ink); stroke-width: 4; }
+.wm-fm.is-still * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .wm-fm * { transition: none !important; }
+}
+
+/* M 의 RNN 펼친 그림 */
+.wm-rnn { overflow: visible; font-family: "Pretendard", sans-serif; }
+.wm-rnn .r-box { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.wm-rnn .r-name { font-size: 31px; font-weight: 800; fill: var(--ink); }
+.wm-rnn .r-line { fill: none; stroke: var(--ink-2); stroke-width: 2.5; }
+.wm-rnn .r-h { stroke: var(--accent); stroke-width: 3.5; }
+.wm-rnn .r-headfill { fill: var(--ink-2); }
+.wm-rnn .r-key { font-size: 31px; font-weight: 700; fill: var(--accent); }
+.wm-rnn .r-lab { font-size: 31px; font-weight: 600; fill: var(--ink); }
+.wm-rnn .r-sub { font-size: 22px; baseline-shift: sub; }
+.wm-rnn .r-mix { fill: rgba(47, 107, 235, 0.16); stroke: var(--accent); stroke-width: 3; }
+.wm-rnn .r-base { stroke: var(--ink-2); stroke-width: 2; }
+
+.wm-chart { overflow: visible; }
+
+/* τ 가로 막대: 온도 숫자는 크게, 줄마다 얇은 선, 주목 줄은 옅은 파랑 */
+.wm-chart .wm-ch-tau { font-size: var(--fs-lead); font-weight: 800; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.wm-chart .wm-ch-tau.wm-accent { fill: var(--accent); }
+.wm-chart .wm-row-line { stroke: var(--line); stroke-width: 2; }
+.wm-chart .wm-row-hi { fill: rgba(47, 107, 235, 0.09); }
+.wm-chart .wm-halo { paint-order: stroke; stroke: var(--paper); stroke-width: 10px; stroke-linejoin: round; }
+
+/* VAE 구조 그림 (논문 그림 5 + μ·σ·ε) */
+.wm-vs { overflow: visible; font-family: "Pretendard", sans-serif; }
+.wm-vs .s-box { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: miter; }
+.wm-vs .s-box.s-key { stroke: var(--accent); stroke-width: 5; }
+.wm-vs .s-frame { fill: none; stroke: var(--ink); stroke-width: 3; }
+.wm-vs .s-line { fill: none; stroke: var(--ink-2); stroke-width: 2.5; }
+.wm-vs .s-head { fill: var(--ink-2); }
+.wm-vs .s-name { font-size: 31px; font-weight: 800; fill: var(--ink); }
+.wm-vs .s-lab { font-size: 31px; font-weight: 700; fill: var(--ink); }
+.wm-vs .pr-who { font-size: 40px; font-weight: 800; fill: var(--ink); }
+.wm-vs .pr-who.s-accent { fill: var(--accent); }
+.wm-vs .s-sub { font-size: 31px; font-weight: 500; fill: var(--ink-2); }
+.wm-vs .s-z { fill: var(--accent); stroke: none; }
+.wm-vs .s-ztext { font-size: 58px; font-weight: 800; fill: var(--paper); }
+.wm-vs .s-accent { fill: var(--accent); font-weight: 800; }
+.wm-vs .s-eq { font-size: 58px; font-weight: 800; fill: var(--ink); }
+.wm-vs .s-op { font-size: 40px; font-weight: 700; fill: var(--ink); }
+.wm-vs .s-op.s-accent { fill: var(--accent); }
+.wm-vs image { image-rendering: pixelated; }
+
+/* 실제 숫자로 보는 압축 (5장 아래쪽). 단계마다 한 부분만 보인다 */
+.vn-part { opacity: 0; transition: opacity 260ms var(--ease-out); }
+.vn-part.is-on { opacity: 1; }
+.vn-part:not(.is-on) { transition: none; }
+.wm-vs .vn-win { fill: none; stroke: var(--accent); stroke-width: 4; }
+.wm-vs .vn-zoom { fill: none; stroke: var(--accent); stroke-width: 2; }
+.wm-vs .vn-card { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5; }
+.wm-vs .vn-cell { stroke: var(--paper); stroke-width: 2; }
+.wm-vs .vn-num { font-size: 31px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.wm-vs .vn-num.is-on-dark { fill: var(--paper); }
+.wm-vs .vn-out { font-size: 40px; font-weight: 800; fill: var(--paper); font-variant-numeric: tabular-nums; }
+.wm-vs .vn-veil { fill: var(--paper); }
+.wm-vs .vn-done { fill: var(--paper); opacity: 0.5; }
+.wm-vs .vn-lines { stroke: var(--paper); stroke-width: 1; opacity: 0.22; fill: none; }
+.wm-vs .vn-win-in { stroke: var(--paper); stroke-width: 1.5; fill: none; }
+.wm-vs .vn-count { font-variant-numeric: tabular-nums; }
+.vn-top { transition: opacity 260ms var(--ease-out); }
+.vn-top.is-off { opacity: 0; }
+.wm-vs .vn-mark { fill: none; stroke: var(--ink); stroke-width: 3; }
+@media (prefers-reduced-motion: reduce) { .vn-part, .vn-top { transition: none; } }
+
+/* 공용 막대·눈금선 */
+.wm-vs .bg-bar { fill: var(--ink-2); }
+
+
+/* 피라미드: 아래층부터 한 층씩 위에서 내려와 쌓인다 */
+.wm-pyr .p-ex { font-size: var(--fs-body); font-weight: 500; fill: var(--ink); letter-spacing: -0.01em; }
+.wm-pyr .p-ex-strong { font-weight: 800; }
+.wm-pyr .p-ex-accent { font-weight: 800; fill: var(--accent); }
+.slide .wm-pyr .p-layer { transform: translateY(-36px); }
+.slide .wm-pyr .p-layer.is-shown { transform: none; transition: opacity 260ms var(--ease-out), visibility 0s, transform 420ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .slide .wm-pyr .p-layer, .slide .wm-pyr .p-layer.is-shown { transform: none; transition: none; } }
+.wm-pyr .p-llm { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+
+/* 머릿속 모델 장: 사진에서 고른 것만 단순한 그림으로 떨어져 나와 오른쪽으로 옮겨 간다 */
+.wm-vs .ab-photo { image-rendering: auto; }
+.wm-vs .ab-dim { fill: var(--paper); opacity: 0.72; }
+.wm-vs .ab-pick { fill: none; stroke: var(--accent); stroke-width: 4; }
+.wm-vs .ab-bg { fill: var(--paper); }
+.wm-vs .ab-road { fill: var(--line); }
+.wm-vs .ab-stripe, .wm-vs .ab-glass { fill: var(--paper); }
+.wm-vs .ab-car { fill: var(--accent); }
+.wm-vs .ab-me { fill: var(--ink); }
+.wm-vs .ab-ghost { fill: rgba(47, 107, 235, 0.14); stroke: var(--accent); stroke-width: 3; stroke-dasharray: 9 6; }
+/* 처음엔 판이 사진 틀과, 안의 차·길이 사진 속 차·길과 겹친다. 잠깐 멈췄다가 오른쪽으로 가며 안의 그림만 가운데로 올라온다 */
+.slide .wm-vs .ab-model { transform: translate(-921px, 0); }
+.wm-vs .ab-lift { transform: translate(0, 76px); }
+.slide .wm-vs .ab-model.is-shown { transform: none; transition: opacity 260ms var(--ease-out), visibility 0s, transform 900ms var(--ease-out) 600ms; }
+.wm-vs .ab-model.is-shown .ab-lift { transform: none; transition: transform 900ms var(--ease-out) 600ms; }
+@media (prefers-reduced-motion: reduce) { .slide .wm-vs .ab-model, .slide .wm-vs .ab-model.is-shown, .wm-vs .ab-lift, .wm-vs .ab-model.is-shown .ab-lift { transform: none; transition: none; } }
+.wm-pyr .p-build { fill: none; stroke: var(--accent); stroke-width: 6; }
+.wm-pyr .p-build-head { fill: var(--accent); stroke: none; }
+
+/* 행동별 예측 화면 */
+.wm-note.br-out { margin-top: 16px; text-align: center; }
+.wm-vs .vn-fly { opacity: 0; }
+
+/* 구조 하나에서 세 칸으로 */
+.wm-build .bd-one, .wm-build .bd-late, .wm-build .bd-a, .wm-build .bd-b { transition: opacity 320ms var(--ease-out); }
+.wm-build .bd-node { opacity: 0; transition: transform 640ms var(--ease-out), opacity 320ms var(--ease-out); }
+.wm-build .bd-node.is-on { opacity: 1; }
+.wm-build .bd-one.is-dim, .wm-build .bd-node.is-on.is-dim { opacity: 0.18; }
+.wm-build .bd-node.is-key .v-box { stroke: var(--accent); stroke-width: 5; }
+.wm-build .bd-late { opacity: 0; }
+.wm-build .bd-late.is-on { opacity: 1; }
+.wm-build .bd-node:has(.bd-a) .bd-b { opacity: 0; }
+.wm-build.is-three .bd-node:has(.bd-a) .bd-b { opacity: 1; }
+.wm-build.is-three .bd-one, .wm-build.is-three .bd-a { opacity: 0; }
+.wm-build .bd-world { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 4 7; }
+.wm-build .bd-wname { font-size: var(--fs-meta); font-weight: 700; fill: var(--accent); }
+.wm-build.is-still * { transition: none !important; }
+
+/* 왼쪽 그림이 움직이는 동안(7장 → 8장 확대, V → M 축소) 오른쪽은 기다렸다가 나온다 */
+.wm-vmc { overflow: visible; }
+.wm-vmc.is-still * { transition: none !important; }
+.wm-vmc .v-edge { fill: none; stroke: var(--ink); stroke-width: 3; }
+.wm-vmc .v-z { fill: var(--accent); }
+.wm-vmc .v-ztext { font-size: var(--fs-body); font-weight: 800; fill: var(--paper); }
+.is-joining > :not(.slide-title):not(.foot):not([data-vmc]) { opacity: 0 !important; transition: none !important; }
+.is-joined > :not(.slide-title):not(.foot):not([data-vmc]) { animation: wm-join 300ms var(--ease-out); }
+@keyframes wm-join { from { opacity: 0; } }
+
+/* LLM 이 다음 단어를 고르는 장 */
+.wm-vs .pr-word { font-size: var(--fs-lead); font-weight: 700; fill: var(--ink); }
+.wm-vs .pr-cand { font-size: var(--fs-body); font-weight: 700; fill: var(--ink); }
+.wm-vs .pr-word.s-accent, .wm-vs .pr-cand.s-accent { fill: var(--accent); }
+.wm-vs .pr-slot { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 9 6; }
+.wm-vs .pr-new { stroke: var(--accent); }
+
+/* 이후 흐름: 선 위에 연도, 선 바로 옆에 이름, 바깥쪽에 영상. 이름만 크게 */
+.wm-tl::before { content: ""; position: absolute; left: 0; right: 0; top: 307px; height: 4px; background: var(--line); }
+.wm-tl-item { position: absolute; top: 0; width: 360px; height: 618px; text-align: center; }
+.wm-tl-item video { position: absolute; left: 12px; width: 336px; height: 189px; object-fit: cover; }
+.wm-tl-item.is-up video { top: 0; }
+.wm-tl-item.is-down video { bottom: 0; }
+.wm-tl-year { position: absolute; left: 50%; top: 290px; transform: translateX(-50%); padding: 0 14px; background: var(--paper); font-size: var(--fs-meta); font-weight: 700; line-height: 38px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.wm-tl-text { position: absolute; left: 0; right: 0; margin: 0; white-space: nowrap; }
+.wm-tl-item.is-up .wm-tl-text { bottom: 332px; }
+.wm-tl-item.is-down .wm-tl-text { top: 330px; }
+.wm-tl-text b { display: block; font-size: 50px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); }
+.wm-tl-text span { display: block; font-size: var(--fs-meta); font-weight: 500; line-height: 1.15; color: var(--ink-2); }
+.wm-tl-text, .wm-tl-year { transition: opacity 260ms var(--ease-out), color 260ms var(--ease-out); }
+.wm-tl-item.is-next .wm-tl-text { opacity: 0.3; }
+.wm-tl-item.is-next .wm-tl-year { color: #B4BAC6; }   /* 투명하게 하면 뒤의 선이 비친다 */
+.wm-tl-item.is-now :is(.wm-tl-text b, .wm-tl-year) { color: var(--accent); }
+
+/* 정리: 압축, 예측, 학습 세 칸. 단어와 설명을 위에, 그 아래 그림 짝을 작은 화살표로 이어 한 묶음으로 */
+.wm-core { position: absolute; top: 0; width: 496px; }
+.wm-core-head { margin: 0; font-size: var(--fs-title); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--accent); }
+.wm-core-body { margin: 8px 0 20px; font-size: var(--fs-body); font-weight: 500; line-height: 1.35; white-space: nowrap; }
+.wm-core-pair { display: flex; }
+.wm-core-pair figure { margin: 0; width: 220px; }
+.wm-core-pair figcaption { margin-top: 8px; font-size: var(--fs-meta); font-weight: 600; line-height: 1.2; color: var(--ink-2); white-space: nowrap; }
+.wm-core-pair :is(img, canvas, video) { display: block; width: 220px; height: 220px; object-fit: cover; }
+.wm-core-pair :is(img, canvas) { image-rendering: pixelated; }
+.wm-core-pair svg { flex: none; margin-top: 100px; fill: var(--ink-2); }
+.wm-core-pair svg path { stroke: var(--ink-2); stroke-width: 3.5; }
+
+/* 12장 첫 화면: RNN 과 MDN 이 무엇의 약어인지 */
+.wm-terms p { margin: 0; }
+.wm-terms .wm-note { margin-top: 8px; }
+.wm-terms .wm-note + .wm-lead { margin-top: 56px; }

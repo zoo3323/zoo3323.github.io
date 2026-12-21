@@ -1,0 +1,56 @@
+/* 2장 야구 타자: 그림 칸은 무대 (144, 270) 에서 1632×600 */
+
+.bb-stage {
+  position: absolute;
+  left: var(--margin-x);
+  top: 270px;
+  width: 1632px;
+  height: 600px;
+}
+
+.bb-svg {
+  position: absolute;
+  inset: 0;
+  width: 1632px;
+  height: 600px;
+  display: block;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* 그림 요소: scene.js frame() 의 style 이름과 짝 */
+.bb-line, .bb-poly { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bb-line.bb-s-ink, .bb-poly.bb-s-ink { stroke: var(--ink); }
+.bb-line.bb-s-line { stroke: var(--line); stroke-linecap: butt; }
+.bb-line.bb-s-accent, .bb-poly.bb-s-accent { stroke: var(--accent); }
+.bb-circle.bb-s-ink { fill: var(--ink); }
+.bb-circle.bb-s-ring { fill: none; stroke: var(--ink); }
+.bb-circle.bb-s-ball { fill: var(--ink); stroke: var(--paper); }
+.bb-circle.bb-s-pred { fill: rgba(47, 107, 235, 0.25); stroke: var(--accent); }
+.bb-circle.bb-s-target { fill: none; stroke: var(--accent); }
+.bb-rect.bb-s-ink { fill: var(--ink); }
+.bb-rect.bb-s-ink2 { fill: var(--ink-2); }
+.bb-text { font-family: "Pretendard", sans-serif; }
+.bb-text.bb-s-ink { fill: var(--ink); }
+.bb-text.bb-s-ink2 { fill: var(--ink-2); }
+.bb-text.bb-s-accent { fill: var(--accent); }
+
+/* 끝 문구: 마지막 단계에 그림 칸 위쪽 빈자리에 나타난다 */
+.bb-endline {
+  position: absolute;
+  left: var(--margin-x);
+  top: 270px;
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
+}
+.bb-endline.is-on { opacity: 1; transform: none; }
+.bb-endline em { font-style: normal; color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-endline { transition: none; transform: none; }
+}

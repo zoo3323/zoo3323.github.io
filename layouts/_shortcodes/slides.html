@@ -1,0 +1,7 @@
+{{- /* 발표자료로 가는 카드. url 은 발표자료 주소, image 는 글 폴더의 표지 그림, title 과 note 는 글자다. */ -}}
+{{- $image := .Page.Resources.Get (.Get "image") }}
+{{- if not $image }}{{ errorf "발표자료 표지 그림이 없습니다: %s" .Page.Path }}{{ end -}}
+<a class="deck" href="{{ .Get "url" | relURL }}">
+  <img src="{{ $image.RelPermalink }}" alt="" width="{{ $image.Width }}" height="{{ $image.Height }}" decoding="async">
+  <span class="deck__text"><span class="deck__title">{{ .Get "title" }}</span>{{ with .Get "note" }}<span class="deck__note">{{ . }}</span>{{ end }}</span>
+</a>

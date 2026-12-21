@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>World Models 세미나</title>
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="slides/02-baseball/baseball.css">
+<link rel="stylesheet" href="slides/wm/wm.css">
+<meta name="description" content="World Models(Ha &amp; Schmidhuber, 2018)를 설명하는 발표자료 19장. 학습된 모델이 브라우저에서 직접 돌아간다.">
+<link rel="canonical" href="https://zoo3323.github.io/slides/world-models/">
+<meta property="og:type" content="website"><meta property="og:title" content="World Models 발표자료">
+<meta property="og:description" content="World Models(Ha &amp; Schmidhuber, 2018)를 설명하는 발표자료 19장. 학습된 모델이 브라우저에서 직접 돌아간다."><meta property="og:url" content="https://zoo3323.github.io/slides/world-models/">
+<meta property="og:image" content="https://zoo3323.github.io/posts/world-models/cover.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="stylesheet" href="public.css">
+</head>
+<body>
+<main class="stage" aria-roledescription="슬라이드 묶음" aria-label="World Models 세미나">
+
+  <section class="slide cover" data-title="표지" aria-roledescription="슬라이드" aria-label="1장 표지">
+    <div class="cover-head">
+      <h1 class="cover-title">World Models</h1>
+      <div class="cover-rule" aria-hidden="true"></div>
+      <p class="cover-question">AI는 자기 꿈에서 학습할 수 있을까?</p>
+    </div>
+    <footer class="foot">
+      <span><b>David Ha, Jürgen Schmidhuber</b> (2018)</span>
+      <span>발표 <b>NamJuKim</b> | 2026. 12.</span>
+    </footer>
+  </section>
+
+  <section class="slide" data-title="머릿속 모델" data-steps="2" aria-roledescription="슬라이드" aria-label="실제 세계보다 단순한 우리 머릿속 세계">
+    <h2 class="slide-title">실제 세계보다 단순한 우리 머릿속 세계</h2>
+    <svg class="wm-abs wm-vs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="왼쪽은 간판과 건물, 나무, 차가 가득한 실제 거리 사진. 오른쪽은 길과 차와 나만 남긴 머릿속 모델. 차가 온다고 예측하고 기다린다"><defs><marker id="ab-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-head"/></marker><clipPath id="ab-clip"><rect x="1065" y="318" width="711" height="472"/></clipPath></defs><text class="pr-who" x="144" y="298">실제 세계</text><image class="ab-photo" href="media/wm/street.jpg" x="144" y="318" width="711" height="472" preserveAspectRatio="xMidYMid slice"/><g data-step="1"><rect class="ab-dim" x="144" y="318" width="711" height="472"/><svg x="199.5" y="655.4" width="136.1" height="97.2" viewBox="80 486 196 140"><image class="ab-photo" href="media/wm/street.jpg" x="0" y="0" width="1024" height="680"/></svg><rect class="ab-pick" x="199.5" y="655.4" width="136.1" height="97.2"/></g><g data-step="1"><text class="pr-who" x="1065" y="298">머릿속 모델</text><text class="s-lab" x="960" y="534" text-anchor="middle">추상화</text><path class="s-line" d="M876,556 H1044" marker-end="url(#ab-head)"/></g><g data-step="1" class="ab-model"><rect class="ab-bg" x="1065" y="318" width="711" height="472"/><g clip-path="url(#ab-clip)"><g class="ab-lift"><polygon class="ab-road" points="1304.5,522.8 1450.4,522.8 1759.3,701.3 1776.0,713.1 1776.0,790.1 1065.0,790.1 1065.0,686.0"/><polygon class="ab-stripe" points="1148.3,680.4 1203.9,680.4 1183.0,701.3 1133.0,701.3"/><polygon class="ab-stripe" points="1258.0,679.1 1297.6,679.1 1283.7,702.7 1240.0,702.7"/><polygon class="ab-stripe" points="1351.1,680.4 1391.3,680.4 1391.3,706.8 1348.3,706.8"/><polygon class="ab-stripe" points="1443.4,680.4 1485.1,680.4 1496.9,706.8 1453.8,706.8"/><polygon class="ab-stripe" points="1537.1,683.2 1575.3,683.2 1603.1,706.8 1561.5,706.8"/><polygon class="ab-stripe" points="1620.5,686.0 1679.5,686.0 1707.3,710.3 1665.6,710.3"/><polygon class="ab-me" points="1131.7,666.6 1153.9,666.6 1153.9,683.2 1131.7,683.2"/><polygon class="ab-me" points="1221.9,666.6 1244.1,666.6 1244.1,683.2 1221.9,683.2"/><polygon class="ab-car" points="1124.7,672.1 1124.7,620.0 1142.8,609.6 1162.2,583.2 1226.1,583.2 1242.8,609.6 1251.1,620.0 1251.1,672.1"/><polygon class="ab-glass" points="1152.5,608.2 1167.8,588.8 1220.5,588.8 1233.0,608.2"/><polygon class="ab-glass" points="1133.0,627.7 1153.9,627.7 1153.9,640.2 1133.0,640.2"/><polygon class="ab-glass" points="1221.9,627.7 1242.8,627.7 1242.8,640.2 1221.9,640.2"/><circle class="ab-me" cx="1740" cy="589" r="20"/><path class="ab-me" d="M1714,681 V639 a26,26 0 0 1 52,0 V681 Z"/><text class="s-lab" x="1740" y="555" text-anchor="middle">나</text></g></g><rect class="s-frame" x="1065" y="318" width="711" height="472"/></g><g data-step="2"><g clip-path="url(#ab-clip)"><polygon class="ab-ghost" points="1123.4,756.1 1123.4,685.8 1147.8,671.8 1174.0,636.1 1260.3,636.1 1282.8,671.8 1294.0,685.8 1294.0,756.1"/></g><text class="pr-who s-accent" x="1085" y="562">차가 온다</text><text class="pr-who s-accent" x="1760" y="505" text-anchor="end">기다리자</text></g></svg>
+    <p class="wm-abs wm-note" style="left:144px; top:812px; margin-top:0;" data-notes='["정보가 너무 많아 전부 담지 못하는 실제 세계", "그래서 필요한 정보만 남긴 머릿속 세계가 <em>모델</em>", "이 모델로 <em>다음을 예측</em>하고 행동"]'></p>
+    <footer class="foot"><span>출처: Forrester 1971 (Ha &amp; Schmidhuber 2018 1절 인용), 사진 Image Catalog (CC0)</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-baseball data-title="공을 끝까지 보고 치지 않는 타자" aria-roledescription="슬라이드" aria-label="공을 끝까지 보고 치지 않는 타자">
+    <h2 class="slide-title">공을 끝까지 보고 치지 않는 타자</h2>
+    <div class="bb-stage"></div>
+    <p class="bb-endline">보고 나서 치기엔 부족한 시간<br>타자는 <em>머릿속 모델로 예측해</em> 스윙</p>
+    <footer class="foot">
+      <span>출처: MLB Statcast 2025, Adair 『The Physics of Baseball』 1995, AAAS 2013</span>
+      <span data-slide-no></span>
+    </footer>
+  </section>
+
+  <section class="slide" data-title="World Model이 하는 일" data-steps="2" aria-roledescription="슬라이드" aria-label="World Model은 해 보기 전에 결과를 예측">
+    <h2 class="slide-title">World Model은 해 보기 전에 결과를 예측</h2>
+    <div data-demo="branch">
+      <div class="wm-abs" style="left:144px; top:262px; width:360px;"><p class="wm-label" style="text-align:center;">지금 화면</p><div class="wm-media" style="width:360px; height:360px; margin-top:14px;"><canvas data-branch="now" aria-label="지금 화면"></canvas></div></div>
+      <svg class="wm-abs wm-vs" data-step="1" style="left:504px; top:420px;" width="136" height="120" viewBox="0 0 136 120" aria-hidden="true"><defs><marker id="br-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-head"/></marker></defs><text class="s-lab" x="68" y="44" text-anchor="middle">예측</text><path class="s-line" d="M16,66 H120" marker-end="url(#br-head)"/></svg>
+      <div class="wm-abs" data-step="1" style="left:640px; top:262px; width:360px;"><p class="wm-label" style="text-align:center;">왼쪽 회전</p><div class="wm-media" style="width:360px; height:360px; margin-top:14px;"><canvas data-branch="0" aria-label="왼쪽 회전을 했을 때 World Model이 예측한 화면"></canvas></div><p class="wm-note br-out" data-step="2">길에서 이탈</p></div><div class="wm-abs" data-step="1" style="left:1028px; top:262px; width:360px;"><p class="wm-label" style="text-align:center;">직진</p><div class="wm-media" style="width:360px; height:360px; margin-top:14px;"><canvas data-branch="1" aria-label="직진했을 때 World Model이 예측한 화면"></canvas></div><p class="wm-note br-out" data-step="2"><em>길에서 계속 주행</em></p></div><div class="wm-abs" data-step="1" style="left:1416px; top:262px; width:360px;"><p class="wm-label" style="text-align:center;">오른쪽 회전</p><div class="wm-media" style="width:360px; height:360px; margin-top:14px;"><canvas data-branch="2" aria-label="오른쪽 회전을 했을 때 World Model이 예측한 화면"></canvas></div><p class="wm-note br-out" data-step="2">길에서 이탈</p></div>
+    </div>
+    <p class="wm-abs wm-note" style="left:144px; top:812px; margin-top:0;" data-notes='["<em>World Model</em>은 AI에게 만들어 준 머릿속 모델", "World Model은 행동마다 <em>다음 화면</em>을 예측", "실제로 해 보지 않고도 이 <em>예측 속에서 학습</em> 가능"]'></p>
+    <footer class="foot"><span>화면은 모두 논문의 학습된 모델(V, M)의 예측, worldmodels.github.io (CC BY 4.0)</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="LLM의 예측" data-steps="2" aria-roledescription="슬라이드" aria-label="그럼 LLM은 무엇을 예측할까?">
+    <h2 class="slide-title">그럼 LLM은 무엇을 예측할까?</h2>
+    <div class="wm-abs" data-demo="predict" style="left:144px; top:282px; width:1632px; height:490px;"></div>
+    <p class="wm-abs wm-note" style="left:144px; top:812px; margin-top:0;" data-notes='["이 문장 뒤에는 어떤 단어가 올까?", "LLM은 글로 학습해 다음 단어를 하나씩 선택", "LLM은 공이 떨어지는 장면이 아니라 다음 <em>단어</em>를 예측"]'></p>
+    <footer class="foot"><span>단어 후보와 막대 길이는 설명용 예시</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="LLM과 World Model" aria-roledescription="슬라이드" aria-label="LLM은 글로, World Model은 직접 보고 학습">
+    <h2 class="slide-title">LLM은 글로, World Model은 직접 보고 학습</h2>
+    <svg class="wm-abs wm-pyr" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="아래에서부터 물리 법칙, 물리 세계, 감각, 모델. LLM은 사람이 머릿속 모델을 글로 쓴 것으로, World Model은 감각에서 직접 모델을 만들며 학습한다">
+      <defs><marker id="pyr-build" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="p-build-head"/></marker><marker id="pyr-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="p-head"/></marker></defs>
+      <g>
+        <polygon class="p-edge" points="275,740 965,740 1080,880 160,880"/><text class="p-lab" x="620" y="825" text-anchor="middle">물리 법칙</text>
+        <text class="p-ex" x="1160" y="825">공을 아래로 당기는 중력</text>
+      </g>
+      <g data-step="1" class="p-layer">
+        <polygon class="p-edge" points="390,600 850,600 965,740 275,740"/><text class="p-lab" x="620" y="685" text-anchor="middle">물리 세계</text>
+        <path class="p-arrow" d="M1005,812 C1070,790 1040,700 935,688" marker-end="url(#pyr-head)"/><text class="p-verb" x="1056" y="752">지배</text>
+        <text class="p-ex" x="1160" y="685">책상에서 떨어지는 공</text>
+      </g>
+      <g data-step="2" class="p-layer">
+        <polygon class="p-edge" points="505,460 735,460 850,600 390,600"/><text class="p-lab" x="620" y="545" text-anchor="middle">감각</text>
+        <path class="p-arrow" d="M335,668 C290,620 340,555 425,545" marker-end="url(#pyr-head)"/><text class="p-verb" x="296" y="604" text-anchor="end">관찰</text>
+        <path class="p-arrow" d="M805,535 C870,545 900,590 893,640" marker-end="url(#pyr-head)"/><text class="p-verb" x="912" y="592">행동</text>
+        <text class="p-ex" x="1160" y="534">그 장면을 눈으로 관찰</text>
+      </g>
+      <g data-step="3" class="p-layer">
+        <polygon class="p-edge" points="620,320 735,460 505,460"/><text class="p-lab" x="620" y="434" text-anchor="middle">모델</text>
+        <path class="p-arrow" d="M462,508 C420,470 470,425 530,420" marker-end="url(#pyr-head)"/><text class="p-verb" x="436" y="456" text-anchor="end">모델링</text>
+        <text class="p-ex" x="1160" y="404">떨어질 곳을 머릿속에서 예측</text>
+      </g>
+      <g data-step="4">
+        <path class="p-arrow" d="M592,344 H326" marker-end="url(#pyr-head)"/><text class="p-verb" x="456" y="328" text-anchor="middle">사람이 쓴 글</text>
+        <rect class="p-llm" x="160" y="306" width="156" height="76"/><text class="p-lab" x="238" y="358" text-anchor="middle">LLM</text>
+        <text class="p-ex p-ex-strong" x="1160" y="454">LLM은 사람이 쓴 글로 학습</text>
+      </g>
+      <g data-step="5"><polygon class="p-band" points="505,460 735,460 850,600 390,600"/><path class="p-build" d="M462,508 C420,470 470,425 530,420" marker-end="url(#pyr-build)"/><text class="p-ex p-ex-accent" x="1160" y="584">World Model은 직접 보고 학습</text></g>
+    </svg>
+    <footer class="foot"><span>출처: Caleb Writes Code 「World Models explained in 10min」의 그림을 다시 그림</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="구조" data-steps="4" aria-roledescription="슬라이드" aria-label="에이전트는 V, M, C 세 부분으로 구성">
+    <h2 class="slide-title">에이전트는 V, M, C 세 부분으로 구성</h2>
+    <div class="wm-abs" data-demo="build" style="left:0; top:0; width:1920px; height:1080px;"></div>
+    <div class="wm-abs" data-step="1" style="left:1044px; top:290px; width:732px;"><p class="wm-note"><b><em>V</em>ision</b> 시각<br>화면을 숫자 32개 z로 압축</p></div>
+    <div class="wm-abs" data-step="2" style="left:1044px; top:430px; width:732px;"><p class="wm-note"><b><em>M</em>emory</b> 기억<br>지금까지의 기억을 <em>h</em>에 담아 다음 z를 예측</p></div>
+    <div class="wm-abs" data-step="3" style="left:1044px; top:570px; width:732px;"><p class="wm-note"><b><em>C</em>ontroller</b> 조종<br>z와 h를 보고 행동을 선택</p></div>
+    <p class="wm-abs wm-note" data-step="4" style="left:1044px; top:730px; margin-top:0;"><em>h</em>를 넘기며 화면마다 반복</p>
+    <footer class="foot"><span>출처: Ha &amp; Schmidhuber 2018 그림 8과 그림 4를 다시 그림</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="V 구조" data-steps="1" aria-roledescription="슬라이드" aria-label="V는 VAE로 화면을 z로 압축하고 다시 복원">
+    <h2 class="slide-title">V는 VAE로 화면을 z로 압축하고 다시 복원</h2>
+    <div class="wm-abs" data-vmc="v" data-vae=",enc" style="left:144px; top:262px;"></div>
+    <div class="wm-abs vn-top" data-vn-top style="left:800px; top:262px; width:976px; height:500px;">
+      <p class="wm-abs wm-note" style="left:0; top:2px; width:976px; margin-top:0;"><b><em>V</em>ariational <em>A</em>uto<em>e</em>ncoder</b> 변분 오토인코더</p>
+      <p class="wm-abs wm-note" style="left:0; top:110px; width:976px;"><b>인코더</b> 압축<br>실제 화면을 숫자 32개 <em>z</em>로 축소</p>
+      <p class="wm-abs wm-note" style="left:0; top:320px; width:976px; margin-top:0;"><b>디코더</b> 복원<br><em>z</em>만 보고 화면을 다시 생성</p>
+    </div>
+    <div class="wm-abs" data-demo="vae-num" style="left:800px; top:262px; width:976px; height:545px;"></div>
+    <p class="wm-abs wm-note" data-vn-read style="left:800px; top:812px;"></p>
+    <footer class="foot"><span>출처: Ha &amp; Schmidhuber 2018 그림 5, 부록 A.1을 다시 그림 (숫자와 복원 화면은 학습된 VAE의 실제 값)</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="V 인코더" data-steps="3" aria-roledescription="슬라이드" aria-label="V의 인코더는 화면을 숫자 32개 z로 압축">
+    <h2 class="slide-title">V의 인코더는 화면을 숫자 32개 z로 압축</h2>
+    <div class="wm-abs" data-vmc="v" data-vae="enc,enc,enc,z" style="left:144px; top:262px;"></div>
+    <div class="wm-abs" data-demo="vae-enc" style="left:800px; top:262px; width:976px; height:532px;"></div>
+    <p class="wm-abs wm-note" data-va-read style="left:800px; top:812px; margin-top:0;"></p>
+    <footer class="foot"><span>출처: hardmaru/WorldModelsExperiments의 학습된 VAE로 계산한 실제 특징맵 (층마다 8장만 표시)</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="V 디코더" data-steps="2" aria-roledescription="슬라이드" aria-label="V의 디코더는 숫자 32개 z만으로 화면을 복원">
+    <h2 class="slide-title">V의 디코더는 숫자 32개 z만으로 화면을 복원</h2>
+    <div class="wm-abs" data-vmc="v" data-vae="z,dec,out" style="left:144px; top:262px;"></div>
+    <div class="wm-abs" data-demo="vae-dec" style="left:800px; top:262px; width:976px; height:525px;"></div>
+    <p class="wm-abs wm-note" data-va-read style="left:800px; top:806px;"></p>
+    <footer class="foot"><span>출처: hardmaru/WorldModelsExperiments의 학습된 VAE로 계산한 실제 특징맵 (층마다 8장만 표시)</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="V 데모" data-steps="1" aria-roledescription="슬라이드" aria-label="정답에 가까운 z일수록 실제와 비슷한 화면">
+    <h2 class="slide-title">정답에 가까운 z일수록 실제와 비슷한 화면</h2>
+    <div class="wm-abs" data-vmc="v" data-vae="tune,tune:64" style="left:144px; top:262px;"></div>
+    <div class="wm-abs" data-demo="vae" data-no-advance style="left:0; top:0; width:1920px; height:1080px; pointer-events:none;">
+      <p class="wm-abs wm-label" style="left:800px; top:262px;">실제 화면 (숫자 12,288개)</p>
+      <p class="wm-abs wm-label" style="left:1180px; top:262px;">z의 <span data-vae-count>32</span>개 중 15개</p>
+      <p class="wm-abs wm-label" style="left:1426px; top:262px;">복원 화면</p>
+      <div class="wm-abs wm-media" style="left:800px; top:310px; width:350px; height:350px;"><img class="wm-pixel" data-vae-orig alt="게임 화면 64×64" src="vendor/worldmodels/shots/car_61.png"></div>
+      <div class="wm-abs wm-vae-sliders" data-vae-sliders style="left:1180px; top:310px; width:216px; height:350px; pointer-events:auto;"></div>
+      <div class="wm-abs wm-media" style="left:1426px; top:310px; width:350px; height:350px;"><canvas data-vae-recon width="64" height="64" aria-label="z로 복원한 화면"></canvas></div>
+      <div class="wm-abs" data-vae-wait style="left:1426px; top:470px; width:350px; text-align:center;"></div>
+      <div class="wm-abs wm-controls" style="left:800px; top:700px; pointer-events:auto;">
+        <button class="wm-btn" type="button" data-vae-next>다른 화면</button>
+        <button class="wm-btn" type="button" data-vae-random>무작위 z</button>
+        <button class="wm-btn" type="button" data-vae-reset>정답 z</button>
+      </div>
+      <p class="wm-abs wm-note" style="left:800px; top:800px; margin-top:0;">복원 화면이 실제 화면과 같아지도록 V의 가중치를 학습</p>
+    </div>
+    <footer class="foot"><span>출처: 논문 웹판의 학습된 V (CC BY 4.0). 움직임은 무작위 z와 정답 z 사이를 연결한 설명용</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="M: RNN" aria-roledescription="슬라이드" aria-label="M의 RNN은 지금까지의 기억을 h에 담아 전달">
+    <h2 class="slide-title">M의 RNN은 지금까지의 기억을 h에 담아 전달</h2>
+    <div class="wm-abs" data-vmc="m" data-vmc-out style="left:144px; top:262px;"></div>
+    <div class="wm-abs wm-terms" data-until="1" style="left:800px; top:340px; width:976px;">
+      <p class="wm-lead">RNN</p>
+      <p class="wm-note"><b><em>R</em>ecurrent <em>N</em>eural <em>N</em>etwork</b> 순환 신경망<br>지금까지의 화면과 행동을 기억</p>
+      <p class="wm-lead">MDN</p>
+      <p class="wm-note"><b><em>M</em>ixture <em>D</em>ensity <em>N</em>etwork</b> 혼합 밀도 네트워크<br>다음 z의 여러 후보와 확률을 예측</p>
+    </div>
+    <svg class="wm-abs wm-rnn" data-step="1" style="left:800px; top:262px;" width="976" height="400" viewBox="0 0 976 400" role="img" aria-label="시간 세 칸으로 펼친 RNN. 칸마다 z와 행동 a가 RNN에 들어가고, 은닉 상태 h가 다음 칸으로 넘어간다. MDN이 h로 다음 z의 확률분포를 낸다."><defs><marker id="rnn-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="r-headfill"/></marker></defs><g><path class="r-line r-h" d="M20,251 H121" marker-end="url(#rnn-head)"/><text class="r-key" x="70" y="238" text-anchor="middle">h</text><text class="r-lab" x="200" y="384" text-anchor="middle">z<tspan class="r-sub">1</tspan>, a<tspan class="r-sub">1</tspan></text><path class="r-line" d="M200,350 V286" marker-end="url(#rnn-head)"/><rect class="r-box" x="125" y="222" width="150" height="58"/><text class="r-name" x="200" y="262" text-anchor="middle">RNN</text><path class="r-line r-h" d="M275,251 H401" marker-end="url(#rnn-head)"/><text class="r-key" x="338" y="238" text-anchor="middle">h</text><text class="r-lab" x="480" y="384" text-anchor="middle">z<tspan class="r-sub">2</tspan>, a<tspan class="r-sub">2</tspan></text><path class="r-line" d="M480,350 V286" marker-end="url(#rnn-head)"/><rect class="r-box" x="405" y="222" width="150" height="58"/><text class="r-name" x="480" y="262" text-anchor="middle">RNN</text><path class="r-line r-h" d="M555,251 H681" marker-end="url(#rnn-head)"/><text class="r-key" x="618" y="238" text-anchor="middle">h</text><text class="r-lab" x="760" y="384" text-anchor="middle">z<tspan class="r-sub">3</tspan>, a<tspan class="r-sub">3</tspan></text><path class="r-line" d="M760,350 V286" marker-end="url(#rnn-head)"/><rect class="r-box" x="685" y="222" width="150" height="58"/><text class="r-name" x="760" y="262" text-anchor="middle">RNN</text><path class="r-line r-h" d="M835,251 H960" marker-end="url(#rnn-head)"/><text class="r-key" x="898" y="238" text-anchor="middle">h</text></g><g data-step="2"><path class="r-line" d="M200,218 V182" marker-end="url(#rnn-head)"/><rect class="r-box" x="125" y="124" width="150" height="54"/><text class="r-name" x="200" y="162" text-anchor="middle">MDN</text><path class="r-line" d="M200,120 V104" marker-end="url(#rnn-head)"/><path class="r-mix" d="M125.0,96.0 L127.5,95.9 L130.0,95.8 L132.5,95.5 L135.0,94.9 L137.5,93.8 L140.0,92.1 L142.5,89.4 L145.0,85.5 L147.5,80.3 L150.0,73.9 L152.5,67.0 L155.0,60.2 L157.5,54.5 L160.0,50.9 L162.5,50.1 L165.0,52.1 L167.5,56.6 L170.0,62.8 L172.5,69.8 L175.0,76.5 L177.5,82.3 L180.0,86.6 L182.5,89.4 L185.0,90.5 L187.5,89.8 L190.0,87.5 L192.5,83.6 L195.0,78.7 L197.5,73.6 L200.0,69.1 L202.5,66.5 L205.0,66.2 L207.5,68.4 L210.0,72.5 L212.5,77.6 L215.0,82.5 L217.5,86.4 L220.0,88.6 L222.5,89.0 L225.0,87.4 L227.5,83.8 L230.0,78.7 L232.5,72.4 L235.0,66.0 L237.5,60.5 L240.0,56.9 L242.5,56.1 L245.0,58.1 L247.5,62.6 L250.0,68.6 L252.5,75.2 L255.0,81.3 L257.5,86.3 L260.0,90.1 L262.5,92.7 L265.0,94.3 L267.5,95.1 L270.0,95.6 L272.5,95.8 L275.0,95.9"/><line class="r-base" x1="125" y1="96" x2="275" y2="96"/><text class="r-lab" x="200" y="26" text-anchor="middle">z<tspan class="r-sub">2</tspan> 후보</text><path class="r-line" d="M480,218 V182" marker-end="url(#rnn-head)"/><rect class="r-box" x="405" y="124" width="150" height="54"/><text class="r-name" x="480" y="162" text-anchor="middle">MDN</text><path class="r-line" d="M480,120 V104" marker-end="url(#rnn-head)"/><path class="r-mix" d="M405.0,96.0 L407.5,95.9 L410.0,95.8 L412.5,95.5 L415.0,94.9 L417.5,93.8 L420.0,92.1 L422.5,89.4 L425.0,85.5 L427.5,80.3 L430.0,73.9 L432.5,67.0 L435.0,60.2 L437.5,54.5 L440.0,50.9 L442.5,50.1 L445.0,52.1 L447.5,56.6 L450.0,62.8 L452.5,69.8 L455.0,76.5 L457.5,82.3 L460.0,86.6 L462.5,89.4 L465.0,90.5 L467.5,89.8 L470.0,87.5 L472.5,83.6 L475.0,78.7 L477.5,73.6 L480.0,69.1 L482.5,66.5 L485.0,66.2 L487.5,68.4 L490.0,72.5 L492.5,77.6 L495.0,82.5 L497.5,86.4 L500.0,88.6 L502.5,89.0 L505.0,87.4 L507.5,83.8 L510.0,78.7 L512.5,72.4 L515.0,66.0 L517.5,60.5 L520.0,56.9 L522.5,56.1 L525.0,58.1 L527.5,62.6 L530.0,68.6 L532.5,75.2 L535.0,81.3 L537.5,86.3 L540.0,90.1 L542.5,92.7 L545.0,94.3 L547.5,95.1 L550.0,95.6 L552.5,95.8 L555.0,95.9"/><line class="r-base" x1="405" y1="96" x2="555" y2="96"/><text class="r-lab" x="480" y="26" text-anchor="middle">z<tspan class="r-sub">3</tspan> 후보</text><path class="r-line" d="M760,218 V182" marker-end="url(#rnn-head)"/><rect class="r-box" x="685" y="124" width="150" height="54"/><text class="r-name" x="760" y="162" text-anchor="middle">MDN</text><path class="r-line" d="M760,120 V104" marker-end="url(#rnn-head)"/><path class="r-mix" d="M685.0,96.0 L687.5,95.9 L690.0,95.8 L692.5,95.5 L695.0,94.9 L697.5,93.8 L700.0,92.1 L702.5,89.4 L705.0,85.5 L707.5,80.3 L710.0,73.9 L712.5,67.0 L715.0,60.2 L717.5,54.5 L720.0,50.9 L722.5,50.1 L725.0,52.1 L727.5,56.6 L730.0,62.8 L732.5,69.8 L735.0,76.5 L737.5,82.3 L740.0,86.6 L742.5,89.4 L745.0,90.5 L747.5,89.8 L750.0,87.5 L752.5,83.6 L755.0,78.7 L757.5,73.6 L760.0,69.1 L762.5,66.5 L765.0,66.2 L767.5,68.4 L770.0,72.5 L772.5,77.6 L775.0,82.5 L777.5,86.4 L780.0,88.6 L782.5,89.0 L785.0,87.4 L787.5,83.8 L790.0,78.7 L792.5,72.4 L795.0,66.0 L797.5,60.5 L800.0,56.9 L802.5,56.1 L805.0,58.1 L807.5,62.6 L810.0,68.6 L812.5,75.2 L815.0,81.3 L817.5,86.3 L820.0,90.1 L822.5,92.7 L825.0,94.3 L827.5,95.1 L830.0,95.6 L832.5,95.8 L835.0,95.9"/><line class="r-base" x1="685" y1="96" x2="835" y2="96"/><text class="r-lab" x="760" y="26" text-anchor="middle">z<tspan class="r-sub">4</tspan> 후보</text></g></svg>
+    <p class="wm-abs wm-note" data-step="1" style="left:800px; top:690px;"><b>RNN</b> 이전 h와 지금의 z, 행동 a로 새 h를 생성</p>
+    <p class="wm-abs wm-sub" data-step="1" style="left:800px; top:748px;">같은 RNN(LSTM 한 층, h 256개)을 시간순으로 펼친 구조</p>
+    <p class="wm-abs wm-note" data-step="2" style="left:800px; top:800px;"><b>MDN</b> h로 다음 z의 확률분포(가우시안 5개)를 출력</p>
+    <footer class="foot"><span>출처: Ha &amp; Schmidhuber 2018 그림 6, 부록 A.2를 다시 그림</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="M: Sketch-RNN" aria-roledescription="슬라이드" aria-label="M은 다음 z를 여러 후보로 예측">
+    <h2 class="slide-title">M은 다음 z를 여러 후보로 예측</h2>
+    <div class="wm-abs" data-vmc="m" style="left:144px; top:262px;"></div>
+    <p class="wm-abs wm-label" style="left:800px; top:262px;">예: 멈춘 그림의 다음 선을 여러 가지로 그리는 Sketch-RNN</p>
+    <div class="wm-abs wm-media" style="left:800px; top:310px; width:976px; height:483px;"><video src="media/wm/sketch_rnn_insect.mp4" muted loop playsinline preload="metadata" data-autoplay></video></div>
+    <p class="wm-abs wm-note" style="left:800px; top:812px;">Sketch-RNN도 같은 RNN + MDN 구조</p>
+    <footer class="foot"><span>출처: Ha &amp; Eck 2017 Sketch-RNN, Ha &amp; Schmidhuber 2018 2.2절, worldmodels.github.io (CC BY 4.0)</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="M: 꿈" aria-roledescription="슬라이드" aria-label="M의 예측을 연결해 만든 꿈">
+    <h2 class="slide-title">M의 예측을 연결해 만든 꿈</h2>
+    <div class="wm-abs" data-vmc="m" style="left:144px; top:262px;"></div>
+    <div class="wm-abs wm-dream" data-demo="dream-car" data-no-advance style="left:0; top:0; width:1920px; height:1080px; pointer-events:none;">
+      <div class="wm-abs wm-media" style="left:800px; top:280px; width:440px; height:440px;"><canvas aria-label="M이 만든 CarRacing 꿈"></canvas></div>
+      <div class="wm-abs" data-dream-wait style="left:800px; top:480px; width:440px; text-align:center;"></div>
+      <div class="wm-abs" style="left:1284px; top:290px; width:492px;">
+        <p class="wm-note">실제 게임이 아닌 영상</p>
+        <p class="wm-note">M이 예측한 z를<br>V로 복원해<br>연결한 화면</p>
+        <p class="wm-note">C가 이 <em>꿈</em>을<br>보고 운전</p>
+      </div>
+      <div class="wm-abs wm-controls" style="left:800px; top:756px; pointer-events:auto;">
+        <span class="wm-label">온도 τ</span>
+        <input class="wm-range" data-tau type="range" min="0.25" max="1.25" step="0.05" value="0.25" style="width:440px;" aria-label="온도 τ">
+        <span class="wm-tau" data-tau-out>0.25</span>
+      </div>
+      <p class="wm-abs wm-sub" style="left:800px; top:816px;">τ를 높이면 예측의 무작위성 증가</p>
+    </div>
+    <footer class="foot"><span>출처: 논문 웹판 데모의 학습된 V·M·C, worldmodels.github.io (CC BY 4.0)</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="C" data-steps="3" aria-roledescription="슬라이드" aria-label="C는 z와 h를 보고 행동을 선택">
+    <h2 class="slide-title">C는 z와 h를 보고 행동을 선택</h2>
+    <div class="wm-abs" data-vmc="c" style="left:144px; top:262px;"></div>
+    <div class="wm-abs wm-dream wm-cdrive" data-demo="dream-car" data-from="3" data-tau-fixed="0.25" data-no-advance style="left:0; top:0; width:1920px; height:1080px; pointer-events:none;">
+      <div class="wm-abs wm-c-eq" data-step="1" style="left:800px; top:280px;">
+        <svg class="wm-vs" width="490" height="440" viewBox="0 0 490 440" role="img" aria-label="지금 화면을 담은 z와 지금까지의 기억을 담은 h가 C로 들어가면 핸들, 가속, 브레이크 세 값이 나온다">
+          <defs><marker id="c-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-head"/></marker></defs>
+          <image href="vendor/worldmodels/shots/car_661.png" x="2" y="2" width="132" height="132"/><rect class="s-frame" x="2" y="2" width="132" height="132"/>
+          <text class="s-op s-accent" x="0" y="178">z</text><text class="s-lab" x="34" y="177">지금 화면</text>
+          <image href="vendor/worldmodels/shots/car_81.png" x="2" y="234" width="132" height="132"/><rect class="s-frame" x="2" y="234" width="132" height="132"/><image href="vendor/worldmodels/shots/car_441.png" x="38" y="246" width="132" height="132"/><rect class="s-frame" x="38" y="246" width="132" height="132"/><image href="vendor/worldmodels/shots/car_661.png" x="74" y="258" width="132" height="132"/><rect class="s-frame" x="74" y="258" width="132" height="132"/>
+          <text class="s-op s-accent" x="0" y="434">h</text><text class="s-lab" x="34" y="433">지금까지의 기억</text>
+          <path class="s-line" d="M146,68 L276,186" marker-end="url(#c-head)"/><path class="s-line" d="M218,324 L276,256" marker-end="url(#c-head)"/>
+          <rect class="s-box s-key" x="284" y="164" width="112" height="112"/><text class="s-eq" x="340" y="241" text-anchor="middle">C</text>
+          <g data-step="2"><path class="s-line" d="M406,186 L480,44" marker-end="url(#c-head)"/><path class="s-line" d="M406,220 H480" marker-end="url(#c-head)"/><path class="s-line" d="M406,254 L480,358" marker-end="url(#c-head)"/></g>
+        </svg>
+        <p class="wm-abs wm-lead" data-step="2" style="left:0; top:466px; margin:0; white-space:nowrap;">행동 = W·[z, h] + b</p>
+        <p class="wm-abs wm-sub" data-step="2" style="left:0; top:546px; white-space:nowrap;">z와 h에 가중치 W를 곱하고 편향 b를 더한 결과</p>
+      </div>
+      <div class="wm-c-run">
+        <div class="wm-abs wm-media" style="left:800px; top:280px; width:440px; height:440px;"><canvas aria-label="C가 운전하는 CarRacing 꿈"></canvas></div>
+        <svg class="wm-abs wm-steer" style="left:800px; top:280px;" width="440" height="440" viewBox="0 0 440 440" aria-hidden="true"><path data-steer-halo/><path data-steer/></svg>
+        <div class="wm-abs" data-dream-wait style="left:800px; top:480px; width:440px; text-align:center;"></div>
+        <p class="wm-abs wm-note" style="left:800px; top:756px; margin-top:0;">C가 선택한 <em>행동</em>을 M에 넣어 얻는 다음 화면</p>
+        <p class="wm-abs wm-sub" style="left:800px; top:820px;">화살표 방향은 핸들, 길이는 가속. 슬라이더를 잡은 동안 직접 운전</p>
+      </div>
+      <div class="wm-abs wm-acts" data-step="2" style="left:1300px; top:280px; width:476px; height:440px;">
+        <div class="wm-act is-mid">
+          <span class="wm-act-name">핸들</span><span class="wm-act-val" data-act-out>0.00</span><span class="wm-act-end">왼쪽</span><span class="wm-act-end">오른쪽</span>
+          <input class="wm-range" data-act="0" type="range" min="-1" max="1" step="0.01" value="0" tabindex="-1" aria-label="핸들">
+        </div>
+        <div class="wm-act">
+          <span class="wm-act-name">가속</span><span class="wm-act-val" data-act-out>0.00</span>
+          <input class="wm-range" data-act="1" type="range" min="0" max="1" step="0.01" value="0" tabindex="-1" aria-label="가속">
+        </div>
+        <div class="wm-act">
+          <span class="wm-act-name">브레이크</span><span class="wm-act-val" data-act-out>0.00</span>
+          <input class="wm-range" data-act="2" type="range" min="0" max="1" step="0.01" value="0" tabindex="-1" aria-label="브레이크">
+        </div>
+      </div>
+    </div>
+    <footer class="foot"><span>출처: Ha &amp; Schmidhuber 2018 2.3절, 웹판 데모의 학습된 V·M·C (CC BY 4.0). 행동값은 최근 0.3초 평균</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="VizDoom 꿈 학습" aria-roledescription="슬라이드" aria-label="C는 VizDoom을 꿈에서만 학습">
+    <h2 class="slide-title">C는 VizDoom을 꿈에서만 학습</h2>
+    <div class="wm-abs wm-dream" data-demo="dream-doom" data-no-advance style="left:0; top:0; width:1920px; height:1080px; pointer-events:none;">
+      <p class="wm-abs wm-label" style="left:144px; top:262px;">실제 게임</p>
+      <div class="wm-abs wm-media" style="left:144px; top:310px; width:520px; height:390px;"><video src="media/wm/doom_real_deploy.mp4" muted loop playsinline preload="metadata" data-autoplay></video></div>
+      <p class="wm-abs wm-label" style="left:712px; top:262px;">꿈 (M이 만든 게임)</p>
+      <div class="wm-abs wm-media" style="left:712px; top:310px; width:390px; height:390px; pointer-events:auto;"><canvas aria-label="M이 만든 VizDoom 꿈. 화면 왼쪽이나 오른쪽을 누르고 있으면 직접 조종"></canvas></div>
+      <div class="wm-abs" data-dream-wait style="left:712px; top:480px; width:390px; text-align:center;"></div>
+      <div class="wm-abs" style="left:1172px; top:300px; width:604px;">
+        <p class="wm-note"><b>과제</b> 화염구를 피해 생존</p>
+        <p class="wm-note"><b>통과</b> 100회 평균 750 스텝 이상</p>
+        <p class="wm-label wm-counter" style="margin-top:48px;">이번 판 <span data-steps-out>0</span> 스텝<span data-last hidden> · 직전 판 <span data-last-out></span> 스텝</span></p>
+        <p class="wm-sub" style="margin-top:12px;">꿈 화면 좌우를 눌러 직접 조종</p>
+      </div>
+      <div class="wm-abs wm-controls" style="left:144px; top:770px; pointer-events:auto;">
+        <span class="wm-label">온도 τ</span>
+        <input class="wm-range" data-tau type="range" min="0.5" max="3" step="0.05" value="1.15" style="width:480px;" aria-label="온도 τ">
+        <span class="wm-tau" data-tau-out>1.15</span>
+      </div>
+    </div>
+    <footer class="foot"><span>출처: Ha &amp; Schmidhuber 2018 4절, 논문 웹판 데모의 학습된 V·M·C, worldmodels.github.io (CC BY 4.0)</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="VizDoom 결과" aria-roledescription="슬라이드" aria-label="꿈에서 학습한 C의 실제 게임 통과">
+    <h2 class="slide-title">꿈에서 학습한 C의 실제 게임 통과</h2>
+    <div class="wm-abs" data-chart="tau" style="left:144px; top:262px;"></div>
+    <div class="wm-abs" data-step="1" style="left:1296px; top:262px; width:480px;">
+      <div class="wm-media" style="width:480px; height:480px;"><video src="media/wm/doom_adversarial.mp4" muted loop playsinline preload="metadata" data-autoplay></video></div>
+      <p class="wm-note" style="margin-top:20px;">꿈의 약점을 이용한 C<br><span class="wm-sub">화염구를 쏘지 않는 꿈속 괴물</span></p>
+    </div>
+    <footer class="foot"><span>출처: Ha &amp; Schmidhuber 2018 표 2, worldmodels.github.io (CC BY 4.0)</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="이후 흐름" aria-roledescription="슬라이드" aria-label="World Model이 다루는 세계의 확장">
+    <h2 class="slide-title">World Model이 다루는 세계의 확장</h2>
+    <div class="wm-abs wm-tl" data-demo="timeline" style="left:144px; top:262px; width:1632px; height:618px;">
+      <div class="wm-tl-item is-up" style="left:0px;">
+        <span class="wm-tl-year">2018</span>
+        <p class="wm-tl-text"><b>World Models</b><span>레이싱, 둠</span></p>
+        <video src="media/wm/timeline/worldmodels.mp4" muted loop playsinline preload="metadata" data-autoplay aria-label="World Models: 레이싱, 둠"></video>
+      </div>
+      <div class="wm-tl-item is-down" style="left:212px;">
+        <span class="wm-tl-year">2020</span>
+        <p class="wm-tl-text"><b>DreamerV2</b><span>Atari 게임 55종</span><a class="wm-tl-link" href="https://danijar.com/project/dreamerv2/" target="_blank" rel="noopener">공식 페이지</a></p>
+      </div>
+      <div class="wm-tl-item is-up" style="left:424px;">
+        <span class="wm-tl-year">2023</span>
+        <p class="wm-tl-text"><b>DreamerV3</b><span>마인크래프트</span><a class="wm-tl-link" href="https://danijar.com/project/dreamerv3/" target="_blank" rel="noopener">공식 페이지</a></p>
+      </div>
+      <div class="wm-tl-item is-down" style="left:636px;">
+        <span class="wm-tl-year">2024</span>
+        <p class="wm-tl-text"><b>Sora</b><span>글로 만드는 영상</span><a class="wm-tl-link" href="https://openai.com/index/video-generation-models-as-world-simulators/" target="_blank" rel="noopener">공식 페이지</a></p>
+      </div>
+      <div class="wm-tl-item is-up" style="left:848px;">
+        <span class="wm-tl-year">2025</span>
+        <p class="wm-tl-text"><b>V-JEPA 2</b><span>로봇 팔 조작</span><a class="wm-tl-link" href="https://ai.meta.com/vjepa/" target="_blank" rel="noopener">공식 페이지</a></p>
+      </div>
+      <div class="wm-tl-item is-down" style="left:1060px;">
+        <span class="wm-tl-year">2025</span>
+        <p class="wm-tl-text"><b>Genie 3</b><span>직접 조작하는 3D 세계</span><a class="wm-tl-link" href="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/" target="_blank" rel="noopener">공식 페이지</a></p>
+      </div>
+      <div class="wm-tl-item is-up" style="left:1272px;">
+        <span class="wm-tl-year">2025</span>
+        <p class="wm-tl-text"><b>Dreamer 4</b><span>꿈속 마인크래프트</span><a class="wm-tl-link" href="https://danijar.com/project/dreamer4/" target="_blank" rel="noopener">공식 페이지</a></p>
+      </div>
+    </div>
+    <footer class="foot"><span>영상: 논문 웹판 worldmodels.github.io (CC BY 4.0)</span><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="정리" data-steps="3" aria-roledescription="슬라이드" aria-label="World Model은 AI가 머릿속에 만든 세계">
+    <h2 class="slide-title">World Model은 AI가 머릿속에 만든 세계</h2>
+    <div class="wm-abs" data-demo="branch" style="left:144px; top:250px; width:1632px; height:490px;">
+      <div class="wm-core" style="left:0px;">
+        <p class="wm-core-head">압축</p>
+        <p class="wm-core-body">화면을 전부 담지 않고<br>핵심 정보만 저장</p>
+        <div class="wm-core-pair"><figure><img src="vendor/worldmodels/shots/car_81.png" alt="실제 게임 화면"><figcaption>실제 화면</figcaption></figure><svg width="56" height="20" viewBox="0 0 56 20" aria-hidden="true"><path d="M10,10 H36"/><polygon points="34,2 48,10 34,18"/></svg><figure><img src="media/wm/vae/recon.png" alt="압축한 뒤 복원한 화면"><figcaption>복원 화면</figcaption></figure></div>
+      </div>
+      <div class="wm-core" data-step="1" style="left:568px;">
+        <p class="wm-core-head">예측</p>
+        <p class="wm-core-body">실제 행동 전<br>다음 화면을 예측</p>
+        <div class="wm-core-pair"><figure><canvas data-branch="now" aria-label="지금 화면"></canvas><figcaption>지금</figcaption></figure><svg width="56" height="20" viewBox="0 0 56 20" aria-hidden="true"><path d="M10,10 H36"/><polygon points="34,2 48,10 34,18"/></svg><figure><canvas data-branch="1" aria-label="예측한 다음 화면"></canvas><figcaption>예측</figcaption></figure></div>
+      </div>
+      <div class="wm-core" data-step="2" style="left:1136px;">
+        <p class="wm-core-head">학습</p>
+        <p class="wm-core-body">꿈속에서 학습<br>실제 게임을 통과</p>
+        <div class="wm-core-pair"><figure><video src="media/wm/doom_dream.mp4" muted loop playsinline preload="metadata" data-autoplay aria-label="모델이 만든 꿈속 게임"></video><figcaption>꿈속 게임</figcaption></figure><svg width="56" height="20" viewBox="0 0 56 20" aria-hidden="true"><path d="M10,10 H36"/><polygon points="34,2 48,10 34,18"/></svg><figure><video src="media/wm/doom_real_deploy.mp4" muted loop playsinline preload="metadata" data-autoplay aria-label="실제 게임"></video><figcaption>실제 게임</figcaption></figure></div>
+      </div>
+    </div>
+    <p class="wm-abs wm-lead" data-step="3" style="left:144px; top:796px; margin:0;">그래서 AI는 <em>자기 꿈에서 학습 가능</em></p>
+    <footer class="foot"><span>출처: Ha &amp; Schmidhuber 2018, 화면은 논문의 학습된 모델 (worldmodels.github.io, CC BY 4.0)</span><span data-slide-no></span></footer>
+  </section>
+
+</main>
+<script src="slides/02-baseball/scene.js"></script>
+<script src="slides/02-baseball/baseball.js"></script>
+<script src="slides/wm/vae-maps.js"></script>
+  <script src="slides/wm/vae-num.js"></script>
+  <script src="slides/wm/shots-px.js"></script>
+<script src="slides/wm/wm.js"></script>
+<script src="deck.js"></script>
+<script src="public.js"></script>
+</body>
+</html>

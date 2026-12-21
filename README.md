@@ -75,6 +75,21 @@ toc: true
 
 독립된 줄의 그림은 가운데 정렬하고 설명을 붙인다. 줄 안 수식은 `$...$`, 독립 수식은 `$$...$$`로 쓴다. 코드 블록의 언어 뒤에 `{title="train.py"}`를 붙이면 파일 이름을 표시한다. 표와 각주는 일반 마크다운 문법을 쓴다. 인용 첫 줄의 `> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`은 메모, 팁, 주의가 된다. 본문 소제목은 `##`부터 시작한다.
 
+영상은 글 폴더에 넣고 `video`로 부른다. 소리 없이 반복 재생하며 둘을 나란히 놓을 수 있다.
+
+```markdown
+{{< video src="a.mp4" ratio="16 / 9" alt="영상 설명" caption="영상 아래 설명" >}}
+{{< video src="a.mp4" label="왼쪽 이름" src2="b.mp4" label2="오른쪽 이름" ratio="1 / 1" caption="영상 아래 설명" >}}
+```
+
+발표자료는 `static/slides/이름/`에 두고 글에서 `slides`로 연결한다.
+
+```markdown
+{{< slides url="/slides/world-models/" image="slides.png" title="발표자료 보기" note="19장" >}}
+```
+
+`static/slides/world-models/`는 발표용 원본에서 자동으로 만든 공개판이다. 여기서 직접 고치지 말고 원본을 고친 뒤 다시 만든다.
+
 연재 설명은 `content/series/연재-이름/_index.md`의 `description`에 적는다.
 
 ## 화면과 주소
@@ -90,6 +105,7 @@ toc: true
 | `/archives/` | 연도별 날짜, 글 제목과 태그 |
 | `/search/` | 브라우저에서 `index.json` 검색 |
 | `/index.xml` | 전체 글 RSS |
+| `/slides/이름/` | 전체 화면 발표자료 |
 | `/404.html` | 없는 주소 안내와 최근 글 |
 
 홈은 최대 1192px 폭의 3·2·1열 격자다. 분류와 분야 탭은 공개된 글이 있는 항목만 표시한다. 최근 글 12편과 앞선 주제에 표시한 글을 제외하고 세 편이 남는 태그만 최대 네 단락까지 표시한다. `예시`는 홈 주제에서 제외하고 태그 목록 맨 뒤에 표시한다. 두 편 이상인 연재는 홈 아래에도 표시한다.
@@ -107,6 +123,7 @@ toc: true
 | `layouts/home.html`, `layouts/page.html` | 홈과 글 화면 |
 | `layouts/section.html`, `layouts/taxonomy.html`, `layouts/term.html` | 글과 분류 목록 |
 | `layouts/_partials/` | 카드, 글 머리, 논문 정보, 목차, 연재와 탐색 |
+| `layouts/_shortcodes/` | 글 속 영상과 발표자료 카드 |
 | `layouts/_markup/` | 그림, 표, 인용, 코드와 수식 렌더링 |
 | `assets/css/main.css`, `assets/css/reading.css` | 공통 배치와 읽기 화면 |
 | `assets/js/site.js` | 테마, 메뉴, 복사와 목차 |

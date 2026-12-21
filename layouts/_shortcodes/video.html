@@ -1,0 +1,17 @@
+{{- /* 글 속 영상. 소리 없이 반복 재생한다. 하나: src, 둘을 나란히: src·label·src2·label2.
+  size="small" 이면 폭을 줄인다. ratio 는 화면 비율(예: "4 / 3"), alt 는 화면을 못 보는 사람을 위한 설명, caption 은 그림 아래 설명이다. */ -}}
+{{- $page := .Page }}
+{{- $ratio := .Get "ratio" | default "16 / 9" }}
+{{- $clips := slice (dict "src" (.Get "src") "label" (.Get "label")) }}
+{{- with .Get "src2" }}{{ $clips = $clips | append (dict "src" . "label" ($.Get "label2")) }}{{ end }}
+<figure class="clips{{ if gt (len $clips) 1 }} clips--pair{{ end }}{{ if eq (.Get "size") "small" }} clips--small{{ end }}">
+  {{- range $clips }}
+  {{- $file := $page.Resources.Get .src }}
+  {{- if not $file }}{{ errorf "영상 파일이 없습니다: %s (%s)" .src $page.Path }}{{ end }}
+  <div class="clip">
+    <video src="{{ $file.RelPermalink }}" style="aspect-ratio: {{ $ratio | safeCSS }}" aria-label="{{ .label | default ($.Get "alt") }}" autoplay muted loop playsinline controls preload="metadata"></video>
+    {{- with .label }}<p class="clip__label">{{ . }}</p>{{ end }}
+  </div>
+  {{- end }}
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

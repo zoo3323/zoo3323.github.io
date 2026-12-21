@@ -1,0 +1,159 @@
+/* World Models 세미나 덱: 1920×1080 무대를 창 크기에 맞춰 줄이고 늘린다 */
+
+@font-face { font-family: "Pretendard"; font-weight: 400; font-display: swap; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 500; font-display: swap; src: url("fonts/Pretendard-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-display: swap; src: url("fonts/Pretendard-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 800; font-display: swap; src: url("fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #1B2236;
+  --ink-2: #5B6475;
+  --accent: #2F6BEB;
+  --line: #C4CBD8;
+
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --margin-x: 144px;
+  --foot-y: 108px;
+
+  --fs-display: 163px;
+  --fs-title: 72px;
+  --fs-lead: 58px;
+  --fs-body: 40px;
+  --fs-meta: 31px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+body {
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+body.idle { cursor: none; }
+
+::selection { background: rgba(47, 107, 235, 0.18); color: var(--ink); }
+
+/* 무대: 고정 크기, 가운데 두고 비율 유지한 채 확대 */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  transform-origin: center center;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms var(--ease-out), visibility 0s linear 220ms;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 220ms var(--ease-out), visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.is-active { transition: none; }
+}
+
+/* 장 아래쪽: 가는 선 위에 출처·발표자·장 번호 */
+.foot {
+  position: absolute;
+  left: var(--margin-x);
+  right: var(--margin-x);
+  bottom: var(--foot-y);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 48px;
+  padding-top: 34px;
+  border-top: 2px solid var(--line);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+
+.foot b { font-weight: 700; color: var(--ink); }
+
+/* 넘길 때 바뀌는 장 번호만 고정폭 숫자 */
+[data-slide-no] { font-variant-numeric: tabular-nums; }
+
+/* 1장 표지 */
+.cover-head {
+  position: absolute;
+  left: var(--margin-x);
+  top: 300px;
+}
+
+.cover-title {
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.cover-rule {
+  width: 168px;
+  height: 10px;
+  margin: 53px 0 48px;
+  background: var(--accent);
+}
+
+.cover-question {
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* 속장 제목 (72px, 왼쪽 144px 선) */
+.slide-title {
+  position: absolute;
+  left: var(--margin-x);
+  right: var(--margin-x);
+  top: 112px;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* data-until="n" 은 n 번째로 넘기면 사라진다 */
+.slide [data-until] { transition: opacity 200ms ease-out; }
+.slide [data-until].is-past.is-past { opacity: 0; visibility: hidden; }
+/* 장 안 단계: data-step="n" 은 n 번째로 넘겼을 때 나타난다(deck.js 가 is-shown 을 붙임) */
+.slide [data-step] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms var(--ease-out), visibility 0s linear 260ms;
+}
+.slide [data-step].is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 260ms var(--ease-out), visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide [data-step], .slide [data-step].is-shown { transition: none; }
+}

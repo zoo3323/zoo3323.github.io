@@ -297,6 +297,21 @@ mark { color: inherit; background: var(--highlight); font-weight: 600; }
 .prose :is(img.diagram, .diagram > img, figure img[src$='.svg' i]) { width: 100%; background: var(--diagram); }
 .prose figcaption:not(.code__bar) { margin-top: 10px; text-align: center; color: var(--sub); font: .875rem/1.375rem var(--sans); }
 .prose :is(blockquote, .callout, li) > :is(figure, .table-wrap, pre, .highlight) { margin-block: 20px; }
+/* 글 속 영상: 하나 또는 나란히 둘 */
+.clips { display: grid; gap: 0 12px; }
+.clips--pair { grid-template-columns: 1fr 1fr; }
+.clip { min-width: 0; }
+.clips--small .clip { width: 100%; max-width: 400px; justify-self: center; }
+.clip video { display: block; width: 100%; height: auto; object-fit: cover; background: var(--surface); }
+.clip__label { margin-top: 8px; text-align: center; color: var(--ink); font: 600 .9375rem/1.375rem var(--sans); }
+.clips figcaption { grid-column: 1 / -1; }
+/* 발표자료 카드 */
+.prose .deck { display: flex; align-items: center; gap: 24px; padding: 16px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); text-decoration: none; }
+.prose .deck:hover { border-color: var(--sub); background: var(--surface); }
+.deck img { flex: none; width: 240px; height: auto; border: 1px solid var(--rule); }
+.deck__text { display: grid; gap: 6px; min-width: 0; font-family: var(--sans); }
+.deck__title { font-size: 1.1875rem; line-height: 1.625rem; font-weight: 700; }
+.deck__note { color: var(--sub); font-size: .9375rem; line-height: 1.4375rem; }
 
 /* 코드 */
 .prose :not(pre) > code { padding: 2px 4px; background: var(--inline-code); color: var(--ink); font: .9375rem/1.4 var(--mono); overflow-wrap: anywhere; }
@@ -427,6 +442,10 @@ mark { color: inherit; background: var(--highlight); font-weight: 600; }
   .prose > figure, .prose > figure + p, .prose > :is(.code, pre, .highlight), .prose > :is(.code, pre, .highlight) + p { margin-top: 32px; }
   .prose :is(h1, h2) + figure { margin-top: 12px; }
   .prose h3 + figure { margin-top: 10px; }
+  .prose .deck { gap: 14px; padding: 12px; }
+  .deck img { width: 128px; }
+  .deck__title { font-size: 1.0625rem; line-height: 1.4375rem; }
+  .deck__note { font-size: .875rem; line-height: 1.3125rem; }
   .prose > :first-child { margin-top: 0; }
   .prose pre { padding: 20px 16px; font-size: .8125rem; }
   .code__bar { padding-inline: 16px 10px; }

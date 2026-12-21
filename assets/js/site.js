@@ -300,4 +300,9 @@
     schedule();
   }
   initToc();
+
+  // 움직임 줄이기를 켠 기기에서는 글 속 영상을 멈춘 채로 둔다. 재생 단추로 직접 볼 수 있다.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.clip video').forEach((video) => { video.autoplay = false; video.pause(); });
+  }
 })();
