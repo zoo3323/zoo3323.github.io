@@ -17,7 +17,7 @@
     {{- with partial "summary-text.html" $p }}<p class="card__sum">{{ . }}</p>{{ end }}
     <p class="card__meta">
       {{- with site.Params.author }}<span class="card__by">{{ partial "avatar.html" (dict "size" "s") }}{{ . }}</span>{{ end }}
-      {{- partial "date.html" $p.Date }}<span>{{ $p.ReadingTime }}분</span>
+      {{- partial "date.html" $p.Date }}
     </p>
   </div>
 </li>

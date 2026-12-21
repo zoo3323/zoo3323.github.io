@@ -15,7 +15,6 @@
       "date" (.Date.Format "2006. 1. 2.")
       "summary" (partial "summary-text.html" .)
       "content" (partial "search-text.html" .)
-      "minutes" .ReadingTime
       "categories" $categories "paper" $paper
       "tags" $tags "series" $series) -}}
 {{- end -}}

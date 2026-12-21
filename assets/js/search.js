@@ -90,7 +90,6 @@
     const meta = element('p', 'item__meta');
     for (const category of p.categories || []) meta.append(element('span', '', category));
     meta.append(element('span', '', p.date));
-    if (p.minutes) meta.append(element('span', '', `${p.minutes}분`));
     const tags = element('span', 'item__tags');
     for (const tag of p.tags || []) tags.append(element('span', '', `#${tag}`));
     meta.append(tags);

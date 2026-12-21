@@ -6,5 +6,5 @@
   <h2 class="item__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
   {{- end }}
   {{- if .sum }}{{ with partial "summary-text.html" $p }}<p class="item__sum">{{ . }}</p>{{ end }}{{ end }}
-  <p class="item__meta">{{ partial "date.html" $p.Date }}<span>{{ $p.ReadingTime }}분</span></p>
+  <p class="item__meta">{{ partial "date.html" $p.Date }}</p>
 </li>

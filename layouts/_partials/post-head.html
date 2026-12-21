@@ -10,7 +10,7 @@
     {{ partial "avatar.html" (dict "size" "m") }}
     <p class="byline__text">
       <span class="byline__name">{{ site.Params.author }}</span>
-      <span class="post__meta"><span>{{ $p.ReadingTime }}분 분량</span>{{ partial "date.html" $p.Date }}{{ if .edited }}<span>수정 {{ partial "date.html" $p.Lastmod }}</span>{{ end }}</span>
+      <span class="post__meta">{{ partial "date.html" $p.Date }}{{ if .edited }}<span>수정 {{ partial "date.html" $p.Lastmod }}</span>{{ end }}</span>
     </p>
   </div>
   {{- partial "paper-info.html" $p }}
