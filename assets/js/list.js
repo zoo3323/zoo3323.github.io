@@ -17,7 +17,8 @@
   };
   let picked = new Set();
   let shown = location.pathname;
-  let turn = 0;
+  let turn = 0; // 거르기 차례
+  let visit = 0; // 탭 이동 차례
   let index;
 
   // 「+ 태그」를 눌러야 태그가 펼쳐진다. 접혀 있을 때는 고른 태그만 보인다.
@@ -69,7 +70,7 @@
     for (const part of rest) {
       for (const word of words) {
         for (let at = norm(part).indexOf(word); at >= 0; at = norm(part).indexOf(word, at + word.length)) {
-          const start = at < 24 ? 0 : at - 16;
+          const start = at < 40 ? 0 : part.lastIndexOf(' ', at - 12) + 1;
           const piece = part.slice(start, start + 90);
           if (!/[\\{}^]/.test(piece)) return (start ? '…' : '') + piece + (start + 90 < part.length ? '…' : '');
         }
@@ -137,7 +138,7 @@
 
   // 주소에 적힌 탭, 태그, 검색어대로 화면을 맞춘다.
   const sync = async () => {
-    const now = ++turn;
+    const now = ++visit;
     const path = location.pathname;
     const query = new URLSearchParams(location.search);
     if (input.value.trim() !== (query.get('q') || '')) input.value = query.get('q') || '';
@@ -148,14 +149,14 @@
     if (path !== shown) {
       try {
         const page = await load(path);
-        if (now !== turn) return;
+        if (now !== visit) return;
         keep(() => { body().replaceWith(document.importNode(page.querySelector('[data-tab-body]'), true)); spread(); });
         document.title = page.title;
         shown = path;
-      } catch { if (now === turn) location.reload(); return; }
+      } catch { if (now === visit) location.reload(); return; }
     }
     const known = new Set([...body().querySelectorAll('[data-tag]')].map((chip) => chip.dataset.tag));
-    picked = new Set(query.getAll('tag').filter((tag) => known.has(tag)));
+    picked = new Set(new URLSearchParams(location.search).getAll('tag').filter((tag) => known.has(tag)));
     await filter();
   };
   const go = (path, tags, q) => { history.pushState(null, '', address(path, tags, q)); return sync(); };
