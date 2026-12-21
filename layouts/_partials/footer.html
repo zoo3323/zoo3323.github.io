@@ -3,7 +3,7 @@
     <div class="foot__in">
       <div class="foot__about">
         <p class="foot__name"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></p>
-        <p>{{ site.Params.footerNote | default site.Params.description }}</p>
+        {{- with site.Params.footerNote }}<p>{{ . }}</p>{{ end }}
       </div>
       <nav class="foot__links" aria-label="하단 메뉴">
         <a href="{{ "posts/" | relURL }}">전체 글</a>

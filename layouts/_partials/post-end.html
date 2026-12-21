@@ -7,7 +7,6 @@
     <div>
       <p class="about__name">{{ site.Params.author }}</p>
       <p class="about__meta">작성 {{ partial "date.html" $p.Date }}{{ if .edited }} · 수정 {{ partial "date.html" $p.Lastmod }}{{ end }}</p>
-      <p class="about__desc">{{ site.Params.intro | default site.Params.description }}</p>
       <p class="about__meta"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a> · <a href="{{ "posts/" | relURL }}">글 {{ len .posts }}편 모두 보기</a></p>
     </div>
   </section>
