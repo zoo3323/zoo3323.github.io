@@ -46,13 +46,4 @@
     {{- end }}
   {{- end }}
 {{- end }}
-{{- $series := where site.Taxonomies.series.ByCount "Count" "ge" 2 }}
-{{- with $series }}
-<section class="shelf" aria-labelledby="series">
-  <div class="wrap wrap--wide">
-    <div class="shelf__head"><h2 id="series"><a href="{{ "series/" | relURL }}">연재</a></h2><a href="{{ "series/" | relURL }}">연재 전체 →</a></div>
-    {{- partial "series-rows.html" . }}
-  </div>
-</section>
-{{- end }}
 {{- end }}

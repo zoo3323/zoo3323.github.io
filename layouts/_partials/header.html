@@ -17,7 +17,6 @@
       <nav id="mobile-links" aria-label="모바일 메뉴">
         {{- range site.Menus.main }}
           <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ else if eq $page.Section .Identifier }} aria-current="location"{{ end }}>{{ .Name }}</a>
-          {{- if eq .Identifier "tags" }}<a href="{{ "series/" | relURL }}"{{ if eq $page.Section "series" }} aria-current="location"{{ end }}>연재</a>{{ end }}
         {{- end }}
         {{- with site.Params.portfolio }}<a href="{{ . }}">포트폴리오{{ partial "icon.html" "out" }}</a>{{ end }}
         {{- with site.Params.github }}<a href="{{ . }}" rel="me">GitHub{{ partial "icon.html" "out" }}</a>{{ end }}
