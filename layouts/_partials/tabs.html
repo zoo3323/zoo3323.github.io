@@ -2,13 +2,10 @@
 <nav class="tabs" aria-label="글 분류">
   <div class="wrap wrap--wide tabs__in">
     <a href="{{ "posts/" | relURL }}"{{ if and .IsSection (eq .Section "posts") }} aria-current="page"{{ end }}>전체 글</a>
-    {{- range $group := slice (dict "taxonomy" "categories" "names" (slice "논문 정리" "개념 정리")) }}
-      {{- $terms := index site.Taxonomies $group.taxonomy }}
-      {{- range $name := $group.names }}
-        {{- range $terms.ByCount }}
-          {{- if and (gt .Count 0) (eq .Page.LinkTitle $name) }}
+    {{- range $name := slice "Vision" "LLM" }}
+      {{- range site.Taxonomies.categories.ByCount }}
+        {{- if and (gt .Count 0) (eq .Page.LinkTitle $name) }}
     <a href="{{ .Page.RelPermalink }}"{{ if eq $current .Page.RelPermalink }} aria-current="page"{{ end }}>{{ $name }}</a>
-          {{- end }}
         {{- end }}
       {{- end }}
     {{- end }}

@@ -23,7 +23,7 @@ hugo server -D
 직접 그린 도식이 있으면 같은 폴더에 넣고 `cover`를 지정한다. 발행할 때 `draft`를 `false`로 바꾼다.
 
 ```yaml
-categories: ["논문 정리"]
+categories: ["Vision"]
 tags: ["자연어 처리", "트랜스포머", "어텐션"]
 paper:
   title: "논문 원제"
@@ -48,7 +48,7 @@ hugo new content posts/글-주소/index.md
 title: "글 제목"
 date: 2026-12-16T12:00:00+09:00
 draft: true
-categories: ["개념 정리"]
+categories: ["LLM"]
 series: ["연재 이름"]
 tags: ["머신러닝", "분류", "손실 함수"]
 summary: "목록에 표시할 한두 문장 요약"
@@ -58,7 +58,7 @@ toc: true
 ---
 ```
 
-- `categories`에는 `논문 정리` 또는 `개념 정리` 하나를 배열로 적는다.
+- `categories`에는 `Vision` 또는 `LLM` 하나를 배열로 적는다.
 - `tags`에는 분야와 개념을 적는다. 예시 글에는 첫 문단의 예시 안내와 `예시` 태그를 모두 둔다.
 - `series`에는 연재 이름을 배열로 적는다. 비우면 `[]`로 둔다. 연재 순서는 작성일이 빠른 순이다.
 - `summary`는 카드, 연재 목록, 검색과 메타 설명에 쓴다. 비우면 본문에서 가져온다.
@@ -105,7 +105,7 @@ toc: true
 | `/` | 배너, 소개, 분류 탭, 최근 글 최대 12편, 주제 |
 | `/posts/` | 최신순 카드와 18편 단위 쪽 이동 |
 | `/posts/글-주소/` | 글 머리, 논문 정보, 본문, 목차, 소개, 연재와 인접 글 |
-| `/categories/` | 논문 정리와 개념 정리 목록 |
+| `/categories/` | Vision과 LLM 목록 |
 | `/tags/` | 주제별 태그와 글 목록 |
 | `/series/` | 연재 이름, 편수와 시작 날짜 |
 | `/archives/` | 연도별 날짜, 글 제목과 태그 |

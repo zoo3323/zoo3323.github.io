@@ -2,7 +2,7 @@
 title: "Attention Is All You Need를 읽고 정리한 트랜스포머"
 date: 2026-12-16T15:00:00+09:00
 draft: false
-categories: ["논문 정리"]
+categories: ["LLM"]
 tags: ["자연어 처리", "딥러닝", "어텐션", "트랜스포머", "예시"]
 series: []
 summary: "트랜스포머의 어텐션 식에서 키 차원의 제곱근으로 나누는 이유를 살펴보고, 헤드별 차원과 번역 실험 결과를 정리한다."

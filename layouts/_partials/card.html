@@ -2,9 +2,7 @@
 {{- $kind := "" }}
 {{- with $p.GetTerms "categories" }}{{ $kind = (index . 0).LinkTitle }}{{ end }}
 {{- $publication := "" }}
-{{- if eq $kind "논문 정리" }}
-  {{- with $p.Params.paper }}{{ if .title }}{{ $publication = partial "paper-venue.html" . }}{{ end }}{{ end }}
-{{- end }}
+{{- with $p.Params.paper }}{{ if .title }}{{ $publication = partial "paper-venue.html" . }}{{ end }}{{ end }}
 <li class="card">
   <a class="card__media" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" (dict "page" $p "eager" .eager) }}</a>
   <div class="card__body">

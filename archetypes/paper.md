@@ -2,7 +2,7 @@
 title: '{{ replace (path.Base .File.Dir) "-" " " | title }}'
 date: '{{ .Date }}'
 draft: true
-categories: ["논문 정리"]
+categories: ["Vision"] # Vision 또는 LLM
 tags: []
 series: []
 summary: ""

@@ -2,7 +2,7 @@
 title: "Deep Residual Learning에서 잔차를 더하는 이유"
 date: 2026-12-16T14:00:00+09:00
 draft: false
-categories: ["논문 정리"]
+categories: ["Vision"]
 tags: ["컴퓨터 비전", "딥러닝", "이미지 분류", "ResNet", "잔차 연결", "예시"]
 series: []
 summary: "신경망을 더 깊게 쌓았을 때 훈련 오차까지 커지는 열화 문제를 살펴보고, ResNet의 잔차 연결을 작은 벡터로 계산한다."

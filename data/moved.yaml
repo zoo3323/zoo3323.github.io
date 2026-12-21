@@ -27,9 +27,13 @@ blog:
   - { from: "blog/tags/", to: "/tags/" }
   - { from: "blog/tags/예시/", to: "/tags/예시/" }
   - { from: "blog/tags/예시/page/1/", to: "/tags/예시/" }
-  - { from: "blog/tags/수식/", to: "/categories/개념-정리/" }
-  - { from: "blog/tags/수식/page/1/", to: "/categories/개념-정리/" }
-  - { from: "tags/수식/", to: "/categories/개념-정리/" }
-  - { from: "tags/수식/page/1/", to: "/categories/개념-정리/" }
+  - { from: "blog/tags/수식/", to: "/posts/" }
+  - { from: "blog/tags/수식/page/1/", to: "/posts/" }
+  - { from: "tags/수식/", to: "/posts/" }
+  - { from: "tags/수식/page/1/", to: "/posts/" }
   - { from: "blog/tags/머신러닝/", to: "/tags/머신러닝/" }
   - { from: "blog/tags/머신러닝/page/1/", to: "/tags/머신러닝/" }
+  - { from: "categories/논문-정리/", to: "/posts/" }
+  - { from: "categories/논문-정리/page/1/", to: "/posts/" }
+  - { from: "categories/개념-정리/", to: "/posts/" }
+  - { from: "categories/개념-정리/page/1/", to: "/posts/" }

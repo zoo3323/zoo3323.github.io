@@ -2,7 +2,7 @@
 title: "겹치는 검출 상자를 고르는 법, IoU와 NMS"
 date: 2026-12-12T14:00:00+09:00
 draft: false
-categories: ["개념 정리"]
+categories: ["Vision"]
 series: ["숫자로 보는 머신러닝"]
 tags: ["컴퓨터 비전", "객체 검출", "IoU", "NMS", "예시"]
 summary: "세 개의 검출 상자로 교집합과 합집합의 넓이를 구한다. NMS 임계값을 바꾸면 어떤 상자가 남는지도 비교한다."

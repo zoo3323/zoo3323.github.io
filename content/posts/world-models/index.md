@@ -2,7 +2,7 @@
 title: "AI는 자기 꿈에서 학습할 수 있을까? World Models 정리"
 date: 2026-12-21T12:30:00+09:00
 draft: false
-categories: ["논문 정리"]
+categories: ["Vision"]
 tags: ["머신러닝", "딥러닝", "강화 학습", "World Model", "VAE", "RNN"]
 series: []
 summary: "게임 화면을 압축하는 V와 다음 화면을 예측하는 M으로 꿈속 게임을 만든다. 그 안에서만 학습한 C가 실제 게임을 통과하는 과정을 정리한다."
