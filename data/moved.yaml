@@ -21,7 +21,7 @@ blog:
   - { from: "blog/page/1/", to: "/" }
   - { from: "blog/posts/", to: "/posts/" }
   - { from: "blog/posts/page/1/", to: "/posts/" }
-  - { from: "blog/posts/softmax-cross-entropy/", to: "/posts/softmax-cross-entropy/" }
+  - { from: "blog/posts/softmax-cross-entropy/", to: "/posts/" }
   - { from: "blog/archives/", to: "/archives/" }
   - { from: "blog/search/", to: "/search/" }
   - { from: "blog/tags/", to: "/tags/" }

@@ -41,7 +41,7 @@ paper:
 hugo new content posts/글-주소/index.md
 ```
 
-`content/posts/글-주소/index.md`에 글을 쓰고 같은 폴더에 그림을 넣는다. 공개 주소는 `/posts/글-주소/`다. `content/posts/softmax-cross-entropy/`에서 수식, 그림, 코드, 표와 각주 예시를 볼 수 있다.
+`content/posts/글-주소/index.md`에 글을 쓰고 같은 폴더에 그림을 넣는다. 공개 주소는 `/posts/글-주소/`다. `content/posts/scaled-dot-product-attention/`에서 수식, 그림, 코드, 표와 각주 예시를 볼 수 있다.
 
 ```yaml
 ---
