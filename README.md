@@ -140,7 +140,7 @@ toc: true
 | `data/moved.yaml` | 옛 주소와 이동할 주소 |
 | `.github/workflows/hugo.yml` | 빌드와 배포 |
 
-`params.intro`와 `params.footerNote`를 비우면 `params.description`을 쓴다. `params.now`는 값이 있을 때만 표시한다. Hugo 버전을 올릴 때 내장 KaTeX와 CSS 버전 및 무결성 값을 함께 확인한다. 현재 CSS는 0.18.4다.
+`params.intro`는 검색 엔진에 보이는 첫 화면 설명이고, `params.footerNote`는 값이 있을 때만 맨 아래에 표시한다. `params.now`는 값이 있을 때만 표시한다. Hugo 버전을 올릴 때 내장 KaTeX와 CSS 버전 및 무결성 값을 함께 확인한다. 현재 CSS는 0.18.4다.
 
 ## 옛 주소와 배포
 

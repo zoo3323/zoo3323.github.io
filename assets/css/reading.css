@@ -14,7 +14,6 @@
 
   .brand { letter-spacing: -.045em; }
   .pub__name { font-weight: 500; letter-spacing: -.035em; }
-  .pub__tag { letter-spacing: -.015em; }
   .pub__meta, .card__meta, .post__meta { font-variant-numeric: normal; }
   .tabs a, .nav a { letter-spacing: -.012em; }
   .shelf__head h2 { font-weight: 600; letter-spacing: -.02em; }
@@ -36,11 +35,11 @@
   .thumb__s { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #626262; font-size: .8125rem; line-height: 1.125rem; font-weight: 500; }
   .thumb__t { max-width: 100%; font-size: 1.5rem; line-height: 1.875rem; font-weight: 700; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
   .card__body { padding-top: 15px; }
-  .card__kind { margin-bottom: 4px; font-size: .8125rem; line-height: 1.125rem; }
+  .card__kind { margin-bottom: 4px; line-height: 1.125rem; }
   .card__title, .item__title { font-weight: 600; letter-spacing: -.025em; word-break: keep-all; overflow-wrap: anywhere; }
   .card__title a { text-wrap: pretty; }
   .card__sum, .item__sum { letter-spacing: -.012em; }
-  .card__sum { margin-top: 8px; line-height: 1.375rem; word-break: keep-all; overflow-wrap: anywhere; }
+  .card__sum { margin-top: 6px; line-height: 1.25rem; word-break: keep-all; overflow-wrap: anywhere; }
   .card__meta { margin-top: 12px; }
   .card__title a:focus-visible { outline-offset: 3px; }
   .compact a, .rows a { word-break: keep-all; overflow-wrap: anywhere; }
@@ -109,7 +108,6 @@
   .thumb--type { padding: 18px 22px; gap: 8px; }
   .thumb__t { font-size: 1.3125rem; line-height: 1.625rem; }
   .card__title { font-weight: 600; letter-spacing: -.03em; }
-  .card__sum { margin-top: 8px; line-height: 1.4375rem; }
   .card__meta { margin-top: 12px; }
   .card__title a, .post__title { text-wrap: balance; }
   .shelf--topic .shelf__head { margin-bottom: 20px; }
