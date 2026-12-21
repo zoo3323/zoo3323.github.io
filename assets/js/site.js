@@ -301,6 +301,21 @@
   }
   initToc();
 
+  // 「글 고치기」는 글쓴이의 브라우저에서만 보인다. 주소 끝에 ?edit=1 을 붙여 한 번 열면 켜지고 ?edit=0 이면 꺼진다.
+  // 보이기만 할 뿐이고, 실제로 고치려면 GitHub 로그인과 저장소 권한이 필요하다.
+  try {
+    const editKey = 'joo-study:edit';
+    const url = new URL(location.href);
+    const wanted = url.searchParams.get('edit');
+    if (wanted === '1') localStorage.setItem(editKey, '1');
+    if (wanted === '0') localStorage.removeItem(editKey);
+    if (wanted !== null) {
+      url.searchParams.delete('edit');
+      history.replaceState(null, '', url);
+    }
+    if (localStorage.getItem(editKey) === '1') document.querySelectorAll('[data-edit-link]').forEach((link) => { link.hidden = false; });
+  } catch {}
+
   // 움직임 줄이기를 켠 기기에서는 글 속 영상을 멈춘 채로 둔다. 재생 단추로 직접 볼 수 있다.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('.clip video').forEach((video) => { video.autoplay = false; video.pause(); });

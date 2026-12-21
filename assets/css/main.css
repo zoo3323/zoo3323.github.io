@@ -241,6 +241,8 @@ mark { color: inherit; background: var(--highlight); font-weight: 600; }
 .actbar a, .actbar__btn, .copy { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; text-decoration: none; }
 .actbar a:hover, .actbar__btn:hover, .copy:hover { color: var(--ink); text-decoration: underline; }
 .actbar .ico { width: 16px; height: 16px; }
+.actbar__edit { margin-left: auto; margin-right: 12px; }
+.actbar [hidden] { display: none; }
 [data-copy-url] { display: none; }
 [data-copy-url][data-ready] { display: inline-flex; }
 
