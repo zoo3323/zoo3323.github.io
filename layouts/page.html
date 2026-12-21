@@ -7,12 +7,8 @@
   {{- $outline := .TableOfContents }}
   {{- if ge (len (findRE `<a\s+href="#[^"]+"` $outline)) 3 }}{{ $toc = $outline }}{{ end }}
 {{- end }}
-{{- partial "publication-bar.html" . }}
+{{- partial "tabs.html" . }}
 <div class="read wrap wrap--wide">
-  <aside class="read__side" aria-label="블로그 소개">
-    <a href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 첫 화면">{{ partial "logo.html" 38 }}</a>
-    <p><a href="{{ "posts/" | relURL }}">글 {{ len $posts }}편 모두 보기</a></p>
-  </aside>
   <article class="post" aria-labelledby="post-title">
     {{- partial "post-head.html" $context }}
     {{- partial "actbar.html" . }}

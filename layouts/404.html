@@ -11,7 +11,7 @@
     <ul class="items">{{ range . }}{{ partial "post-item.html" (dict "page" . "sum" false "h" "h3") }}{{ end }}</ul>
   </section>
   {{- end }}
-  {{- partial "list-end.html" (slice (dict "url" site.Home.RelPermalink "name" "첫 화면") (dict "url" ("search/" | relURL) "name" "검색") (dict "url" ("archives/" | relURL) "name" "보관함")) }}
+  {{- partial "list-end.html" (slice (dict "url" site.Home.RelPermalink "name" "첫 화면") (dict "url" ("search/" | relURL) "name" "검색")) }}
 </div>
 <script>
 (() => {

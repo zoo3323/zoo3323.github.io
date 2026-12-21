@@ -1,5 +1,6 @@
 {{- define "main" }}
 {{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- partial "tabs.html" . }}
 <div class="wrap">
   {{- partial "page-head.html" (dict "title" .Title "desc" .Description "count" (len $posts) "unit" "편" "label" "검색 대상") }}
   <form class="find" role="search" aria-label="글 검색" action="{{ .RelPermalink }}" method="get" data-search>
@@ -7,7 +8,7 @@
     <input id="q" name="q" type="search" placeholder="검색어를 입력하세요" autocomplete="off" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-note">
     <button type="submit">찾기</button>
   </form>
-  <noscript><p class="empty">검색에는 자바스크립트가 필요합니다. <a href="{{ "archives/" | relURL }}">보관함</a>에서 모든 글을 볼 수 있습니다.</p></noscript>
+  <noscript><p class="empty">검색에는 자바스크립트가 필요합니다. <a href="{{ "posts/" | relURL }}">전체 글</a>에서 모든 글을 볼 수 있습니다.</p></noscript>
   <p class="search-note" id="search-note" data-search-note role="status" aria-live="polite" aria-atomic="true"></p>
   <ul class="items" id="search-results" data-search-results aria-label="검색 결과"></ul>
   {{- with site.Taxonomies.tags }}

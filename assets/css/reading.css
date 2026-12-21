@@ -15,7 +15,7 @@
   .brand { letter-spacing: -.045em; }
   .pub__name { font-weight: 500; letter-spacing: -.035em; }
   .pub__meta, .post__meta { font-variant-numeric: normal; }
-  .tabs a, .nav a { letter-spacing: -.012em; }
+  .tabs a { letter-spacing: -.012em; }
   .shelf__head h2 { font-weight: 600; letter-spacing: -.02em; }
   .shelf--topic .shelf__head { margin-bottom: 22px; }
   .shelf__head > a, .more a { text-decoration: none; }

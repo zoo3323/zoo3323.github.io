@@ -1,5 +1,5 @@
 {{- define "main" }}
-{{- if eq .Data.Plural "categories" }}
+{{- if ne .Data.Plural "series" }}
 {{- partial "front.html" . }}
 <div data-tab-body>
   <section class="shelf wrap wrap--wide" aria-labelledby="list">
@@ -8,26 +8,12 @@
   </section>
 </div>
 {{- else }}
-{{- $series := eq .Data.Plural "series" }}
-{{- $label := index (dict "series" "연재" "tags" "태그") .Data.Plural | default "분류" }}
-{{- $pages := .Pages.ByDate }}
-{{- $newest := $pages.Reverse }}
-{{- $parent := dict "url" .Parent.RelPermalink "name" (printf "%s 전체" $label) }}
-{{- if not $series }}{{ partial "tabs.html" . }}{{ end }}
-<div class="wrap{{ if not $series }} wrap--wide{{ end }}">
-  {{- partial "page-head.html" (dict "title" .LinkTitle "desc" .Description "count" (len $pages) "unit" "편" "pages" $newest "back" $parent) }}
-  {{- if not $pages }}
-  <p class="empty">아직 이곳에 등록된 글이 없습니다.</p>
-  {{- else if $series }}
+{{- partial "tabs.html" . }}
+<div class="wrap">
+  {{- partial "page-head.html" (dict "title" .LinkTitle "desc" .Description "count" (len .Pages) "unit" "편") }}
   <ol class="items items--series" aria-label="연재 순서">
-    {{- range $pages }}{{ partial "post-item.html" (dict "page" . "sum" true "h" "h2") }}{{ end }}
+    {{- range .Pages.ByDate }}{{ partial "post-item.html" (dict "page" . "sum" true "h" "h2") }}{{ end }}
   </ol>
-  {{- else }}
-    {{- partial "cards.html" (dict "pages" $newest "h" "h2" "eager" true) }}
-  {{- end }}
-  {{- $links := slice $parent (dict "url" ("posts/" | relURL) "name" "모든 글") }}
-  {{- with .OutputFormats.Get "rss" }}{{ $links = $links | append (dict "url" .RelPermalink "name" (printf "이 %s 구독(RSS)" $label)) }}{{ end }}
-  {{- partial "list-end.html" $links }}
 </div>
 {{- end }}
 {{- end }}

@@ -6,13 +6,7 @@
         {{- with site.Params.footerNote }}<p>{{ . }}</p>{{ end }}
       </div>
       <nav class="foot__links" aria-label="하단 메뉴">
-        <a href="{{ "posts/" | relURL }}">전체 글</a>
-        <a href="{{ "categories/" | relURL }}">분류</a>
         <a href="{{ "tags/" | relURL }}">태그</a>
-        <a href="{{ "archives/" | relURL }}">보관함</a>
-        <a href="{{ "search/" | relURL }}">검색</a>
-        {{- with site.Params.portfolio }}<a href="{{ . }}">포트폴리오</a>{{ end }}
-        {{- with site.Params.github }}<a href="{{ . }}" rel="me">GitHub</a>{{ end }}
         {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">새 글 구독(RSS)</a>{{ end }}
         {{- $js := resources.Get "js/edit.js" | minify | fingerprint }}
         {{- $css := resources.Get "css/edit.css" | minify | fingerprint }}

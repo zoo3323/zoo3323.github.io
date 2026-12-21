@@ -1,41 +1,14 @@
 {{- define "main" }}
-{{- $series := eq .Data.Plural "series" }}
-{{- $category := eq .Data.Plural "categories" }}
 {{- $terms := .Data.Terms.ByCount }}
-{{- $title := .Title }}
-{{- if $category }}{{ $title = "분류" }}{{ end }}
-{{- $regular := slice }}
-{{- $examples := slice }}
-{{- range $terms }}
-  {{- if and (eq $.Data.Plural "tags") (eq .Page.LinkTitle "예시") }}
-    {{- $examples = $examples | append . }}
-  {{- else }}
-    {{- $regular = $regular | append . }}
-  {{- end }}
-{{- end }}
-{{- $ordered := $regular }}
-{{- range $examples }}{{ $ordered = $ordered | append . }}{{ end }}
-<div class="wrap">
-  {{- partial "page-head.html" (dict "title" $title "desc" .Description "count" (len $terms) "label" $title "unit" "개") }}
-  {{- if $terms }}
-    {{- if $series }}
+{{- partial "front.html" . }}
+<div data-tab-body>
+  <section class="shelf wrap wrap--wide" aria-labelledby="list">
+    <h2 class="vh" id="list">{{ .Title }}</h2>
+    {{- if eq .Data.Plural "series" }}
       {{- partial "series-rows.html" $terms }}
     {{- else }}
-      {{- if not $category }}{{ partial "tag-cloud.html" $ordered }}{{ end }}
-      {{- range $i, $term := $ordered }}
-  <section class="group" aria-labelledby="term-{{ $i }}">
-    <h2 class="group__name" id="term-{{ $i }}"><a href="{{ $term.Page.RelPermalink }}">{{ $term.Page.LinkTitle }}</a> <small>{{ $term.Count }}편</small></h2>
-    <ul class="compact compact--date">
-      {{- range $term.Pages.ByDate.Reverse }}
-      <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-      {{- end }}
-    </ul>
-  </section>
-      {{- end }}
+      {{- partial "tag-cloud.html" $terms }}
     {{- end }}
-  {{- else }}
-  <p class="empty">{{ if $series }}아직 등록된 연재가 없습니다.{{ else if $category }}아직 분류한 글이 없습니다.{{ else }}아직 사용한 태그가 없습니다.{{ end }}</p>
-  {{- end }}
-  {{- partial "list-end.html" (slice (dict "url" ("posts/" | relURL) "name" "모든 글") (dict "url" ("archives/" | relURL) "name" "보관함") (dict "url" ("search/" | relURL) "name" "검색")) }}
+  </section>
 </div>
 {{- end }}

@@ -1,25 +1,7 @@
-{{- $page := . }}
 <header class="top">
   <div class="top__in">
     <a class="brand" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a>
     {{ partial "header-search.html" . }}
-    <nav class="nav" aria-label="주 메뉴">
-      {{- range site.Menus.main }}
-        {{- $current := $page.IsMenuCurrent "main" . }}
-        {{- $parent := or ($page.HasMenuCurrent "main" .) (and (ne $page.Section "") (eq $page.Section .Identifier)) (and (eq .Identifier "tags") (eq $page.Section "series")) }}
-        <a href="{{ .URL }}"{{ if $current }} aria-current="page"{{ else if $parent }} aria-current="location"{{ end }}>{{ .Name }}</a>
-      {{- end }}
-    </nav>
     {{ partial "theme-control.html" . }}
-    <details class="mobile-nav" data-menu>
-      <summary class="icon-btn" aria-controls="mobile-links"><span class="vh">메뉴</span>{{ partial "icon.html" "menu" }}{{ partial "icon.html" "close" }}</summary>
-      <nav id="mobile-links" aria-label="모바일 메뉴">
-        {{- range site.Menus.main }}
-          <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ else if eq $page.Section .Identifier }} aria-current="location"{{ end }}>{{ .Name }}</a>
-        {{- end }}
-        {{- with site.Params.portfolio }}<a href="{{ . }}">포트폴리오{{ partial "icon.html" "out" }}</a>{{ end }}
-        {{- with site.Params.github }}<a href="{{ . }}" rel="me">GitHub{{ partial "icon.html" "out" }}</a>{{ end }}
-      </nav>
-    </details>
   </div>
 </header>

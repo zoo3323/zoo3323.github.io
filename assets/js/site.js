@@ -3,8 +3,7 @@
   const root = document.documentElement;
   const key = 'joo-study:theme';
   const theme = document.querySelector('[data-theme-control]');
-  const menu = document.querySelector('[data-menu]');
-  const disclosures = [theme, menu].filter(Boolean);
+  const disclosures = [theme].filter(Boolean);
 
   // 저장하지 않은 경우 CSS의 color-scheme이 기기 설정을 따른다.
   if (theme) {
@@ -74,9 +73,6 @@
       event.preventDefault();
     }
   });
-  if (menu) {
-    window.matchMedia('(max-width: 679px)').addEventListener('change', () => { menu.open = false; });
-  }
 
   // 복사 결과는 실제 단추 안에서 읽어 준다.
   function bindCopy(button, label, getText) {
@@ -314,11 +310,11 @@
       }).catch((error) => { pages.delete(path); throw error; }));
       return pages.get(path);
     };
-    const mark = (links, on) => links.forEach((link, i) => { if (on(link, i)) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
+    const mark = (on) => tabs.forEach((link) => { if (on(link)) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
     const show = async (path) => {
       shown = path;
       const [name] = path.split('?');
-      mark(tabs, (tab) => tab.pathname === (name === '/' ? tabs[0].pathname : name));
+      mark((tab) => tab.pathname === (name === '/' ? tabs[0].pathname : name));
       try {
         const page = await load(path);
         if (shown !== path) return;
@@ -329,8 +325,6 @@
         if (lack > 0) body.style.minHeight = `${body.offsetHeight + lack}px`;
         scrollTo({ top, behavior: 'instant' });
         document.title = page.title;
-        const menu = page.querySelectorAll('.nav a, #mobile-links a');
-        mark([...document.querySelectorAll('.nav a, #mobile-links a')], (link, i) => menu[i]?.hasAttribute('aria-current'));
       } catch { location.href = path; }
     };
     tabs.forEach((tab) => tab.addEventListener('click', (event) => {
