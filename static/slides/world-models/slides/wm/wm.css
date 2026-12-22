@@ -385,6 +385,15 @@
 .wm-vmc .v-edge { fill: none; stroke: var(--ink); stroke-width: 3; }
 .wm-vmc .v-z { fill: var(--accent); }
 .wm-vmc .v-ztext { font-size: var(--fs-body); font-weight: 800; fill: var(--paper); }
+/* V 를 확대한 화면이라는 표시: 작은 V·M·C, 네 모서리 꺾쇠, 작은 V 에서 꺾쇠로 펼친 선 */
+.wm-vmc .v-corner { fill: none; stroke: var(--accent); stroke-width: 5; }
+.wm-vmc .v-fan { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1; }
+.wm-vmc .v-mini { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.wm-vmc .v-mini-key { stroke: var(--accent); stroke-width: 3.5; }
+.wm-vmc .v-mini-line { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+.wm-vmc .v-mini-letter { font-size: 20px; font-weight: 800; fill: var(--ink); }
+.wm-vmc .v-mini-v { font-size: 24px; fill: var(--accent); }
+.wm-vmc .v-mini-dim { opacity: 0.3; }
 .is-joining > :not(.slide-title):not(.foot):not([data-vmc]) { opacity: 0 !important; transition: none !important; }
 .is-joined > :not(.slide-title):not(.foot):not([data-vmc]) { animation: wm-join 300ms var(--ease-out); }
 @keyframes wm-join { from { opacity: 0; } }

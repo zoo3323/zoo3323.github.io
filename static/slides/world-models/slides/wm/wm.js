@@ -449,7 +449,6 @@
 
     // ----- V 안의 VAE 구조 (같은 자리, 위에서 아래로) -----
     const CX = 340, vae = h("g", {}, all), rows = {};
-    h("text", { x: W - 18, y: 42, "text-anchor": "end", class: "v-key", text: "VAE (V)" }, vae);
     const row = (key, y, label, sub) => {
       const g = rows[key] = h("g", { class: "v-group" }, vae);
       h("text", { x: 24, y, class: sub ? "v-name-sub" : "v-name", text: label }, g);
@@ -479,6 +478,24 @@
       });
     }
 
+    // 확대한 화면이라는 표시: 오른쪽 위 작은 V·M·C 에서 V 만 파랑, 그 V 에서 VAE 구조의 네 모서리 꺾쇠로 선 두 개
+    // (줄을 감싸는 상자는 사용자가 뺐으므로 테두리 대신 모서리만 둔다)
+    const mark = h("g", { class: "v-mark" }, svg), MX = 545;
+    const L = 8, R = 456, T = -2, B = 552, K = 30;
+    [[L, T, 1, 1], [R, T, -1, 1], [L, B, 1, -1], [R, B, -1, -1]].forEach(([x, y, sx, sy]) =>
+      h("path", { d: `M${x + sx * K},${y} H${x} V${y + sy * K}`, class: "v-corner" }, mark));
+    const fans = [`M${MX - 28},62 L${R},${T}`, `M${MX - 17},96 L${R},${B}`].map((d) => h("path", { d, class: "v-fan", pathLength: 1 }, mark));
+    const mini = h("g", { class: "v-mini-dim" }, mark);
+    h("image", { href: VENDOR + "shots/car_81.png", x: MX - 18, y: 14, width: 36, height: 36, class: "v-shot" }, mini);
+    [[50, 62], [96, 110], [138, 150]].forEach(([a, b]) => h("path", { d: `M${MX},${a} V${b}`, class: "v-mini-line" }, mini));
+    ["M", "C"].forEach((t, i) => {
+      h("rect", { x: MX - 16, y: 110 + i * 40, width: 32, height: 28, class: "v-mini" }, mini);
+      h("text", { x: MX, y: 131 + i * 40, "text-anchor": "middle", class: "v-mini-letter", text: t }, mini);
+    });
+    h("polygon", { points: `${MX - 28},62 ${MX + 28},62 ${MX + 17},96 ${MX - 17},96`, class: "v-mini v-mini-key" }, mark);
+    h("text", { x: MX, y: 87, "text-anchor": "middle", class: "v-mini-letter v-mini-v", text: "V" }, mark);
+    h("text", { x: MX, y: 0, "text-anchor": "middle", class: "v-key", text: "V 확대" }, mark);
+
     // 확대: 첫 칸의 V 상자(240, 150)가 그림 한가운데로 오며 6배. VAE 구조는 그 상자 안에 작게 들어 있다
     const SM = 6, FX = (SM * 240 - W / 2) / (SM - 1), FY = (SM * 150 - H / 2) / (SM - 1);
     h("rect", { width: W, height: H }, h("clipPath", { id: head + "-clip" }, svg));
@@ -490,6 +507,8 @@
       scale(vmc, k); scale(vae, k / SM);
       vmc.style.opacity = 1 - part(p, 0.5, 0.35); vae.style.opacity = part(p, 0.4, 0.45);
       vmc.style.display = p >= 1 ? "none" : ""; vae.style.display = p <= 0 ? "none" : "";
+      mark.style.display = p <= 0 ? "none" : ""; mark.style.opacity = part(p, 0.7, 0.2);
+      fans.forEach((f) => f.style.strokeDashoffset = 1 - part(p, 0.8, 0.2));
       if (p > 0 && p < 1) all.setAttribute("clip-path", `url(#${head}-clip)`); else all.removeAttribute("clip-path");
     }
     const tween = (p) => moves.forEach((m) => {
