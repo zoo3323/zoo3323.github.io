@@ -393,6 +393,7 @@
   // data-vae="단계별 강조" 가 있으면 V 를 확대한 VAE 구조를 보인다: enc, z, dec, out, tune(z 를 바꾸며 복원을 봄)
   // 7장에서 오면 큰 세 칸 → 왼쪽 흐름도 → V 확대, V 장에서 data-vmc-out 장으로 가면 다시 축소
   let left = { view: "", key: "", t: -1e9 };   // 방금 떠난 장의 왼쪽 그림
+  const VAE_DX = 100;                           // VAE 구조를 오른쪽으로 민 거리. 왼쪽 빈자리에 작은 V·M·C 를 둔다
   function mountVmc(host) {
     const W = 580, H = 556, COLS = [240, 377, 514];
     const head = "vmc-head-" + (mountVmc.count = (mountVmc.count || 0) + 1);   // 숨은 장의 정의를 빌려 쓰면 화살촉이 사라진다
@@ -448,10 +449,10 @@
     if (!keys && !("vmcOut" in host.dataset)) return;
 
     // ----- V 안의 VAE 구조 (같은 자리, 위에서 아래로) -----
-    const CX = 340, vae = h("g", {}, all), rows = {};
+    const CX = 340 + VAE_DX, vae = h("g", {}, all), rows = {};
     const row = (key, y, label, sub) => {
       const g = rows[key] = h("g", { class: "v-group" }, vae);
-      h("text", { x: 24, y, class: sub ? "v-name-sub" : "v-name", text: label }, g);
+      h("text", { x: 24 + VAE_DX, y, class: sub ? "v-name-sub" : "v-name", text: label }, g);
       return g;
     };
     const pic = (g, href, y) => {
@@ -478,13 +479,13 @@
       });
     }
 
-    // 확대한 화면이라는 표시: 오른쪽 위 작은 V·M·C 에서 V 만 파랑, 그 V 에서 VAE 구조의 네 모서리 꺾쇠로 선 두 개
+    // 확대한 화면이라는 표시: 왼쪽 위 작은 V·M·C 에서 V 만 파랑, 그 V 에서 VAE 구조의 네 모서리 꺾쇠로 선 두 개
     // (줄을 감싸는 상자는 사용자가 뺐으므로 테두리 대신 모서리만 둔다)
-    const mark = h("g", { class: "v-mark" }, svg), MX = 545;
-    const L = 8, R = 456, T = -2, B = 552, K = 30;
+    const mark = h("g", { class: "v-mark" }, svg), MX = 28;
+    const L = 8 + VAE_DX, R = 456 + VAE_DX, T = -2, B = 552, K = 30;
     [[L, T, 1, 1], [R, T, -1, 1], [L, B, 1, -1], [R, B, -1, -1]].forEach(([x, y, sx, sy]) =>
       h("path", { d: `M${x + sx * K},${y} H${x} V${y + sy * K}`, class: "v-corner" }, mark));
-    const fans = [`M${MX - 28},62 L${R},${T}`, `M${MX - 17},96 L${R},${B}`].map((d) => h("path", { d, class: "v-fan", pathLength: 1 }, mark));
+    const fans = [`M${MX + 28},62 L${L},${T}`, `M${MX + 17},96 L${L},${B}`].map((d) => h("path", { d, class: "v-fan", pathLength: 1 }, mark));
     const mini = h("g", { class: "v-mini-dim" }, mark);
     h("image", { href: VENDOR + "shots/car_81.png", x: MX - 18, y: 14, width: 36, height: 36, class: "v-shot" }, mini);
     [[50, 62], [96, 110], [138, 150]].forEach(([a, b]) => h("path", { d: `M${MX},${a} V${b}`, class: "v-mini-line" }, mini));
@@ -494,10 +495,10 @@
     });
     h("polygon", { points: `${MX - 28},62 ${MX + 28},62 ${MX + 17},96 ${MX - 17},96`, class: "v-mini v-mini-key" }, mark);
     h("text", { x: MX, y: 87, "text-anchor": "middle", class: "v-mini-letter v-mini-v", text: "V" }, mark);
-    h("text", { x: MX, y: 0, "text-anchor": "middle", class: "v-key", text: "V 확대" }, mark);
+    h("text", { x: 0, y: 0, class: "v-key", text: "V 확대" }, mark);
 
-    // 확대: 첫 칸의 V 상자(240, 150)가 그림 한가운데로 오며 6배. VAE 구조는 그 상자 안에 작게 들어 있다
-    const SM = 6, FX = (SM * 240 - W / 2) / (SM - 1), FY = (SM * 150 - H / 2) / (SM - 1);
+    // 확대: 첫 칸의 V 상자(240, 150)가 VAE 구조 한가운데로 오며 6배. VAE 구조는 그 상자 안에 작게 들어 있다
+    const SM = 6, FX = (SM * 240 - (W / 2 + VAE_DX)) / (SM - 1), FY = (SM * 150 - H / 2) / (SM - 1);
     h("rect", { width: W, height: H }, h("clipPath", { id: head + "-clip" }, svg));
     const part = (v, a, d) => Math.max(0, Math.min(1, (v - a) / d));
     const ease = (q) => (q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2);
@@ -916,7 +917,7 @@
       if (t - drawn > 80 || p >= 1) { fill(r, q); drawn = t; }
     }
     function zoomTo(p) {               // 왼쪽 VAE 구조의 실제 화면(84px)이 커져 자리를 잡는다
-      const w = 84 + (SW - 84) * p, y = 8 + (SY - 8) * p, x = -358 * (1 - p);
+      const w = 84 + (SW - 84) * p, y = 8 + (SY - 8) * p, x = -(358 - VAE_DX) * (1 - p);
       [shot, frame].forEach((n) => { n.setAttribute("x", x); n.setAttribute("y", y); n.setAttribute("width", w); n.setAttribute("height", w); });
       onShot.style.opacity = right.style.opacity = p >= 1 ? 1 : 0;
     }
