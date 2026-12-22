@@ -1,5 +1,5 @@
 ---
-title: "AI는 자기 꿈에서 학습할 수 있을까? World Models 정리"
+title: "World Models | AI는 자기 꿈에서 학습할 수 있을까?"
 date: 2026-12-21T12:30:00+09:00
 draft: false
 categories: ["Vision"]
