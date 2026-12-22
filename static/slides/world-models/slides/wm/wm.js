@@ -495,7 +495,6 @@
     });
     h("polygon", { points: `${MX - 28},62 ${MX + 28},62 ${MX + 17},96 ${MX - 17},96`, class: "v-mini v-mini-key" }, mark);
     h("text", { x: MX, y: 87, "text-anchor": "middle", class: "v-mini-letter v-mini-v", text: "V" }, mark);
-    h("text", { x: 0, y: 0, class: "v-key", text: "V 확대" }, mark);
 
     // 확대: 첫 칸의 V 상자(240, 150)가 VAE 구조 한가운데로 오며 6배. VAE 구조는 그 상자 안에 작게 들어 있다
     const SM = 6, FX = (SM * 240 - (W / 2 + VAE_DX)) / (SM - 1), FY = (SM * 150 - H / 2) / (SM - 1);
