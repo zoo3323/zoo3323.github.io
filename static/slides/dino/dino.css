@@ -232,3 +232,6 @@
 .kd-set button:hover { opacity: .8; }
 .kd-set button.is-on { opacity: 1; box-shadow: 0 0 0 6px var(--accent); }
 .kd-set button:focus-visible { outline: 3px solid var(--accent); outline-offset: 8px; }
+
+/* 25장: 주차장 합성 영상 */
+.kd-cctv { position: absolute; left: 144px; top: 372px; width: 540px; height: 400px; object-fit: cover; }

@@ -23,7 +23,7 @@ paper:
 
 모델이 과거의 자신을 평균 낸 교사에게 배우면, 사람이 붙인 라벨이 없어도 사진에서 물체를 구분하는 특징을 익힌다.
 
-{{< slides url="/slides/dino/" image="slides.png" title="발표자료 보기" note="25장. 실제 DINO가 뽑은 특징을 직접 눌러 볼 수 있다." >}}
+{{< slides url="/slides/dino/" image="slides.png" title="발표자료 보기" note="26장. 실제 DINO가 뽑은 특징을 직접 눌러 볼 수 있다." >}}
 
 ## 문제
 

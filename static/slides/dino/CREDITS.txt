@@ -25,4 +25,5 @@
 22. 라벨 없이도 사전학습이 될까? | 출처: Caron 외 2021 (DINO) 표 6 (ViT-S/16). ImageNet의 흰 점은 정답으로만 학습. 가로축은 68부터
 23. 이름을 모르는 DINO, 어떻게 쓸까? | Caron 외 2021 (DINO) 3.2절, 4.2절 (k-NN, 사진 검색). 막대는 설명용. 숲 그림: Tolan 외 2023 (Meta, WRI, arXiv 2304.07213, DINOv2 사용), github.com/facebookresearch/HighResCanopyHeight 의 fig_0_1_2.png 를 잘라 씀 (저장소 Apache 2.0). 조직 그림: Xu 외 2024 (Prov-GigaPath, Nature, 조각 모델에 DINOv2 사용), github.com/prov-gigapath/prov-gigapath 의 GigaPath_embedding_visualization.png 를 잘라 씀 (저장소 Apache 2.0). 사진: facebookresearch/dino (Apache 2.0)
 24. 실제 DINO로 비슷한 특징 찾기 | 공식 DINO 모델(ViT-S/8, facebookresearch/dino, Apache 2.0)에 사진 네 장을 넣어 직접 계산한 마지막 층의 조각별 특징(56×56조각). 용량을 줄이려고 384차원을 64차원으로 압축. 노란색의 진하기는 누른 조각과의 코사인 유사도이며, 구분이 잘 보이도록 진하기를 조절함. 사진: facebookresearch/dino (Apache 2.0)
-25. DINO를 만든 네 가지 | 출처: Caron 외 2021 (DINO) 표 7, 그림 6, 5.3절 (k-NN 정확도). 설명 순서 참고: 유튜브 임커밋 “DiNO 시각화로 설명”
+25. 우리 프로젝트에는 어떻게 쓸까? | 활용 아이디어. 주차장과 차는 ParkGen으로 만든 합성 장면이고 실제 현장 사진이 아님. 번호판은 지어낸 번호이며 일부를 흐리게 함. 숫자는 공식 DINO 모델(ViT-S/8, facebookresearch/dino, Apache 2.0)에 칸 또는 차 부분을 넣어 얻은 특징의 코사인 유사도에 100을 곱한 값. 장면 몇 개로 해 본 예시이며 성능 평가가 아님
+26. DINO를 만든 네 가지 | 출처: Caron 외 2021 (DINO) 표 7, 그림 6, 5.3절 (k-NN 정확도). 설명 순서 참고: 유튜브 임커밋 “DiNO 시각화로 설명”

@@ -447,6 +447,26 @@
     pick(now);
     const js = document.createElement("script"); js.src = "dino-feat.js"; js.onload = () => show(true); document.head.append(js);
   };
+  // 우리 프로젝트에 쓴다면: 주차장 영상으로 배우고 → 주차유도의 빈 칸 → 한칸주차의 같은 차. 장면은 ParkGen 합성, 숫자는 실제 DINO 특징의 코사인 유사도(×100)
+  D.ours = (h) => {
+    const pill = (x, y, t, on) => `<rect x="${x}" y="${y}" width="${t.length > 3 ? 296 : 96}" height="60" rx="30" fill="${on ? ACC : "#fff"}"/><text class="body mid" x="${x + (t.length > 3 ? 148 : 48)}" y="${y + 42}" style="fill:#000">${t}</text>`;
+    const lot = (x, n, inner) => `<svg x="${x}" y="322" width="790" height="450" viewBox="0 150 1280 730" style="overflow:hidden"><image href="media/pg_lot${n}.jpg" width="1280" height="960"/>${inner}</svg>`;
+    const slot = (p, on, extra = "") => `<polygon points="${p}" fill="${ACC}" fill-opacity="${on ? .55 : 0}" stroke="${on ? ACC : "#fff"}" stroke-width="7" stroke-linejoin="round" ${extra}/>`;
+    const X = [144, 710, 1276], car = (i, f, head, vb = "0 0 1000 747") => `${T(X[i], 372, "body", head)}<svg x="${X[i]}" y="396" width="500" height="374" viewBox="${vb}" style="overflow:hidden"><image href="media/${f}.jpg" width="1000" height="747"/></svg>`;
+    h.insertAdjacentHTML("beforeend", `<video class="kd-cctv" data-until="1" src="media/pg_enter.mp4" poster="media/pg_enter.jpg" muted loop playsinline preload="metadata"></video>`);
+    svg(h, "라벨 없는 주차장 영상으로 먼저 배우고, 빈 칸 하나와 비슷한 칸을 찾거나, 번호판이 안 보여도 같은 차인지 확인하는 장면", `
+      <g data-until="1">${T(144, 330, "body", "라벨 없는 주차장 영상")}${arrow(h, "M750,550 H840")}${person(950, 620, 1.4, "t")}${person(1110, 620, 1.4, "s")}${T(1030, 690, "body mid", "DINO 방식으로 배움")}${arrow(h, "M1220,550 H1310")}
+        ${T(1360, 330, "body", "주차장 사진의 특징")}${[.55, .2, .85, .4, .12, .66].map((v, i) => `<rect class="track" x="1360" y="${372 + i * 62}" width="400" height="40"/><rect class="s" x="1360" y="${372 + i * 62}" width="${400 * v}" height="40"/>`).join("")}</g>
+      <g data-step="1" data-until="2">${T(144, 290, "body acc", "주차유도")}${T(330, 290, "body", "빈 칸 하나를 알려 줌")}${T(986, 290, "body", "다른 카메라에서 비슷한 정도")}
+        ${lot(144, 1, slot("429,778 872,789 778,517 534,502", 1) + `<text class="mid" x="654" y="672" style="fill:#000;font-size:62px;font-weight:700">빈 칸</text>`)}
+        ${lot(986, 2, slot("54,633 402,662 503,350 257,335", 0) + slot("416,662 866,676 786,357 503,357", 0))}
+        <g class="kd-grow" data-step="1" style="--i:1">${lot(986, 2, slot("54,633 402,662 503,350 257,335", 0) + slot("416,662 866,676 786,357 503,357", 0) + slot("874,676 1200,633 1004,400 786,386", 1))}${pill(1096, 500, "21")}${pill(1330, 520, "25")}${pill(1530, 556, "55", 1)}</g></g>
+      <g data-step="2">${T(144, 290, "body acc", "한칸주차")}${T(330, 290, "body", "번호판이 안 보이면?")}
+        ${car(0, "pg_in", "들어올 때")}${car(1, "pg_same", "지금: 같은 차")}${car(2, "pg_other", "지금: 다른 차", "100 160 770 576")}
+        <g class="kd-grow" data-step="2" style="--i:1">${pill(X[1] + 102, 690, "비슷한 정도 85", 1)}${pill(X[2] + 102, 690, "비슷한 정도 71")}</g></g>`);
+    const v = h.querySelector("video");
+    onSlide(h, { step(k) { if (k || still) v.pause(); else v.play().catch(() => {}); }, leave() { v.pause(); } });
+  };
   D.sum = (h) => {
     const g = (i, a) => `<g data-step="${i + 1}">${a}</g>`, x = (i) => [144, 540, 924, 1456][i], bar = (a, b, V, cls) => V.map((v, j) => `<rect class="track" x="${a}" y="${b + j * 44}" width="220" height="32"/><rect class="${cls}" x="${a}" y="${b + j * 44}" width="${v * 220}" height="32"/>`).join("");
     const it = [[person(x(0) + 80, 500, 1.6, "t") + person(x(0) + 230, 500, 1.15, "s"), "Self-distillation", "나를 교사로 세우기", "없으면: 배울 목표가 없음"],
