@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- 출처와 라이선스: CREDITS.txt -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>스스로 배우는 AI : DINO</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="dino.css">
+<meta name="description" content="정답 없이 사진 보는 법을 배우는 모델 DINO를 비전공자도 이해할 수 있게 설명하는 발표자료. 여러 장면을 직접 조작해 볼 수 있다.">
+<link rel="canonical" href="https://zoo3323.github.io/slides/dino/">
+<meta property="og:type" content="website"><meta property="og:title" content="스스로 배우는 AI : DINO">
+<meta property="og:description" content="정답 없이 사진 보는 법을 배우는 모델 DINO를 비전공자도 이해할 수 있게 설명하는 발표자료. 여러 장면을 직접 조작해 볼 수 있다."><meta property="og:url" content="https://zoo3323.github.io/slides/dino/">
+<meta property="og:image" content="https://zoo3323.github.io/slides/dino/cover.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="stylesheet" href="public.css">
+</head>
+<body>
+<main class="stage" aria-roledescription="슬라이드 묶음" aria-label="스스로 배우는 AI : DINO">
+
+  <section class="slide cover" data-title="표지" aria-roledescription="슬라이드" aria-label="1장 표지">
+    <div data-demo="cover"></div>
+    <div class="cover-head">
+      <h1 class="cover-title"><span>스스로 배우는 AI</span>DINO</h1>
+      <p class="cover-sub">정답 없이 사진 보는 법을 배우다</p>
+    </div>
+    <footer class="foot"><span><b>DINO 시리즈 1편</b></span><span>Caron 외 (2021)</span><span>NamJuKim</span><span>2026. 12.</span></footer>
+  </section>
+
+  <section class="slide" data-title="챗GPT의 두 단계" data-steps="6" aria-roledescription="슬라이드" aria-label="챗GPT는 어떻게 배웠을까?">
+    <h2 class="slide-title">챗GPT는 어떻게 배웠을까?</h2>
+    <div class="kd-host" data-demo="nextword"></div>
+    <p class="kd-note" data-notes='["", "<em>두 단계</em>를 거쳐 배움", "세상의 글을 읽으며 말의 규칙을 배움", "앞부분만 보고 <em>다음 말</em>을 맞힘", "글의 뒷부분이 곧 정답. <em>사람이 답을 달지 않아도</em> 끝없이 반복", "질문과 좋은 답을 보며 대화를 배움", "말의 규칙을 먼저 배웠기에 <em>적은 예시로도</em> 답하는 법을 배움"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="지도와 자기지도" data-steps="4" aria-roledescription="슬라이드" aria-label="정답은 누가 줄까?">
+    <h2 class="slide-title">정답은 누가 줄까?</h2>
+    <div class="kd-host" data-demo="ssl"></div>
+    <p class="kd-note" data-notes='["", "<em>사람</em>이 데이터마다 라벨(정답)을 하나하나 붙임", "사람이 이미 써 둔 <em>온전한 글</em>을 그대로 가져옴", "글의 일부를 <em>가려서 문제</em>로 냄", "가려 둔 <em>원래 말이 곧 라벨</em>. 챗GPT는 그중 다음에 올 말을 가리고 배움"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="메타의 질문" data-steps="2" aria-roledescription="슬라이드" aria-label="자기지도학습을 이미지에도 적용할 수 있을까?">
+    <h2 class="slide-title">자기지도학습을 이미지에도 적용할 수 있을까?</h2>
+    <div class="kd-host" data-demo="meta"></div>
+    <p class="kd-note" data-notes='["", "글에서는 이미 성공. GPT와 BERT", "메타는 라벨 없는 <em>사진 10억 장</em>으로 도전. 그런데 사진은 더 어려웠음"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="다음이 없는 사진" data-steps="3" aria-roledescription="슬라이드" aria-label="사진에는 “다음”이 없다">
+    <h2 class="slide-title">사진에는 “다음”이 없다</h2>
+    <div class="kd-host" data-demo="order"></div>
+    <p class="kd-note" data-notes='["", "글은 다음 자리가 <em>한 곳</em>", "사진은 <em>어디든</em> 다음이 될 수 있음", "정해진 순서가 없어 “다음 맞히기”를 <em>그대로 쓰기 어려움</em>"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="무엇을 맞힐까" data-steps="6" aria-roledescription="슬라이드" aria-label="그럼 무엇을 맞히게 할까?">
+    <h2 class="slide-title">그럼 무엇을 맞히게 할까?</h2>
+    <div class="kd-host" data-demo="bridge"></div>
+    <p class="kd-note" data-notes='["", "라벨 없는 <em>사진 한 장</em>에서 시작", "이 사진에서 <em>큰 조각과 작은 조각</em>을 잘라 냄", "모델은 조각마다 <em>답</em>을 냄. 이름 대신 여러 칸에 점수를 매김", "작은 조각의 답이 <em>큰 조각의 답과 같아지게</em> 배움", "둘 다 사람의 라벨 없이 <em>데이터에서 정답</em>이 나옴. 그래서 자기지도학습", "그런데 큰 조각의 답은 <em>누가</em> 정해 줄까?"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="DINO의 실마리" aria-roledescription="슬라이드" aria-label="메타의 답: 나 자신, DINO">
+    <h2 class="slide-title">메타의 답: 나 자신, DINO</h2>
+    <div class="kd-host" data-demo="peek"></div>
+    <p class="kd-note" data-notes='["이름을 한 번도 알려 주지 않았는데 <em>물체가 있는 곳을 찾음</em>"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="라벨이 없는 문제" data-steps="5" aria-roledescription="슬라이드" aria-label="라벨이 없으면 무엇이 문제일까?">
+    <h2 class="slide-title">라벨이 없으면 무엇이 문제일까?</h2>
+    <div class="kd-host" data-demo="slots"></div>
+    <p class="kd-note" data-notes='["", "모델이 사진을 보고 <em>답</em>을 냄. 처음에는 틀림", "라벨이 있으면 <em>틀린 것을 알고 답을 고침</em>. 이것이 배우는 과정", "라벨이 없으면 <em>맞았는지 틀렸는지</em> 알 수 없음", "답을 어느 쪽으로 고칠지 <em>기준이 없어 배울 수 없음</em>. 이것이 문제", "그래서 라벨 대신 <em>기준이 되어 줄 교사</em>가 필요함. 사람이 아니라 선생님 역할을 하는 모델"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="도구 1: 교사와 학생" data-steps="4" aria-roledescription="슬라이드" aria-label="첫 번째 도구: 교사 모델과 학생 모델">
+    <h2 class="slide-title">첫 번째 도구: 교사 모델과 학생 모델</h2>
+    <div class="kd-host" data-demo="teach"></div>
+    <p class="kd-note" data-notes='["", "큰 모델은 똑똑하지만 <em>느리고 비쌈</em>", "작은 모델은 빠르고 가볍지만 <em>실력이 부족함</em>", "큰 모델의 실력을 작은 모델로 옮길 수 없을까? 큰 쪽이 <em>교사</em>, 작은 쪽이 <em>학생</em>", "학생이 교사의 답을 따라 함. DINO보다 먼저 나온 <em>지식 증류(distillation, 2015)</em>"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="교사의 답" data-steps="3" aria-roledescription="슬라이드" aria-label="교사의 답은 라벨과 무엇이 다를까?">
+    <h2 class="slide-title">교사의 답은 라벨과 무엇이 다를까?</h2>
+    <div class="kd-host" data-demo="hint"></div>
+    <p class="kd-note" data-notes='["", "라벨은 “개”라는 <em>정답 하나</em>만 알려 줌", "교사의 답은 <em>무엇과 얼마나 닮았는지</em>까지 알려 줌", "그래서 교사만 있으면 학생은 <em>라벨이 없어도</em> 배울 수 있음"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="교사는 누가 가르쳤나" data-steps="2" aria-roledescription="슬라이드" aria-label="그럼 교사는 누가 가르쳤을까?">
+    <h2 class="slide-title">그럼 교사는 누가 가르쳤을까?</h2>
+    <div class="kd-host" data-demo="origin"></div>
+    <p class="kd-note" data-notes='["", "큰 교사도 처음에는 <em>사람이 붙인 라벨</em>로 배움", "라벨을 쓰지 않는 DINO는 <em>이런 교사를 데려올 수 없음</em>"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="자기 증류" data-steps="5" aria-roledescription="슬라이드" aria-label="DINO의 방법: 나를 교사로 세우기">
+    <h2 class="slide-title">DINO의 방법: 나를 교사로 세우기</h2>
+    <div class="kd-host" data-demo="learn"></div>
+    <p class="kd-note" data-notes='["", "가진 것은 <em>아직 아무것도 배우지 않은 학생</em> 하나뿐", "원래 있던 교사·학생 방식을 가져와 <em>나를 복사해 교사로 세움</em>. 이것이 자기 증류(self-distillation)", "교사는 <em>큰 조각</em>, 학생은 <em>작은 조각</em>을 보고 각자 답을 냄", "<em>① 학생</em>은 교사의 답을 따라 배움", "<b>② 교사</b>에는 학생이 배운 것을 조금씩 섞음. 처음에는 둘 다 몰라도 <em>함께 나아짐</em>"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="도구 2: 이동 평균" data-steps="4" aria-roledescription="슬라이드" aria-label="두 번째 도구: 과거의 나를 평균 내기">
+    <h2 class="slide-title">두 번째 도구: 과거의 나를 평균 내기</h2>
+    <div class="kd-host" data-demo="ema"></div>
+    <p class="kd-note" data-notes='["학생과, 학생을 복사한 <em>첫 교사</em>. 아직 둘 다 아무것도 모름", "교사가 학생을 가르치면 <em>학생이 조금 나아짐</em>", "나아진 학생을 지금 교사에 조금 섞어 <em>다음 교사</em>가 됨", "다음 교사가 다시 학생을 가르침. 이 과정을 반복하며 <em>둘이 번갈아 나아짐</em>", "교사는 <em>지금까지의 나를 평균 낸 모델</em>. 지수 이동 평균(EMA, Exponential Moving Average)"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="붕괴" data-steps="5" aria-roledescription="슬라이드" aria-label="나를 교사로 세울 때의 문제: 붕괴(collapse)">
+    <h2 class="slide-title">나를 교사로 세울 때의 문제: 붕괴(collapse)</h2>
+    <div class="kd-host" data-demo="cheat"></div>
+    <p class="kd-note" data-notes='["", "채점 기준은 하나. <em>교사와 학생의 답이 같은가?</em>", "둘 다 “고양이”라고 해도 <em>같기만 하면 만점</em>. 틀렸다고 알려 줄 라벨이 없음", "그러면 사진을 볼 필요 없이 <em>늘 “고양이”</em>라고 답하는 것이 가장 쉬움", "점수는 만점이지만 배운 것은 없음. 이 상태가 <em>붕괴</em>", "붕괴의 두 가지 모습. 이를 막는 두 장치가 <em>centering</em>과 <em>sharpening</em>"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="안전장치 1: centering" data-steps="2" aria-roledescription="슬라이드" aria-label="Centering: 한 칸에 몰리지 않게">
+    <h2 class="slide-title">Centering: 한 칸에 몰리지 않게</h2>
+    <div class="kd-host" data-demo="center"></div>
+    <p class="kd-note" data-notes='["어떤 사진을 봐도 <b>같은 칸</b>의 점수가 가장 높음", "여러 사진의 답을 평균 내면 <b>늘 높은 칸</b>이 드러남", "평균을 빼면 늘 높던 칸은 낮아지고 <em>사진마다 다른 특징만 남음</em>"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="안전장치 2: sharpening" data-steps="2" aria-roledescription="슬라이드" aria-label="Sharpening: 1등을 뚜렷하게">
+    <h2 class="slide-title">Sharpening: 1등을 뚜렷하게</h2>
+    <div class="kd-host" data-demo="sharp"></div>
+    <p class="kd-note" data-notes='["점수가 비슷비슷하면 답도 <em>흐릿함</em>. 무엇을 봤는지 알 수 없음", "점수를 사람이 정한 <em>온도(temperature)</em>로 나눔. 온도를 낮출수록 1등이 뚜렷해짐", "너무 높으면 붕괴, 너무 낮으면 2등이 사라져 덜 배움. <em>알맞은 온도</em>가 필요함"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="체험: 두 장치" data-steps="2" aria-roledescription="슬라이드" aria-label="둘을 함께 써야 하는 이유">
+    <h2 class="slide-title">둘을 함께 써야 하는 이유</h2>
+    <div class="kd-host" data-demo="collapse"></div>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="도구 3: 멀티크롭" data-steps="4" aria-roledescription="슬라이드" aria-label="왜 학생에게는 작은 조각만 보여 줄까?">
+    <h2 class="slide-title">왜 학생에게는 작은 조각만 보여 줄까?</h2>
+    <div class="kd-host" data-demo="crops"></div>
+    <p class="kd-note" data-notes='["", "둘이 <em>똑같은 사진</em>을 보면 답을 맞추기가 너무 쉬움", "그래서 학생에게는 <em>무늬 한 조각</em>만 보여 주고 교사와 같은 답을 내게 함", "맞히려면 <em>이 무늬가 무엇의 일부인지</em> 알아야 함. 이렇게 사진을 이해하게 됨", "실제로 작은 조각을 함께 쓰면 더 잘 배움. 이것이 <em>멀티크롭(multi-crop)</em>"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="모델 구조: ViT" data-steps="3" aria-roledescription="슬라이드" aria-label="DINO의 모델은 어떻게 생겼을까?">
+    <h2 class="slide-title">DINO의 모델은 어떻게 생겼을까?</h2>
+    <div class="kd-host" data-demo="vit"></div>
+    <p class="kd-note" data-notes='["교사와 학생은 속이 똑같이 생김. 둘 다 <em>ViT(Vision Transformer)</em>", "ViT는 먼저 사진을 <em>조각</em>으로 나눔. 문장을 단어로 나누는 것과 같음", "<em>중요한 조각</em>을 더 많이 반영해 하나로 모음. 이것이 <em>attention</em>", "모은 내용으로 답을 냄. <em>챗GPT와 같은 Transformer</em>를 사진에 쓴 구조"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="전체 구조" data-steps="3" aria-roledescription="슬라이드" aria-label="한눈에 보는 DINO의 전체 구조">
+    <h2 class="slide-title">한눈에 보는 DINO의 전체 구조</h2>
+    <div class="kd-host" data-demo="whole"></div>
+    <p class="kd-note" data-notes='["ViT는 사진을 보는 <em>모델</em>, DINO는 그 모델을 라벨 없이 <em>가르치는 방법</em>", "한 사진에서 자른 <em>큰 조각은 교사</em>에게, <em>작은 조각은 학생</em>에게", "교사의 답은 <em>두 장치</em>를 거치고, 학생은 그 답과 같아지게 배움", "배운 학생이 <em>EMA</em>로 교사에 조금씩 섞임. 이 과정을 계속 되풀이함"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="배운 뒤" data-steps="3" aria-roledescription="슬라이드" aria-label="배우기를 마친 DINO는 무엇을 볼까?">
+    <h2 class="slide-title">배우기를 마친 DINO는 무엇을 볼까?</h2>
+    <div class="kd-host" data-demo="found"></div>
+    <p class="kd-note" data-notes='["이제 배우기가 끝남. 마지막 교사가 <em>완성된 DINO</em>", "기준은 스스로 배운 것. <em>교사와 같은 답을 내는 데 도움이 되는 조각</em>을 중요하게 봄", "<em>개가 가장 밝고</em>, 의자와 그림도 조금 보임. 어디를 보라고 알려 준 적 없음", "라벨로 배운 모델보다 <em>물체를 훨씬 잘 찾음</em>"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="사전학습" data-steps="1" aria-roledescription="슬라이드" aria-label="라벨 없이도 사전학습이 될까?">
+    <h2 class="slide-title">라벨 없이도 사전학습이 될까?</h2>
+    <div class="kd-host" data-demo="transfer"></div>
+    <p class="kd-note" data-notes='["먼저, 라벨로 사전학습한 모델을 <em>네 가지 문제</em>로 미세조정하면", "DINO로 사전학습한 쪽이 <em>0.9~1.6점 더 높음</em>. 라벨 없이도 됨"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="어떻게 쓸까" data-steps="4" aria-roledescription="슬라이드" aria-label="이름을 모르는 DINO, 어떻게 쓸까?">
+    <h2 class="slide-title">이름을 모르는 DINO, 어떻게 쓸까?</h2>
+    <div class="kd-host" data-demo="use"></div>
+    <p class="kd-note" data-notes='["DINO가 내놓는 것은 이름이 아니라 <em>사진의 특징(feature)</em>", "특징이 비슷한 사진을 찾을 수 있음. <em>사진 검색</em>에 그대로 사용", "비슷한 사진에 사람이 붙인 라벨이 있으면 <em>이름도 알 수 있음</em>", "DINO는 높이를 모름. 일부 숲의 <em>잰 높이를 빌려</em> 비슷한 숲의 높이를 예측함", "비슷한 조직끼리 <em>같은 색</em>이 됨. 라벨을 붙이기 어려운 의료 사진에 유용함"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="체험: 비슷한 특징" aria-roledescription="슬라이드" aria-label="실제 DINO로 비슷한 특징 찾기">
+    <h2 class="slide-title">실제 DINO로 비슷한 특징 찾기</h2>
+    <div class="kd-host" data-demo="touch"></div>
+    <p class="kd-note" data-notes='["누른 곳과 <em>특징이 비슷한 조각</em>이 노랗게 표시됨. 실제 DINO가 뽑은 특징"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+  <section class="slide" data-title="정리" data-steps="5" aria-roledescription="슬라이드" aria-label="DINO를 만든 네 가지">
+    <h2 class="slide-title">DINO를 만든 네 가지</h2>
+    <div class="kd-host" data-demo="sum"></div>
+    <p class="kd-note" data-notes='["라벨 없이 배우기 위해 필요했던 것", "", "", "", "", "<em>다음 편: DINOv2.</em> 같은 원리에 더 많고 좋은 사진을 더하면 어떻게 될까?"]'></p>
+    <footer class="foot"><span data-slide-no></span></footer>
+  </section>
+
+</main>
+<script src="dino.js"></script>
+<script src="deck.js"></script>
+<script src="public.js"></script>
+</body>
+</html>
